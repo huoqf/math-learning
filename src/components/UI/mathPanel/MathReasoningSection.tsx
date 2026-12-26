@@ -35,12 +35,12 @@ export const MathReasoningSection: React.FC<MathReasoningSectionProps> = ({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between text-xs font-semibold text-neutral-800 mb-2.5 hover:text-primary-700 transition-colors focus:outline-none cursor-pointer border-b border-primary-200 pb-1.5"
+        className="w-full flex items-center justify-between text-sm font-semibold text-neutral-800 mb-2.5 hover:text-primary-700 transition-colors focus:outline-none cursor-pointer border-b border-primary-200 pb-1.5"
       >
         <div className="flex items-center gap-1.5">
           <Compass className="w-3.5 h-3.5 text-primary-600" />
           <span>高考破题三步推演链</span>
-          <span className="text-[10px] px-1.5 py-0.2 rounded bg-primary-100 text-primary-700 font-bold">
+          <span className="text-xs px-1.5 py-0.5 rounded bg-primary-100 text-primary-700 font-bold">
             解答通法
           </span>
         </div>
@@ -52,7 +52,7 @@ export const MathReasoningSection: React.FC<MathReasoningSectionProps> = ({
           各 builder 的 rubric 是**单问内部**的采分点拆分（如 4+5+4=13），
           而客观题页面走的是小题分制（如球类页 2 分制），两套口径互不等价。 */}
       {steps.some((s) => s.rubric) && (
-        <p className="text-[10px] text-neutral-500 leading-relaxed mb-2">
+        <p className="text-xs text-neutral-500 leading-relaxed mb-2">
           分步所列分值为
           <span className="text-neutral-600 font-semibold">
             单问内的采分点拆分
@@ -77,7 +77,7 @@ export const MathReasoningSection: React.FC<MathReasoningSectionProps> = ({
               <div
                 key={idx}
                 data-focus-step={isFocused ? "true" : undefined}
-                className={`p-3 rounded-lg border bg-white text-xs flex flex-col gap-1.5 transition-all duration-fast ease-standard ${
+                className={`p-3 rounded-lg border bg-white text-[13.5px] flex flex-col gap-1.5 transition-all duration-fast ease-standard ${
                   isFocused
                     ? "border-primary-400 ring-2 ring-primary-300/60 shadow-sm"
                     : isDimmed
@@ -87,24 +87,24 @@ export const MathReasoningSection: React.FC<MathReasoningSectionProps> = ({
               >
                 {/* 1. 步骤序号与主标题（独占横向空间，自然流动） */}
                 <div className="flex items-start gap-1.5">
-                  <span className="w-4 h-4 rounded-full bg-primary-600 text-white text-[10px] flex items-center justify-center font-mono shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-primary-600 text-white text-xs flex items-center justify-center font-mono shrink-0 mt-0.5">
                     {s.step}
                   </span>
-                  <span className="font-bold text-neutral-800 text-xs leading-snug flex-1 break-words">
+                  <span className="font-bold text-neutral-800 text-[13.5px] leading-snug flex-1 break-words">
                     {renderMixedLatex(s.title)}
                   </span>
                 </div>
 
                 {/* 2. 高考采分点（另起一行缩进对齐，醒目展示得分考点，绝不与标题抢夺横向宽度） */}
                 {s.rubric && (
-                  <div className="pl-5.5">
-                    <span className="inline-block text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200/80 font-medium leading-relaxed break-words">
+                  <div className="pl-6">
+                    <span className="inline-block text-xs px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200/80 font-medium leading-relaxed break-words">
                       {renderMixedLatex(s.rubric)}
                     </span>
                   </div>
                 )}
                 {s.detail && (
-                  <div className="text-xs text-neutral-600 leading-relaxed pl-5">
+                  <div className="text-[13.5px] text-neutral-600 leading-relaxed pl-6">
                     {renderMixedLatex(s.detail)}
                   </div>
                 )}
@@ -119,7 +119,7 @@ export const MathReasoningSection: React.FC<MathReasoningSectionProps> = ({
                           formula={formulaItem}
                           mode="block"
                           responsive={true}
-                          className="text-xs sm:text-sm font-medium text-neutral-800"
+                          className="text-[13.5px] sm:text-sm font-medium text-neutral-800"
                         />
                       </div>
                     ))}

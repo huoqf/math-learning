@@ -53,7 +53,7 @@ export const StepNavigator: React.FC<StepNavigatorProps> = ({
     <div className="space-y-2">
       {/* 进度徽标与前进 / 后退 */}
       <div className="flex items-center justify-between gap-2">
-        <span className="rounded bg-primary-100 px-1.5 py-0.5 text-[10px] font-bold text-primary-700">
+        <span className="rounded bg-primary-100 px-2 py-0.5 text-xs font-bold text-primary-700">
           第 {currentIndex + 1} / {total} 步
         </span>
         <div className="flex items-center gap-1">
@@ -79,12 +79,12 @@ export const StepNavigator: React.FC<StepNavigatorProps> = ({
       </div>
 
       {/* 当前步：标题 + 中屏联动提示 */}
-      <div className="rounded-lg border border-primary-200 bg-primary-50/60 p-2">
-        <div className="text-[11px] font-bold leading-snug text-neutral-800">
+      <div className="rounded-lg border border-primary-200 bg-primary-50/60 p-2.5">
+        <div className="text-[13px] font-bold leading-snug text-neutral-800">
           {current.title}
         </div>
         {current.sceneHint && (
-          <div className="mt-1 text-[10.5px] leading-relaxed text-neutral-600">
+          <div className="mt-1 text-xs leading-relaxed text-neutral-600">
             中屏联动：{current.sceneHint}
           </div>
         )}
@@ -107,7 +107,7 @@ export const StepNavigator: React.FC<StepNavigatorProps> = ({
               }`}
             >
               <span
-                className={`mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold ${
+                className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                   isActive
                     ? "bg-primary-600 text-white"
                     : isDone
@@ -118,7 +118,7 @@ export const StepNavigator: React.FC<StepNavigatorProps> = ({
                 {s.step}
               </span>
               <span
-                className={`min-w-0 flex-1 text-[10.5px] leading-snug ${
+                className={`min-w-0 flex-1 text-xs leading-snug ${
                   isActive ? "font-bold text-neutral-800" : "text-neutral-600"
                 }`}
               >
@@ -130,7 +130,7 @@ export const StepNavigator: React.FC<StepNavigatorProps> = ({
       </div>
 
       {hint && (
-        <div className="px-0.5 text-[10px] text-neutral-400">{hint}</div>
+        <div className="px-0.5 text-xs text-neutral-500">{hint}</div>
       )}
     </div>
   );

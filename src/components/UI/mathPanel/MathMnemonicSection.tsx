@@ -19,7 +19,7 @@ export const MathMnemonicSection: React.FC<MathMnemonicSectionProps> = ({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between text-xs font-semibold text-neutral-600 mb-2.5 hover:text-neutral-900 transition-colors focus:outline-none cursor-pointer border-b border-neutral-100 pb-1.5"
+        className="w-full flex items-center justify-between text-sm font-semibold text-neutral-600 mb-2.5 hover:text-neutral-900 transition-colors focus:outline-none cursor-pointer border-b border-neutral-100 pb-1.5"
       >
         <div className="flex items-center gap-1.5">
           <span className="text-sm">🗣️</span>
@@ -31,7 +31,7 @@ export const MathMnemonicSection: React.FC<MathMnemonicSectionProps> = ({
       </button>
       {open && (
         <div
-          className="px-3 py-2.5 rounded-lg text-xs leading-relaxed border shadow-sm font-medium"
+          className="px-3 py-2.5 rounded-lg text-[13.5px] leading-relaxed border shadow-sm font-medium"
           style={{
             backgroundColor: colors.secondary[50],
             borderColor: colors.secondary[200],

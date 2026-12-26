@@ -1261,5 +1261,48 @@ export function DemoLabel() {
       );
       expect(issues.length).toBe(1);
     });
+
+    it("最小可读字号门禁：拦截 <12px 任意字号，并在 gaokaoFinale 额外拦截 text-xs", () => {
+      const rule = (styleTokensRules as AuditRule[]).find(
+        (r) => r.id === "style/min-readable-font-size",
+      )!;
+      expect(rule).toBeTruthy();
+
+      const badSub12 = `export const A = () => <span className="text-[11px]">hi</span>;`;
+      expect(
+        rule.check(
+          new FileContext("src/components/Demo.tsx", badSub12, process.cwd()),
+        ).length,
+      ).toBe(1);
+
+      const okNormal = `export const B = () => <span className="text-xs">hi</span>;`;
+      expect(
+        rule.check(
+          new FileContext("src/components/Demo.tsx", okNormal, process.cwd()),
+        ).length,
+      ).toBe(0);
+
+      const badFinaleXs = `export const C = () => <span className="text-xs">hi</span>;`;
+      expect(
+        rule.check(
+          new FileContext(
+            "src/features/gaokaoFinale/Demo.tsx",
+            badFinaleXs,
+            process.cwd(),
+          ),
+        ).length,
+      ).toBe(1);
+
+      const okFinale = `export const D = () => <span className="text-[13px] text-sm text-base">hi</span>;`;
+      expect(
+        rule.check(
+          new FileContext(
+            "src/features/gaokaoFinale/Demo.tsx",
+            okFinale,
+            process.cwd(),
+          ),
+        ).length,
+      ).toBe(0);
+    });
   });
 });

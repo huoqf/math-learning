@@ -75,8 +75,8 @@ export const TipCard: React.FC<TipCardProps> = ({
   return (
     <div
       className={[
-        "rounded-lg border text-[11px] leading-relaxed shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-all",
-        compact ? "px-2 py-1.5" : "px-2.5 py-2",
+        "rounded-lg border text-[13px] leading-relaxed shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-all",
+        compact ? "px-2.5 py-2" : "px-3 py-2.5",
         style.card,
         className,
       ]
@@ -93,14 +93,14 @@ export const TipCard: React.FC<TipCardProps> = ({
                   style.dot,
                 ].join(" ")}
               />
-              <span className="font-bold text-[11px] leading-none tracking-tight flex items-center gap-1">
+              <span className="font-bold text-[13px] leading-tight tracking-tight flex items-center gap-1">
                 {typeof badge === "string" ? renderMixedLatex(badge) : badge}
               </span>
             </div>
           )}
 
           {background && (
-            <div className="text-[11px] leading-relaxed">
+            <div className="text-[13px] leading-relaxed">
               <span className="font-semibold text-neutral-800">
                 【背景说明】
               </span>
@@ -113,7 +113,7 @@ export const TipCard: React.FC<TipCardProps> = ({
           )}
 
           {condition && (
-            <div className="text-[11px] leading-relaxed">
+            <div className="text-[13px] leading-relaxed">
               <span className="font-semibold text-neutral-800">
                 【初始条件】
               </span>
@@ -126,7 +126,7 @@ export const TipCard: React.FC<TipCardProps> = ({
           )}
 
           {question && (
-            <div className="text-[11px] leading-relaxed">
+            <div className="text-[13px] leading-relaxed">
               <span className="font-semibold text-neutral-800">
                 【核心设问】
               </span>

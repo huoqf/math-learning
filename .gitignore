@@ -56,3 +56,6 @@ scripts/shots/
 # Config build artifacts
 *.config.js
 *.config.d.ts
+
+# Local Gaokao PDF archive
+高考真题/

@@ -31,11 +31,11 @@ export const MathInvariantsSection: React.FC<MathInvariantsSectionProps> = ({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between text-xs font-semibold text-neutral-600 mb-2 hover:text-neutral-900 transition-colors focus:outline-none cursor-pointer border-b border-neutral-100 pb-1.5"
+        className="w-full flex items-center justify-between text-sm font-semibold text-neutral-600 mb-2 hover:text-neutral-900 transition-colors focus:outline-none cursor-pointer border-b border-neutral-100 pb-1.5"
       >
         <div className="flex items-center gap-1.5">
           <span>几何特征量与代数解</span>
-          <span className="text-[10px] text-neutral-400 font-normal">
+          <span className="text-xs text-neutral-400 font-normal">
             ({quantities.length} 项)
           </span>
         </div>
@@ -71,7 +71,7 @@ export const MathInvariantsSection: React.FC<MathInvariantsSectionProps> = ({
                   <div className="flex items-center gap-1 min-w-0">
                     {q.symbol && (
                       <span
-                        className="font-semibold shrink-0 text-[11px] px-1 py-0.5 rounded font-mono"
+                        className="font-semibold shrink-0 text-xs px-1 py-0.5 rounded font-mono"
                         style={{
                           backgroundColor: q.color ? `${q.color}15` : "#f3f4f6",
                           color: q.color ?? "#374151",
@@ -89,7 +89,7 @@ export const MathInvariantsSection: React.FC<MathInvariantsSectionProps> = ({
                             formula={q.symbol}
                             mode="inline"
                             responsive={false}
-                            className="!text-[11px]"
+                            className="!text-xs"
                           />
                         ) : (
                           q.symbol
@@ -97,7 +97,7 @@ export const MathInvariantsSection: React.FC<MathInvariantsSectionProps> = ({
                       </span>
                     )}
                     <span
-                      className="text-[11px] text-neutral-600 font-medium truncate"
+                      className="text-xs text-neutral-600 font-medium truncate"
                       title={toPlainMathText(q.label)}
                     >
                       {/* 单行省略号标题：公式保持自然字号，由文本省略号负责截断 */}
@@ -105,7 +105,7 @@ export const MathInvariantsSection: React.FC<MathInvariantsSectionProps> = ({
                     </span>
                   </div>
                   {q.isInvariant && (
-                    <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold shrink-0 flex items-center gap-0.5 shadow-3xs">
+                    <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold shrink-0 flex items-center gap-0.5 shadow-3xs">
                       <Sparkles className="w-2.5 h-2.5 text-emerald-600" />
                       定值不变量
                     </span>
@@ -113,7 +113,7 @@ export const MathInvariantsSection: React.FC<MathInvariantsSectionProps> = ({
                 </div>
                 <div className="flex items-baseline justify-end gap-1 overflow-hidden pt-0.5">
                   <span
-                    className="font-bold text-xs min-w-0"
+                    className="font-bold text-sm min-w-0"
                     style={{ color: q.color ?? "#1f2937" }}
                   >
                     {typeof q.value === "number"
@@ -145,13 +145,13 @@ export const MathInvariantsSection: React.FC<MathInvariantsSectionProps> = ({
                         : renderMixedLatex(valStr)}
                   </span>
                   {q.unit && (
-                    <span className="text-[10px] text-neutral-400 font-normal">
+                    <span className="text-xs text-neutral-400 font-normal">
                       {renderMixedLatex(q.unit, { responsive: false })}
                     </span>
                   )}
                 </div>
                 {q.invariantNote && (
-                  <div className="text-[10px] text-emerald-700 bg-emerald-50/60 rounded px-1.5 py-0.5 mt-0.5 border border-emerald-100 leading-tight">
+                  <div className="text-xs text-emerald-700 bg-emerald-50/60 rounded px-1.5 py-0.5 mt-0.5 border border-emerald-100 leading-tight">
                     {renderMixedLatex(q.invariantNote)}
                   </div>
                 )}

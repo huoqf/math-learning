@@ -57,6 +57,7 @@
    - 2D 标注：多点标或避让组用 `SceneLabelGroup`（或配合 `InteractivePoint` 的 `placedLabels`）；图例一律用 `SceneLegend`（遵循**智能避让原则**：默认 `bottom-right`，当右下角存在直方图高分柱、正态长尾阴影、焦点或轴标签时，必须切换为 `top-right` 避让主体，严禁教条硬编码遮挡）；向量一律用 `VectorArrow`；
    - 3D 体系：纯几何线段用 `Segment3D`（无箭头），仅法向量/基向量用 `Vector3DArrow`；顶点标签用 `PointLabel3D` 或 `CompoundLabel3D`，杜绝 Unicode 下标豆腐块。
    - 知识树数据按学科分片位于 `src/data/knowledgeTree/`（由 `index.ts` 统一聚合并回填 `syllabus`）。
+4. **UI 最小可读字号底线**：全库 `.tsx` 严禁使用小于 `12px` 的任意像素字号（如 `text-[9px]` / `text-[10px]` / `text-[11px]`），统一从 `src/theme/typography.ts` 选用语义字号令牌；长文阅读型专题页（如高考压轴教练）禁用 `text-xs`，正文基准 ≥`15–16px` 并提供字号缩放档位。
 
 ---
 
@@ -74,6 +75,7 @@ $env:PATH="D:\node-v24;"+$env:PATH; npm run audit -- <path/to/feature>
 |:---|:---|:---|
 | **色彩与硬编码** | 源码中严禁出现 JSX 属性字面量 `fill="#RRGGBB"` / `stroke="#RRGGBB"`，以及 LaTeX 的 `\color{#RRGGBB}{...}`；一律走 `MATH_COLORS.*` / `CANVAS_COLORS.*`。⚠️ 数组元素、变量中转、模板插值里的色值字面量**不在机械拦截范围内**，须人工自律 | `audit:style/no-hardcoded-hex`、`audit:style/no-hardcoded-rgb` |
 | **字体缩放** | SVG 标签内严禁裸 `fontSize={数字}`，必须经 `fontScale` 缩放 | `audit:center/font-scale` |
+| **UI 最小可读字号** | `.tsx` 源码严禁 `<12px` 任意字号（`text-[0..11px]`）；长文阅读型专题页 `src/features/gaokaoFinale/` 禁用 `text-xs`，正文统一走 `FINALE_TYPOGRAPHY` 与三档缩放变量 | `audit:style/min-readable-font-size` |
 | **几何坐标纯净度** | 共享原子组件严禁将 `fontScale` 误用于 `x`/`y`/`cx`/`cy`/`r`/`width`/`height` 等几何坐标或尺寸属性；几何量统一使用纯 design 常量；拖拽回调禁二次 `designToMath` | `audit:center/no-font-scale-in-coords`、`audit:center/no-drag-reconvert` |
 | **原子点元与解析几何底图纯净度** | `Scene.tsx` 严禁手写固定小半径 `<circle r={1..12}>` 绘制数学点，必须改用 `MathPoint` / `InteractivePoint`；解析几何场景 `<CoordinateGrid>` 必须显式配置 `showGrid={false}` 呈现高对比度白底 | `audit:center/no-raw-circle-point`、`audit:center/conic-clean-grid` |
 | **控件与左屏动线纯净度** | `SelectGrid` 项必须为纯中文标题；左屏必含 `TipCard` 且置于 `ParamControl` 下方；参数 $\ge 4$ 须分组并透传 `group`；滑块标签按三位一体格式绑定色彩 | `audit:left/select-grid-clean`、`audit:left/require-tipcard`、`audit:left/step-order`、`audit:left/param-registry-meta`、`audit:left/map-keys-group`、`audit:left/param-label-format`、`audit:left/no-exam-boundary-leak` |
@@ -96,4 +98,5 @@ $env:PATH="D:\node-v24;"+$env:PATH; npm run audit -- <path/to/feature>
 | **学科特征线完整性** | 数列页面严禁连续曲线冒充离散点列；立体几何综合法必须包含垂足与垂直标记 | 前半 `audit:center/sequence-discrete`；后半「垂足与垂直标记」**无机器守卫 → 人工评审** |
 | **预设参数数学安全** | `presetParams` 必须满足高中课标定义域（分母非零、判别式合规、标准方程参数正定）。⚠️ **本行无静态门禁**：`autoRegistryFuzz.test.ts` 只覆盖"极值下无 NaN/除零/崩溃"的健壮性，**不校验课标定义域语义**，故须人工评审 | `人工评审`（健壮性部分由 `vitest:src/test/autoRegistryFuzz.test.ts` 覆盖） |
 | **类型与单测** | `tsc -b` 0 错误；`npm run test` 单元测试 100% 通过 | `tsc`、`vitest` |
+| **高考压轴题红线与教练契约** | `src/data/gaokaoFinale/` 已录入真题须 0 课标红线错误（禁旧考点、禁主步骤大学结论、禁上帝视角跳跃词），模式 B 提问与四维错因提示均须 ≤150 字，且母题关联的站内路由均真实存在于 `routeEntries.ts` | `vitest:src/math/__tests__/gaokaoFinale.test.ts` |
 

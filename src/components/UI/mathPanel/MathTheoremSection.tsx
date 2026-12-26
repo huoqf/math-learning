@@ -67,7 +67,7 @@ const THEOREM_LEVEL_STYLES: Record<
  * 使"紫色 = 超出课标正文"这一视觉约定在全站唯一，不再新造配色。
  */
 const EXTENSION_BADGE_CLASS =
-  "text-[10px] px-1 py-0.5 rounded font-bold bg-purple-50 text-purple-700 border border-purple-200";
+  "text-xs px-1.5 py-0.5 rounded font-bold bg-purple-50 text-purple-700 border border-purple-200";
 const DEFAULT_EXTENSION_BADGE = "拓展 · 选学";
 
 interface MathTheoremSectionProps {
@@ -93,7 +93,7 @@ export const MathTheoremSection: React.FC<MathTheoremSectionProps> = ({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between text-xs font-semibold text-neutral-800 mb-2.5 hover:text-primary-700 transition-colors focus:outline-none cursor-pointer border-b border-neutral-200 pb-1.5"
+        className="w-full flex items-center justify-between text-sm font-semibold text-neutral-800 mb-2.5 hover:text-primary-700 transition-colors focus:outline-none cursor-pointer border-b border-neutral-200 pb-1.5"
       >
         <div className="flex items-center gap-1.5">
           <BookOpen className="w-3.5 h-3.5 text-primary-600" />
@@ -116,7 +116,7 @@ export const MathTheoremSection: React.FC<MathTheoremSectionProps> = ({
               <div
                 key={index}
                 data-focus-step={isFocused ? "true" : undefined}
-                className={`p-2.5 rounded-lg border bg-primary-50/20 text-xs flex flex-col gap-1 transition-all duration-fast ease-standard ${
+                className={`p-3 rounded-lg border bg-primary-50/20 text-[13.5px] flex flex-col gap-1.5 transition-all duration-fast ease-standard ${
                   isFocused
                     ? "border-primary-400 ring-2 ring-primary-300/60 shadow-sm"
                     : isDimmed
@@ -136,7 +136,7 @@ export const MathTheoremSection: React.FC<MathTheoremSectionProps> = ({
                     )}
                     {levelStyle && (
                       <span
-                        className="text-[10px] px-1 py-0.5 rounded font-semibold"
+                        className="text-xs px-1.5 py-0.5 rounded font-semibold"
                         style={{
                           backgroundColor: levelStyle.bg,
                           color: levelStyle.text,
@@ -157,7 +157,7 @@ export const MathTheoremSection: React.FC<MathTheoremSectionProps> = ({
                       !/\\[a-zA-Z]|[_^=<>+\-*/]|\$/.test(textMatch[1])
                     ) {
                       return (
-                        <div className="w-full text-center py-1 text-xs text-neutral-700 font-medium break-words leading-relaxed">
+                        <div className="w-full text-center py-1 text-[13.5px] text-neutral-700 font-medium break-words leading-relaxed">
                           {renderMixedLatex(textMatch[1])}
                         </div>
                       );
@@ -173,8 +173,8 @@ export const MathTheoremSection: React.FC<MathTheoremSectionProps> = ({
                   })()}
                 </div>
                 {t.condition && (
-                  <div className="text-xs text-amber-700 mt-0.5 flex items-start gap-1 font-medium">
-                    <span className="shrink-0 text-[10px] bg-amber-100 text-amber-700 px-1 py-0.2 rounded font-semibold leading-none mt-0.5">
+                  <div className="text-[13px] text-amber-700 mt-0.5 flex items-start gap-1.5 font-medium">
+                    <span className="shrink-0 text-xs bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded font-semibold leading-none mt-0.5">
                       适用前提
                     </span>
                     <span className="min-w-0 break-words leading-relaxed">
@@ -187,7 +187,7 @@ export const MathTheoremSection: React.FC<MathTheoremSectionProps> = ({
                     {t.prerequisites.map((pre, i) => (
                       <span
                         key={i}
-                        className="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium break-words"
+                        className="text-xs px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium break-words"
                       >
                         前提：{renderMixedLatex(pre)}
                       </span>
@@ -195,7 +195,7 @@ export const MathTheoremSection: React.FC<MathTheoremSectionProps> = ({
                   </div>
                 )}
                 {t.note && (
-                  <div className="text-xs text-neutral-500 mt-0.5 pl-1 break-words leading-relaxed">
+                  <div className="text-[13px] text-neutral-500 mt-0.5 pl-1 break-words leading-relaxed">
                     💡 {renderMixedLatex(t.note)}
                   </div>
                 )}

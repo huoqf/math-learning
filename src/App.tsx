@@ -50,9 +50,16 @@ function getLazyComponent(
   return comp;
 }
 
+const GaokaoFinalePage = lazy(
+  () => import("./features/gaokaoFinale/GaokaoFinalePage"),
+);
+
 function Header() {
   const location = useLocation();
-  const currentLabel = PATH_TO_LABEL[location.pathname];
+  const currentLabel =
+    location.pathname === "/gaokao-finale"
+      ? "高考压轴教练"
+      : PATH_TO_LABEL[location.pathname];
 
   return (
     <header className="h-14 shrink-0 bg-white border-b border-neutral-200 flex items-center justify-between px-6 shadow-sm z-10">
@@ -67,7 +74,7 @@ function Header() {
         </div>
 
         {currentLabel && (
-          <div className="flex items-center gap-2 text-sm text-neutral-400 font-medium">
+          <div className="flex items-center gap-2 text-[15px] text-neutral-400 font-medium">
             <span className="text-neutral-300">/</span>
             <span className="text-neutral-600 font-semibold">
               {currentLabel}
@@ -78,13 +85,23 @@ function Header() {
       <nav className="flex items-center gap-6">
         <Link
           to="/"
-          className={`text-sm font-semibold py-4 px-1 border-b-2 transition-colors ${
+          className={`text-[15px] font-semibold py-4 px-1 border-b-2 transition-colors ${
             location.pathname === "/"
               ? "text-primary-600 border-primary-500"
               : "text-neutral-400 border-transparent hover:text-neutral-600 hover:border-neutral-300"
           }`}
         >
           知识地图
+        </Link>
+        <Link
+          to="/gaokao-finale"
+          className={`text-[15px] font-semibold py-4 px-1 border-b-2 transition-colors ${
+            location.pathname === "/gaokao-finale"
+              ? "text-primary-600 border-primary-500"
+              : "text-neutral-400 border-transparent hover:text-neutral-600 hover:border-neutral-300"
+          }`}
+        >
+          高考压轴教练
         </Link>
       </nav>
     </header>
@@ -109,6 +126,7 @@ export default function App() {
           <Suspense fallback={<PageLoading />}>
             <Routes>
               <Route path="/" element={<KnowledgeTreeHome />} />
+              <Route path="/gaokao-finale" element={<GaokaoFinalePage />} />
               {/* 旧路由重定向。
                   注意：此处路径不得与 routeEntries 的现行 route 重名——<Routes> 取首个匹配项，
                   重名会把正典路由静默劫持掉（历史事故：/set 曾被重定向到 /set-logic，

@@ -55,7 +55,7 @@ export const MathWarningSection: React.FC<MathWarningSectionProps> = ({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between text-xs font-semibold text-danger-700 mb-2.5 hover:text-danger-900 transition-colors focus:outline-none cursor-pointer border-b border-danger-100 pb-1.5"
+        className="w-full flex items-center justify-between text-sm font-semibold text-danger-700 mb-2.5 hover:text-danger-900 transition-colors focus:outline-none cursor-pointer border-b border-danger-100 pb-1.5"
       >
         <div className="flex items-center gap-1.5">
           <AlertTriangle className="w-3.5 h-3.5 text-danger-500" />
@@ -79,7 +79,7 @@ export const MathWarningSection: React.FC<MathWarningSectionProps> = ({
             return (
               <div
                 key={index}
-                className="p-3 rounded-lg border-l-4 text-xs leading-relaxed flex items-start gap-2 shadow-sm border border-neutral-100"
+                className="p-3 rounded-lg border-l-4 text-[13.5px] leading-relaxed flex items-start gap-2 shadow-sm border border-neutral-100"
                 style={{
                   backgroundColor: style.bg,
                   borderLeftColor: style.border,
@@ -88,7 +88,7 @@ export const MathWarningSection: React.FC<MathWarningSectionProps> = ({
               >
                 <IconComponent className="w-4 h-4 shrink-0 mt-0.5" />
                 {w.isExtension && (
-                  <span className="shrink-0 text-[10px] px-1 py-0.5 rounded font-bold bg-purple-50 text-purple-700 border border-purple-200">
+                  <span className="shrink-0 text-xs px-1.5 py-0.5 rounded font-bold bg-purple-50 text-purple-700 border border-purple-200">
                     拓展 · 选学
                   </span>
                 )}

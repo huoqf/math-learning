@@ -69,4 +69,35 @@ export const styleTokensRules = [
       return issues;
     },
   },
+  {
+    id: 'style/min-readable-font-size',
+    group: 'style',
+    type: '字号过小不可读',
+    severity: 'error',
+    check(ctx) {
+      if (ctx.isTest || !ctx.isTsx) return [];
+      const issues = [];
+      const sub12Pattern = /\btext-\[(?:[0-9]|1[01])(?:\.[0-9]+)?px\]/;
+      const isFinaleLongForm = ctx.relPath.startsWith('src/features/gaokaoFinale/');
+
+      ctx.cleanLines.forEach((line, idx) => {
+        if (sub12Pattern.test(line)) {
+          issues.push({
+            lineNum: idx + 1,
+            message: '禁止使用小于 12px 的 Tailwind 任意字号（text-[0..11px]），请改用 text-xs (≥12px) 及以上语义令牌',
+            snippet: line.trim(),
+          });
+          return;
+        }
+        if (isFinaleLongForm && /\btext-xs\b/.test(line)) {
+          issues.push({
+            lineNum: idx + 1,
+            message: '长文阅读型专题页（gaokaoFinale）禁用 text-xs，请使用 FINALE_TYPOGRAPHY（text-[13px] / text-sm / text-[15px] / text-base 及以上）',
+            snippet: line.trim(),
+          });
+        }
+      });
+      return issues;
+    },
+  },
 ];

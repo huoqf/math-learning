@@ -77,7 +77,7 @@ export const MathGaokaoSection: React.FC<MathGaokaoSectionProps> = ({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between text-xs font-semibold text-neutral-600 mb-2.5 hover:text-neutral-900 transition-colors focus:outline-none cursor-pointer border-b border-neutral-100 pb-1.5"
+        className="w-full flex items-center justify-between text-sm font-semibold text-neutral-600 mb-2.5 hover:text-neutral-900 transition-colors focus:outline-none cursor-pointer border-b border-neutral-100 pb-1.5"
       >
         <div className="flex items-center gap-1.5">
           <Award className="w-3.5 h-3.5 text-accent-600" />
@@ -96,7 +96,7 @@ export const MathGaokaoSection: React.FC<MathGaokaoSectionProps> = ({
             return (
               <div
                 key={index}
-                className="p-3 rounded-lg border-l-4 text-xs leading-relaxed flex items-start gap-2 shadow-sm border border-neutral-100"
+                className="p-3 rounded-lg border-l-4 text-[13.5px] leading-relaxed flex items-start gap-2 shadow-sm border border-neutral-100"
                 style={{
                   backgroundColor: style.bg,
                   borderLeftColor: style.border,
@@ -107,7 +107,7 @@ export const MathGaokaoSection: React.FC<MathGaokaoSectionProps> = ({
                 <div className="flex flex-col gap-1.5 w-full">
                   <div className="flex items-center">
                     <span
-                      className="text-[10px] px-1 py-0.5 rounded font-semibold leading-none"
+                      className="text-xs px-1.5 py-0.5 rounded font-semibold leading-none"
                       style={{
                         backgroundColor: style.labelBg,
                         color: style.labelText,

@@ -34,3 +34,11 @@ export { duration, easing, transition, canvasAnimation } from "./motion";
 // ─── 字体缩放 ───────────────────────────────────────────────────────────────
 export { identityFontScaler } from "./fontScaler";
 export type { FontScaler } from "./fontScaler";
+
+// ─── 可读性字号令牌 ──────────────────────────────────────────────────────────
+export {
+  FINALE_TYPOGRAPHY,
+  FINALE_FONT_SCALE_OPTIONS,
+  PANEL_TYPOGRAPHY,
+} from "./typography";
+export type { FinaleFontScale } from "./typography";

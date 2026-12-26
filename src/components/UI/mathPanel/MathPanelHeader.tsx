@@ -20,7 +20,7 @@ export const MathPanelHeader: React.FC<MathPanelHeaderProps> = ({
         <div className="flex items-center gap-2 min-w-0">
           <Award className="w-4 h-4 text-primary-600 shrink-0" />
           <h3
-            className="font-bold text-neutral-800 text-sm truncate"
+            className="font-bold text-neutral-800 text-[15px] truncate"
             title={title}
           >
             {title}
@@ -38,7 +38,7 @@ export const MathPanelHeader: React.FC<MathPanelHeaderProps> = ({
       */}
       {examAnchor && (
         <span
-          className="mt-2 flex w-full items-start gap-1 text-[11px] px-2 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 font-semibold leading-snug shadow-2xs"
+          className="mt-2 flex w-full items-start gap-1 text-xs px-2 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 font-semibold leading-snug shadow-2xs"
           title={examAnchor}
         >
           <Sparkles className="w-3 h-3 text-amber-500 shrink-0 mt-0.5" />
