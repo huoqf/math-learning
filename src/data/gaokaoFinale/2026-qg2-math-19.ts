@@ -32,7 +32,7 @@ export const PROBLEM_2026_QG2_MATH_19: FinaleProblem = {
     "(2) $m$ 的取值范围为 $[2\\ln 2,+\\infty)$；",
     "(3) $k$ 的最小值为 $-2$。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 18 页的 3 处排版笔误：① 第 (1) 问代入切线方程漏写负号（$b=2\\times 0+1$ 实为 $-2\\times 0+1=1$）；② 第 (2) 问同构移项误写为 $f(x+m)-(x-m)$（实为 $f(x+m)-(x+m)$）；③ 第 (3) 问代入特值误写为 $f(2x+2)$（实为 $f(2k+2)$）。第 (3) 问采用课标内两次构造导函数与放缩法完整证明。",
   deconstruction: {

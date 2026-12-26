@@ -30,7 +30,7 @@ export const PROBLEM_2023_XKB2_MATH_20: FinaleProblem = {
     "(1) 见解析（证明 $BC\\perp$ 平面 $ADE$）；",
     "(2) $\\frac{\\sqrt{3}}{3}$。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页第 5–6 页核对：原 PDF 第 5 页第 (2) 问末尾截断丢失了 $\\overrightarrow{EF}=\\overrightarrow{DA}$ 及设问，已据第 6 页解析与真题原卷完整复原并独立验算，最终答案 $\\frac{\\sqrt{3}}{3}$ 无误。",
   deconstruction: {

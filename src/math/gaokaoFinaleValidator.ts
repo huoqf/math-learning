@@ -187,9 +187,9 @@ export function validateProblemRedlines(
   );
 
   if (problem.answerAnchorStatus === "self_verified_unanchored") {
-    warnings.push("未提供官方标准答案，关键数值与临界条件请二次核对");
+    warnings.push("未提供参考答案，关键数值与临界条件请二次核对");
   } else if (
-    problem.answerAnchorStatus === "official_with_pdf_typo_fixed" &&
+    problem.answerAnchorStatus === "pdf_typo_fixed" &&
     (!problem.answerAnchorNote || problem.answerAnchorNote.trim().length === 0)
   ) {
     warnings.push("已标记修复 PDF 笔误，建议在 answerAnchorNote 中写明修正细节");

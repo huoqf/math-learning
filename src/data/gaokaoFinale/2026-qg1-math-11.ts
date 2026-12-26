@@ -29,7 +29,7 @@ export const PROBLEM_2026_QG1_MATH_11: FinaleProblem = {
     "D. 当 $b=0$ 时，$s_1+s_2+s_3$ 的最大值为 $\\frac{2\\sqrt{21}}{3}$",
   ].join("\n"),
   officialAnswer: "BCD。",
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 7 页选项 C 的 1 处排版笔误：原式 $28u^2-24u^2+5=0$ 实为 $28u^2-24u+5=0$（因式分解为 $(2u-1)(14u-5)=0$，解得 $u=\\frac{1}{2}$ 或 $\\frac{5}{14}$）。选项 D 主步骤改为高中课标内的三角换元与辅助角公式证明。",
   deconstruction: {

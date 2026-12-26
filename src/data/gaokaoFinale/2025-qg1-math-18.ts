@@ -33,7 +33,7 @@ export const PROBLEM_2025_QG1_MATH_18: FinaleProblem = {
     "(2)(i) $R\\left(\\frac{3m}{m^2+(n+1)^2},\\,\\frac{3(n+1)}{m^2+(n+1)^2}-1\\right)$；",
     "(2)(ii) $|PQ|_{\\max}=3\\sqrt{3}+3\\sqrt{2}$（当 $Q$ 的纵坐标 $y_1=\\frac{1}{2}$ 时取到，且对应点 $P$ 满足 $m\\neq 0$）。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 14 页的 3 处排版笔误：① 题干 (2)(ii) 中“$OQ$”实为“$OR$”；② 答案框中 $R$ 的分母“$(m+1)^2$”实为“$(n+1)^2$”；③ 解析末行“$y_1=-\\frac{1}{2}$”实为“$y_1=\\frac{1}{2}$”（因为二次函数 $-8\\left(y_1-\\frac{1}{2}\\right)^2+27$ 的顶点在 $y_1=\\frac{1}{2}$）。",
   deconstruction: {

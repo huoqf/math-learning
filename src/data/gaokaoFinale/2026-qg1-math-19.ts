@@ -34,7 +34,7 @@ export const PROBLEM_2026_QG1_MATH_19: FinaleProblem = {
     "(2) 见解析（利用奇函数画出两段表达式，分 $x_1,x_2$ 同负、同正、$x_2<0<x_1$ 三种情况直接求集合对比）；",
     "(3) 见解析（全程用“集合包含 $\\iff$ 比较大小”的翻译规则配合反证法证明）。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 15–18 页的 3 处排版笔误：① 第 (2) 问 $x_1>0$ 时 $D(x_1)=(-\\infty,-x_1]\\cup(0,+\\infty)$，原 PDF 漏含端点 $-x_1$（因 $f(0)=0>-2^{-x_1}=f(x_1)$）；② 第 (3)(i) 问误写 $D(\\frac{x_0}{2})>D(x_0)$，实为 $f(\\frac{x_0}{2})>f(x_0)$；③ 第 (3)(ii) 问末段误写 $D(-(x_6-x_5))\\subseteq f(x_5)$，实为 $D(-(x_6-x_5))\\subseteq D(x_5)$。",
   deconstruction: {

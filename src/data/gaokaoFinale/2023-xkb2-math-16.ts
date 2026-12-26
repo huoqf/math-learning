@@ -24,7 +24,7 @@ export const PROBLEM_2023_XKB2_MATH_16: FinaleProblem = {
   stem:
     "已知函数 $f(x)=\\sin(\\omega x+\\varphi)\\,(\\omega>0)$，$A,B$ 是直线 $y=\\frac{1}{2}$ 与曲线 $y=f(x)$ 在同一波峰两侧的两个相邻交点（$A$ 在上升段、$B$ 在下降段，且曲线在点 $B$ 右侧紧邻的波谷后于 $x=\\frac{2\\pi}{3}$ 处由负变正穿过 $x$ 轴）。若 $|AB|=\\frac{\\pi}{6}$，则 $f(\\pi)=\\underline{\\qquad}$。",
   officialAnswer: "$-\\frac{\\sqrt{3}}{2}$。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页第 3 页图像核对并独立验算：同一波峰两侧 $y=\\frac{1}{2}$ 的相位差为 $\\frac{2\\pi}{3}$，故 $\\omega=4$、$T=\\frac{\\pi}{2}$；由递增零点 $\\left(\\frac{2\\pi}{3},0\\right)$ 得 $\\varphi=2k\\pi-\\frac{8\\pi}{3}$，从而 $f(\\pi)=\\sin\\left(4\\pi-\\frac{8\\pi}{3}\\right)=\\sin\\frac{4\\pi}{3}=-\\frac{\\sqrt{3}}{2}$。",
   deconstruction: {

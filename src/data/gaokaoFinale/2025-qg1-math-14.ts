@@ -24,7 +24,7 @@ export const PROBLEM_2025_QG1_MATH_14: FinaleProblem = {
   stem:
     "一个箱子里有 $5$ 个球，分别以 $1\\sim 5$ 标号，若有放回取三次，记至少取出一次的球的个数为 $X$，则 $E(X)=\\underline{\\qquad}$。",
   officialAnswer: "$\\frac{61}{25}$。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并用两种独立方法验算：分布列法得 $\\frac{1+24+36}{25}=\\frac{61}{25}$；指示变量法得 $5\\left[1-(\\frac{4}{5})^3\\right]=\\frac{61}{25}$，完全一致。",
   deconstruction: {

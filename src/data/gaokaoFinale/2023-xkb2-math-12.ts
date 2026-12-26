@@ -29,7 +29,7 @@ export const PROBLEM_2023_XKB2_MATH_12: FinaleProblem = {
     "D. 当 $0<\\alpha<0.5$ 时，若发送 $0$，则采用三次传输方案译码为 $0$ 的概率大于采用单次传输方案译码为 $0$ 的概率",
   ].join("\n"),
   officialAnswer: "ABD。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页第 2–3 页核对并独立验算：选项 C 漏掉了“恰收到 $2$ 个 $1$”的组合数 $C_3^2=3$；选项 D 作差得 $P_3-P_1=\\alpha(1-\\alpha)(1-2\\alpha)>0$，故正确选项为 ABD。",
   deconstruction: {

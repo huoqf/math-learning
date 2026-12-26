@@ -26,9 +26,13 @@ export type FinaleQuestionFormat =
   | "multi-choice"
   | "fill-blank";
 
+/**
+ * 参考答案核对锚定状态：
+ * 注意此处的锚定指对照本地 `高考真题/` PDF 卷原页并完成独立数学验算，并非教育部考试院官方原件。
+ */
 export type AnswerAnchorStatus =
-  | "official_verified"
-  | "official_with_pdf_typo_fixed"
+  | "pdf_verified"
+  | "pdf_typo_fixed"
   | "self_verified_unanchored";
 
 export type ErrorCategory =
@@ -170,6 +174,7 @@ export interface FinaleProblem {
   readonly sourcePdf: string;
   readonly sourcePages: string;
   readonly stem: string;
+  /** 核对锚定的参考答案（字段名沿用 officialAnswer 以保持兼容） */
   readonly officialAnswer: string;
   readonly answerAnchorStatus: AnswerAnchorStatus;
   readonly answerAnchorNote?: string;

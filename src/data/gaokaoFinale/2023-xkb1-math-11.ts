@@ -27,9 +27,9 @@ export const PROBLEM_2023_XKB1_MATH_11: FinaleProblem = {
     "C. $f(x)$ 是偶函数    D. $x=0$ 为 $f(x)$ 的极小值点",
   ].join("\n"),
   officialAnswer: "ABC。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
-    "已通过高分辨率原页第 2 页核对并独立验算：依次赋值 $(0,0)$、$(1,1)$、$(-1,-1)$ 与 $(x,-1)$ 可得 A、B、C 均成立；用常函数 $f(x)\\equiv 0$ 或 $f(x)=x^2\\ln|x|$（$x=0$ 处定义为 $0$）可否定 D，故正确选项为 ABC。",
+    "已通过高分辨率原页第 2 页核对并独立验算：依次赋值 $(0,0)$、$(1,1)$、$(-1,-1)$ 与 $(x,-1)$ 可得 A、B、C 均成立；主反例 $f(x)=x^2\\ln|x|$（补充定义 $f(0)=0$）使 $x=0$ 为严格极大值点，可无争议地否定 D（按人教 A 版严格极值定义，常函数 $f(x)\\equiv 0$ 亦无极小值点），故正确选项为 ABC。",
   deconstruction: {
     onion: {
       baseModels: [
@@ -53,7 +53,7 @@ export const PROBLEM_2023_XKB1_MATH_11: FinaleProblem = {
           name: "极值点定义的严格辨析",
           textbookModule: "选择性必修第二册 · 第五章 一元函数的导数及其应用",
           coreIdea:
-            "判断极值点必须看函数值在 $x=0$ 附近是否严格（或非严格）达到局部最小；常数函数或 $x^2\\ln|x|$ 均直接推翻“必为极小值点”。",
+            "主反例 $f(x)=x^2\\ln|x|$（$f(0)=0$）在 $x=0$ 处取严格极大值，无论采用严格还是非严格极值定义都能推翻 D；按人教 A 版严格极值定义，常函数 $f(x)\\equiv 0$ 也可辅助否定 D。",
           relatedRoute: "/derivative-monotonicity",
           relatedRouteLabel: "打开导数单调性与极值实验室",
         },
@@ -77,7 +77,7 @@ export const PROBLEM_2023_XKB1_MATH_11: FinaleProblem = {
         signal: "选项 D 断言“$x=0$ 为 $f(x)$ 的极小值点”",
         triggeredModel: "同除变量识别原型 + 构造反例",
         hiddenTrap: "全称性结论只需一个反例即可否决；注意 $f(x)=x^2\\ln|x|$ 在 $x=0$ 处须补充定义 $f(0)=0$。",
-        firstAction: "先试最简反例 $f(x)\\equiv 0$；再验证 $g(x)=\\begin{cases}x^2\\ln|x|,&x\\neq 0,\\\\0,&x=0\\end{cases}$。",
+        firstAction: "优先构造非平凡反例 $g(x)=\\begin{cases}x^2\\ln|x|,&x\\neq 0,\\\\0,&x=0\\end{cases}$；按严格极值定义亦可用 $f(x)\\equiv 0$ 辅助核验。",
       },
     ],
     logicSteps: [
@@ -96,7 +96,7 @@ export const PROBLEM_2023_XKB1_MATH_11: FinaleProblem = {
         motivation:
           "抽象函数选择题里遇到“必为极大/极小值点”这种绝对化判断，第一反应是用零函数或找对数原型构造反例。两边除以 $x^2y^2$ 就能看出它就是对数函数穿了件马甲！",
         derivation:
-          "对选项 D，先考虑常函数 $f(x)\\equiv 0$：对任意 $x,y\\in\\mathbb{R}$ 均满足 $0=y^2\\cdot 0+x^2\\cdot 0$，但常函数无极小值点（按严格极值定义不成立）。\n进一步构造非平凡反例：当 $x,y\\neq 0$ 时将方程同除以 $x^2y^2$ 得\n$\\frac{f(xy)}{x^2y^2}=\\frac{f(x)}{x^2}+\\frac{f(y)}{y^2}.$\n由此令 $f(x)=\\begin{cases}x^2\\ln|x|,&x\\neq 0,\\\\0,&x=0.\\end{cases}$ 检验满足全部条件：当 $x,y\\neq 0$ 时 $x^2y^2\\ln|xy|=y^2(x^2\\ln|x|)+x^2(y^2\\ln|y|)$；当 $x=0$ 或 $y=0$ 时两边均为 $0$。而对任意 $x\\in(-1,0)\\cup(0,1)$ 有 $\\ln|x|<0$，故 $f(x)<0=f(0)$，此时 $x=0$ 为**极大值点**而非极小值点！因此 **D 错误**。\n综上，选 ABC。",
+          "对选项 D，当 $x,y\\neq 0$ 时将方程同除以 $x^2y^2$ 得\n$\\frac{f(xy)}{x^2y^2}=\\frac{f(x)}{x^2}+\\frac{f(y)}{y^2}.$\n由此构造主反例 $f(x)=\\begin{cases}x^2\\ln|x|,&x\\neq 0,\\\\0,&x=0.\\end{cases}$ 检验满足全部条件：当 $x,y\\neq 0$ 时 $x^2y^2\\ln|xy|=y^2(x^2\\ln|x|)+x^2(y^2\\ln|y|)$；当 $x=0$ 或 $y=0$ 时两边均为 $0$。而对任意 $x\\in(-1,0)\\cup(0,1)$ 有 $\\ln|x|<0$，故 $f(x)<0=f(0)$，此时 $x=0$ 为**严格极大值点**而非极小值点，无论采用何种极值定义均推翻 D！因此 **D 错误**。\n（注：按 2019 人教 A 版严格极值定义，常函数 $f(x)\\equiv 0$ 无极小值点，亦可作辅助反例。）\n综上，选 ABC。",
       },
     ],
     hintCards: [
@@ -157,12 +157,12 @@ export const PROBLEM_2023_XKB1_MATH_11: FinaleProblem = {
         prompt:
           "两边同除 $x^2y^2$ 可识别出非平凡原型 $f(x)=x^2\\ln|x|$（$f(0)=0$）。在 $0<|x|<1$ 时它与 $f(0)$ 谁大？因此选什么？",
         expectedKeywords: ["小于0", "极大", "D错", "ABC", "0"],
-        successFeedback: "通关！$0<|x|<1$ 时 $x^2\\ln|x|<0=f(0)$，说明 $x=0$ 可为极大值点，常函数也可推翻 D，故选 ABC！",
+        successFeedback: "通关！$0<|x|<1$ 时 $x^2\\ln|x|<0=f(0)$，故 $x=0$ 为严格极大值点，彻底推翻 D，选 ABC！",
         diagnostics: {
           missed_condition:
             "记住要推翻“$x=0$ 为极小值点”，只需找出一个满足方程但不满足极小值定义的函数即可。",
           wrong_model:
-            "常函数 $f(x)\\equiv 0$ 或 $f(x)=x^2\\ln|x|$ 都是极佳的反例原型。",
+            "优先用非平凡原型 $f(x)=x^2\\ln|x|$（$f(0)=0$），它使 $x=0$ 为严格极大值点，可无争议否定 D。",
           tool_conversion_stuck:
             "当 $0<|x|<1$ 时，$\\ln|x|$ 是正数还是负数？乘以 $x^2>0$ 后符号如何？",
           calculation_slip:
@@ -173,7 +173,7 @@ export const PROBLEM_2023_XKB1_MATH_11: FinaleProblem = {
     closingSummary: [
       "乘法型抽象函数方程第一动作永远是赋值 $(0,0),(1,1),(-1,-1)$ 并令 $y=-1$ 验奇偶。",
       "两边同除 $x^2y^2$ 能瞬间显形对数结构 $f(x)=c\\cdot x^2\\ln|x|$。",
-      "选择题中断言极值类型的选项，优先用零函数或原型取反造反例秒杀。",
+      "选择题中断言极值类型的选项，优先用非平凡原型 $x^2\\ln|x|$ 造严格反例，避免定义口径争议。",
     ],
     variantQuestion:
       "若改用 $f(x)=-x^2\\ln|x|$（$f(0)=0$），请口述此时 $x=0$ 是极大值点还是极小值点？",

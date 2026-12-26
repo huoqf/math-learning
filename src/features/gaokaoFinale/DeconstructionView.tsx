@@ -55,18 +55,18 @@ export function DeconstructionView({
   const isExtendedRef = isExtendedReferenceProblem(problem);
 
   const anchorBadge =
-    problem.answerAnchorStatus === "official_verified"
+    problem.answerAnchorStatus === "pdf_verified"
       ? {
-          label: "官方标准答案已锚定",
+          label: "PDF 参考答案已核对",
           cls: "border-emerald-300 bg-emerald-50 text-emerald-800",
         }
-      : problem.answerAnchorStatus === "official_with_pdf_typo_fixed"
+      : problem.answerAnchorStatus === "pdf_typo_fixed"
         ? {
-            label: "官方答案已锚定（已修复 PDF 笔误）",
+            label: "PDF 参考答案已核对（已修正排版笔误）",
             cls: "border-sky-300 bg-sky-50 text-sky-800",
           }
         : {
-            label: "未提供标准答案，关键数值与临界条件请二次核对",
+            label: "未提供参考答案，关键数值与临界条件请二次核对",
             cls: "border-amber-300 bg-amber-50 text-amber-800",
           };
 
@@ -194,7 +194,7 @@ export function DeconstructionView({
           />
         </div>
 
-        {/* 默认折叠官方答案 */}
+        {/* 默认折叠核对参考答案 */}
         <div className="mt-3.5">
           <button
             type="button"
@@ -202,8 +202,8 @@ export function DeconstructionView({
             className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
           >
             {showOfficialAnswer
-              ? "▾ 收起官方标准答案"
-              : "▸ 查看官方标准答案（建议先看拆解或提示卡）"}
+              ? "▾ 收起核对参考答案"
+              : "▸ 查看核对参考答案（建议先看拆解或提示卡）"}
           </button>
           {showOfficialAnswer && (
             <div className="mt-2.5 rounded-lg border border-emerald-200 bg-emerald-50/60 p-4">

@@ -32,7 +32,7 @@ export const PROBLEM_2024_XKB2_MATH_19: FinaleProblem = {
     "(2) 见解析（利用平方差 $x^2-y^2=9$ 消去 $x_n+x_{n+1}$，得 $x_{n+1}-y_{n+1}=\\frac{1+k}{1-k}(x_n-y_n)$）；",
     "(3) 见解析（利用向量共线证得 $P_n P_{n+3}\\parallel P_{n+1}P_{n+2}$，同底等高即得 $S_n=S_{n+1}$）。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 11 页的 2 处解析错误：① 第 (1) 问解析 OCR 错乱（误写为斜率 $-\\frac{1}{2}$ 及 $\\frac{x_n^2}{a^2}$）；② 第 (3) 问网传解析错误宣称“$(x_n,y_n)$ 等比”且面积公式缺项，已改写为严谨的等底平行线（向量共线）证明。",
   deconstruction: {

@@ -29,9 +29,9 @@ export const PROBLEM_2024_XKB2_MATH_11: FinaleProblem = {
     "D. 存在 $a$，使得点 $(1,f(1))$ 为曲线 $y=f(x)$ 的对称中心",
   ].join("\n"),
   officialAnswer: "AD。",
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已通过高分辨率原页第 5 页核对并独立验算：官方答案 AD 正确；修正原 PDF 解析首行将 $2x^3-3ax^2+1$ 误 OCR 识别为 $2x\\sqrt{3}-3ax\\sqrt{2}+1$ 的排版笔误。",
+    "已通过高分辨率原页第 5 页核对并独立验算：PDF 参考答案 AD 正确；修正原 PDF 解析首行将 $2x^3-3ax^2+1$ 误 OCR 识别为 $2x\\sqrt{3}-3ax\\sqrt{2}+1$ 的排版笔误。",
   deconstruction: {
     onion: {
       baseModels: [

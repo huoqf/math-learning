@@ -30,9 +30,9 @@ export const PROBLEM_2024_XKB2_MATH_17: FinaleProblem = {
     "(1) 见解析（余弦定理 + 勾股逆定理证 $EF\\perp AD$，翻折后得 $EF\\perp$ 平面 $PED$）；",
     "(2) $\\frac{8\\sqrt{65}}{65}$。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已通过高分辨率原页第 8–9 页核对并独立验算：官方答案 $\\frac{8\\sqrt{65}}{65}$ 正确，但原 PDF 第 9 页解析存在严重逻辑缺陷（第 (1) 问误将空间点 $P$ 当作平面二维坐标求解；第 (2) 问漏证 $PE\\perp$ 平面 $BCDE$ 且跳用非课标空间截距式）。已全部按 2019 新课标标准综合法与空间向量法重构验算。",
+    "已通过高分辨率原页第 8–9 页核对并独立验算：PDF 参考答案 $\\frac{8\\sqrt{65}}{65}$ 正确，但原 PDF 第 9 页解析存在严重逻辑缺陷（第 (1) 问误将空间点 $P$ 当作平面二维坐标求解；第 (2) 问漏证 $PE\\perp$ 平面 $BCDE$ 且跳用非课标空间截距式）。已全部按 2019 新课标标准综合法与空间向量法重构验算。",
   deconstruction: {
     onion: {
       baseModels: [

@@ -30,7 +30,7 @@ export const PROBLEM_2023_XKB1_MATH_19: FinaleProblem = {
     "(1) 当 $a\\le 0$ 时，$f(x)$ 在 $\\mathbb{R}$ 上单调递减；当 $a>0$ 时，$f(x)$ 在 $(-\\infty,-\\ln a)$ 上单调递减，在 $(-\\ln a,+\\infty)$ 上单调递增；",
     "(2) 见解析（求得 $f(x)_{\\min}=a^2+1+\\ln a$，再证 $g(a)=a^2-\\ln a-\\frac{1}{2}$ 的最小值 $\\frac{\\ln 2}{2}>0$）。",
   ].join("\n"),
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页第 4 页核对并独立验算：当 $a>0$ 时 $x_0=-\\ln a$，代入 $f(x_0)=a\\cdot\\frac{1}{a}+a^2+\\ln a=a^2+1+\\ln a$；作差得 $g(a)=a^2-\\ln a-\\frac{1}{2}$，在 $a=\\frac{\\sqrt{2}}{2}$ 取最小值 $\\frac{\\ln 2}{2}>0$。",
   deconstruction: {

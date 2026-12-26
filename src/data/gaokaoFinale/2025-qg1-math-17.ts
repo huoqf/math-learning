@@ -33,7 +33,7 @@ export const PROBLEM_2025_QG1_MATH_17: FinaleProblem = {
     "(2)(i) 建系解得球心 $O(0,1,0)$，竖坐标 $z=0$，故 $O$ 在平面 $ABCD$ 上（且在棱 $AD$ 上，$OA=1$）；",
     "(2)(ii) 直线 $AC$ 与直线 $PO$ 所成角的余弦值为 $\\frac{\\sqrt{2}}{3}$。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 13 页的 2 处问题：① 方程 ④ 误将点 $D(0,\\sqrt{3}+1,0)$ 写作 $(y-\\sqrt{2}-1)^2$（实为 $(y-\\sqrt{3}-1)^2$）；② 第 (ii) 问解析在“$OA=1$”后被截断，已补全空间向量夹角计算，验算结果为 $\\frac{\\sqrt{2}}{3}$。",
   deconstruction: {

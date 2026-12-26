@@ -29,7 +29,7 @@ export const PROBLEM_2025_QG2_MATH_10: FinaleProblem = {
     "D. $x=-1$ 是 $f(x)$ 的极大值点",
   ].join("\n"),
   officialAnswer: "ABD。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：当 $x>0$ 时 $f(x)$ 在 $x=1$ 处取极小值 $2-2e$，由原点对称知 $x=-1$ 为极大值点且 $f(-1)=2e-2>2$，直接证伪选项 C。",
   deconstruction: {

@@ -32,7 +32,7 @@ export const PROBLEM_2024_XKB1_MATH_19: FinaleProblem = {
     "(2) 见解析（前 $14$ 项删去 $2,13$ 后按公差 $3$ 拆为 $\\{1,4,7,10\\},\\{3,6,9,12\\},\\{5,8,11,14\\}$，剩余项每连续 $4$ 项一组）；",
     "(3) 见解析（构造两类互不相交的可分对，共 $m^2+m+1$ 对，从而 $P_m\\ge\\frac{m^2+m+1}{(2m+1)(4m+1)}>\\frac{1}{8}$）。",
   ].join("\n"),
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算全部三问构造：第 (3) 问 B 类可分对覆盖 $4t+2\\,(t\\ge 2)$ 项区间并给出显式等差分组，验证无重无漏。",
   deconstruction: {

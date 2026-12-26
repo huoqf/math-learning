@@ -32,7 +32,7 @@ export const PROBLEM_2025_QG2_MATH_19: FinaleProblem = {
     "(2) $p=\\frac{2}{3}$；",
     "(3) 见解析（利用临界状态一步转移与组合恒等式 $C_{2m+1}^{m+1}-C_{2m}^{m+1}=C_{2m}^m$ 证明）。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 12–13 页的 3 处排版错误：① 原 PDF 将解答题顺排误标为“第 16 题”（实际为全国二卷压轴第 19 题，17 分）；② 第 (3) 问左半解析误写“$p<q$，由条件 $q=1-p<\\frac{1}{2}<q$”，实为化简得 $(q-p)C_{2m}^{m+1}p^m q^m<0$（因 $p>\\frac{1}{2}>q$）；③ 第 (3) 问右半解析多处漏写下标 $2$（如 $a_{m+1}$ 实为 $a_{2m+1}$）。",
   deconstruction: {

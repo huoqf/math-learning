@@ -24,7 +24,7 @@ export const PROBLEM_2026_QG2_MATH_14: FinaleProblem = {
   stem:
     "球 $O$ 的体积为 $4\\sqrt{3}\\pi$，$A,B,C,D$ 四点均在球 $O$ 的球面上，$\\triangle ABC$ 为等边三角形，$DA=DB=DC=\\sqrt{2}$，则 $\\triangle ABC$ 的面积为 $\\underline{\\qquad}$。",
   officialAnswer: "$\\frac{5\\sqrt{3}}{4}$。",
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 5 页 1 处排版笔误：原式 $3=(\\sqrt{3}-\\sqrt{2-r^2})^2$ 漏写 $+r^2$，补齐为 $3=(\\sqrt{3}-\\sqrt{2-r^2})^2+r^2$ 后展开直接得 $2\\sqrt{3}\\sqrt{2-r^2}=2\\implies r^2=\\frac{5}{3}$，结果仍为 $\\frac{5\\sqrt{3}}{4}$。",
   deconstruction: {

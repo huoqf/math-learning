@@ -30,9 +30,9 @@ export const PROBLEM_2026_QG2_MATH_17: FinaleProblem = {
     "(1) 见解析（两次运用线面垂直的判定定理与性质定理）；",
     "(2) $\\frac{\\sqrt{6}}{3}$。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已通过高分辨率原页第 10–12 页核对：PDF 官方答案 $\\frac{\\sqrt{6}}{3}$ 正确，但第 12 页解析在求得法向量 $\\vec{n}=\\left(\\frac{\\sqrt{6}}{2},-\\sqrt{2},1\\right)$ 后截断缺失了最后代入线面角公式一步。已通过空间向量法与等体积几何法双方法独立验算补全。",
+    "已通过高分辨率原页第 10–12 页核对：PDF 参考答案 $\\frac{\\sqrt{6}}{3}$ 正确，但第 12 页解析在求得法向量 $\\vec{n}=\\left(\\frac{\\sqrt{6}}{2},-\\sqrt{2},1\\right)$ 后截断缺失了最后代入线面角公式一步。已通过空间向量法与等体积几何法双方法独立验算补全。",
   deconstruction: {
     onion: {
       baseModels: [

@@ -29,7 +29,7 @@ export const PROBLEM_2025_QG1_MATH_11: FinaleProblem = {
     "D. $\\sin A+\\sin B=\\frac{\\sqrt{6}}{2}$",
   ].join("\n"),
   officialAnswer: "ACD。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：反证法严密锁死 $A+B=\\frac{\\pi}{2}$（即 $C=\\frac{\\pi}{2}$），再由面积公式解得 $AB=\\sqrt{2}$、$AC^2+BC^2=2$、$\\sin A+\\sin B=\\frac{\\sqrt{6}}{2}$。",
   deconstruction: {

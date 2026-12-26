@@ -29,9 +29,9 @@ export const PROBLEM_2023_XKB1_MATH_12: FinaleProblem = {
     "D. 底面直径为 $1.2\\,\\text{m}$，高为 $0.01\\,\\text{m}$ 的圆柱体",
   ].join("\n"),
   officialAnswer: "ABD。",
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已通过高分辨率原页第 2–3 页核对：官方答案 ABD 正确；修正原 PDF 第 2 页将“棱长为 $1$”误 OCR 为“核长为 $1$”的笔误，并补全原 PDF 缺失的解析，重点用向量坐标严格证明了选项 D 的圆柱体在厚度 $0.01\\,\\text{m}$ 时仍完全落在正方体内。",
+    "已通过高分辨率原页第 2–3 页核对：PDF 参考答案 ABD 正确；修正原 PDF 第 2 页将“棱长为 $1$”误 OCR 为“核长为 $1$”的笔误，并补全原 PDF 缺失的解析，重点用向量坐标严格证明了选项 D 的圆柱体在厚度 $0.01\\,\\text{m}$ 时仍完全落在正方体内。",
   deconstruction: {
     onion: {
       baseModels: [

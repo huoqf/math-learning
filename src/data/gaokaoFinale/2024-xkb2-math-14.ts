@@ -29,7 +29,7 @@ export const PROBLEM_2024_XKB2_MATH_14: FinaleProblem = {
     "第 $4$ 行：$15,\\;24,\\;34,\\;44$",
   ].join("\n"),
   officialAnswer: "$24$；$112$。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页第 6 页方格表逐格核对并验算：选法总数 $A_4^4=24$；分离每列十位恒定和 $10+20+30+40=100$，个位四行最大值之和 $1+3+3+5=12$，且取 $(1,2),(2,3),(3,4),(4,1)$ 得 $21+33+43+15=112$ 可达。",
   deconstruction: {

@@ -29,7 +29,7 @@ export const PROBLEM_2024_XKB1_MATH_11: FinaleProblem = {
     "D. 当点 $(x_0,y_0)$ 在 $C$ 上时，$y_0\\le\\frac{4}{x_0+2}$",
   ].join("\n"),
   officialAnswer: "ABD。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：在第一象限取 $x=\\frac{3}{2}$ 得 $y^2=\\frac{16}{(7/2)^2}-\\frac{1}{4}=\\frac{207}{196}>1$，直接证伪选项 C（纵坐标最大值严格大于 $1$）。",
   deconstruction: {

@@ -463,47 +463,53 @@ export function ProblemSidebar({
           )}
         </button>
         {archiveExpanded && (
-          <ul className="mt-3 space-y-2 text-[13px]">
-            {PDF_ARCHIVE_CATALOG.map((item) => (
-              <li
-                key={item.filename}
-                className="rounded-lg border border-neutral-200 bg-white p-2.5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-semibold text-neutral-800">
-                      {item.year} {item.paper}
-                    </span>
-                    {item.materialRole === "extended-reference" && (
-                      <span
-                        className={`rounded border px-2 py-0.5 text-[13px] font-medium ${EXTENDED_REFERENCE_BADGE.badgeClass}`}
-                      >
-                        {EXTENDED_REFERENCE_BADGE.label}
+          <div className="mt-3 space-y-2.5">
+            <p className="rounded-lg border border-neutral-200 bg-white/80 px-3 py-2 text-[13px] leading-relaxed text-neutral-500">
+              选录口径：各卷仅精选压轴子集（19 题制为选填末题与 Q17–19；22
+              题制为 Q11/12/16 与后三/四道大题，按实考难度微调）。
+            </p>
+            <ul className="space-y-2 text-[13px]">
+              {PDF_ARCHIVE_CATALOG.map((item) => (
+                <li
+                  key={item.filename}
+                  className="rounded-lg border border-neutral-200 bg-white p-2.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-semibold text-neutral-800">
+                        {item.year} {item.paper}
                       </span>
-                    )}
-                  </div>
-                  <span
-                    className={`rounded px-2 py-0.5 text-[13px] font-medium ${
-                      item.status === "partial"
-                        ? "bg-indigo-100 text-indigo-700"
+                      {item.materialRole === "extended-reference" && (
+                        <span
+                          className={`rounded border px-2 py-0.5 text-[13px] font-medium ${EXTENDED_REFERENCE_BADGE.badgeClass}`}
+                        >
+                          {EXTENDED_REFERENCE_BADGE.label}
+                        </span>
+                      )}
+                    </div>
+                    <span
+                      className={`rounded px-2 py-0.5 text-[13px] font-medium ${
+                        item.status === "partial"
+                          ? "bg-indigo-100 text-indigo-700"
+                          : item.status === "complete"
+                            ? "bg-emerald-100 text-emerald-700"
+                            : "bg-neutral-100 text-neutral-600"
+                      }`}
+                    >
+                      {item.status === "partial"
+                        ? `已录 ${item.ingestedProblemIds.length} 题`
                         : item.status === "complete"
-                          ? "bg-emerald-100 text-emerald-700"
-                          : "bg-neutral-100 text-neutral-600"
-                    }`}
-                  >
-                    {item.status === "partial"
-                      ? `已录 ${item.ingestedProblemIds.length} 题`
-                      : item.status === "complete"
-                        ? "已完成"
-                        : "待录入"}
-                  </span>
-                </div>
-                <p className="mt-1 leading-relaxed text-neutral-600">
-                  {item.note}
-                </p>
-              </li>
-            ))}
-          </ul>
+                          ? "压轴已录完"
+                          : "待录入"}
+                    </span>
+                  </div>
+                  <p className="mt-1 leading-relaxed text-neutral-600">
+                    {item.note}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
     </aside>

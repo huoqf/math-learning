@@ -142,8 +142,8 @@ export function buildCoachSystemPrompt(
 ): string {
   const anchorWarning =
     problem.answerAnchorStatus === "self_verified_unanchored"
-      ? "注意：本题未提供官方标准答案，内部校验时需保持谨慎，提醒关键数值二次核对。"
-      : `本题官方标准答案已锚定为：\n${problem.officialAnswer}`;
+      ? "注意：本题未提供 PDF 参考答案，内部校验时需保持谨慎，提醒关键数值二次核对。"
+      : `本题核对参考答案已锚定为：\n${problem.officialAnswer}`;
 
   const checkpoints = problem.coachScript.checkpoints;
   const activeCheckpoint = checkpoints[currentStepIndex];

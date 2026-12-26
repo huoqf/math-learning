@@ -30,7 +30,7 @@ export const PROBLEM_2023_XKB2_MATH_21: FinaleProblem = {
     "(1) $\\frac{x^2}{4}-\\frac{y^2}{16}=1$；",
     "(2) 见解析（点 $P$ 恒在定直线 $x=-1$ 上）。",
   ].join("\n"),
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页第 6–7 页核对并独立验算：设直线 $x=ty-4$，由韦达得 $ty_1y_2=\\frac{3}{2}(y_1+y_2)$，代入 $\\frac{x+2}{x-2}=\\frac{y_2(ty_1-2)}{y_1(ty_2-6)}$ 恰好约去 $(3y_1-y_2)$ 得 $-\\frac{1}{3}$，解得定直线 $x=-1$。",
   deconstruction: {

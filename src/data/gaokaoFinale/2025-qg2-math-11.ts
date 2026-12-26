@@ -29,7 +29,7 @@ export const PROBLEM_2025_QG2_MATH_11: FinaleProblem = {
     "D. 当 $a=\\sqrt{2}$ 时，四边形 $NA_1MA_2$ 的面积为 $8\\sqrt{3}$",
   ].join("\n"),
   officialAnswer: "ACD。",
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 7 页解析的 2 处笔误：① 选项 B 中误印 $|MA_1|=\\sqrt{3}|MA_2|$（由 $\\angle A_1MA_2=\\frac{\\pi}{6}$ 应为 $|MA_1|=\\frac{2}{\\sqrt{3}}|MA_2|$）；② 选项 D 中面积式误印 $|MA_1|\\cdot|MA_2|$（应为平行四边形底乘高 $|A_1A_2|\\cdot|MA_2|=2ab=8\\sqrt{3}$）。",
   deconstruction: {

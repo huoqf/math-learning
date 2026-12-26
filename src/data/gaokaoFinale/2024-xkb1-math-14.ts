@@ -24,7 +24,7 @@ export const PROBLEM_2024_XKB1_MATH_14: FinaleProblem = {
   stem:
     "甲、乙两人各有四张卡片，每张卡片上标有一个数字，甲的卡片上分别标有数字 $1,3,5,7$，乙的卡片上分别标有数字 $2,4,6,8$。两人进行四轮比赛，在每轮比赛中，两人各自从自己持有的卡片中随机选一张，并比较所选卡片上数字的大小，数字大的人得 $1$ 分，数字小的人得 $0$ 分，然后各自弃置此轮所选的卡片（弃置的卡片在此后的轮次中不能使用）。则四轮比赛后，甲的总得分不小于 $2$ 的概率为 $\\underline{\\qquad}$。",
   officialAnswer: "$\\frac{1}{2}$（或 $0.5$）。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并穷举全部 $4!=24$ 种匹配验算：甲得 $0$ 分有 $1$ 种，得 $1$ 分有 $11$ 种，得 $2$ 分有 $11$ 种，得 $3$ 分有 $1$ 种，故 $P(\\text{得分}\\ge 2)=\\frac{11+1}{24}=\\frac{1}{2}$。",
   deconstruction: {

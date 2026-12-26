@@ -30,7 +30,7 @@ export const PROBLEM_2025_QG2_MATH_17: FinaleProblem = {
     "(1) 见解析（先证平面 $A'EB\\parallel$ 平面 $CD'F$，再推线面平行）；",
     "(2) 二面角的正弦值为 $\\frac{\\sqrt{42}}{7}$。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 9–10 页的 2 处笔误：① 原 PDF 将本题顺排误标为“第 14 题”（实际为全国二卷第 17 题，15 分）；② 第 (1) 问解析中误将“平面 $CD'F$”印为“平面 $CD'E$”。",
   deconstruction: {

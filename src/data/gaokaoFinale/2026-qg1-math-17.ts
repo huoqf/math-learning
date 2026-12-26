@@ -33,7 +33,7 @@ export const PROBLEM_2026_QG1_MATH_17: FinaleProblem = {
     "(2)(i) $P(X>k)=(1-p)^k$；",
     "(2)(ii) 见解析（利用事件包含关系 $\\{X>k+m\\}\\subseteq\\{X>k\\}$ 与条件概率公式直接约分得证）。",
   ].join("\n"),
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：第 (1) 问概率总和 $\\frac{9+6+4+8}{27}=\\frac{27}{27}=1$，且 $X=4$ 包含“前 $3$ 次未中、第 $4$ 次无论中与否”两类情况。",
   deconstruction: {

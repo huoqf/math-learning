@@ -101,14 +101,14 @@ describe("gaokaoFinale 红线校验器与题库契约", () => {
     expect(validateProblemRedlines(isolatedOk).passed).toBe(true);
   });
 
-  it("未锚定官方答案时触发二次核对警告", () => {
+  it("未锚定参考答案时触发二次核对警告", () => {
     const base = cloneProblem(FINALE_PROBLEMS[0]);
     const report = validateProblemRedlines({
       ...base,
       answerAnchorStatus: "self_verified_unanchored",
     });
     expect(
-      report.warnings.some((w) => w.includes("未提供官方标准答案")),
+      report.warnings.some((w) => w.includes("未提供参考答案")),
     ).toBe(true);
   });
 
@@ -565,14 +565,22 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
 
     const groups = groupProblemsByYearPaper(FINALE_PROBLEMS);
     for (const g of groups) {
-      const isPaper2 =
-        g.title.includes("全国二卷") || g.title.includes("新课标II卷");
-      if (isPaper2) {
+      const isExtRef = g.problems.every((p) => isExtendedReferenceProblem(p));
+      if (isExtRef) {
         expect(g.badgeLabel).toBe(EXTENDED_REFERENCE_BADGE.label);
       } else {
         expect(g.badgeLabel).toBeUndefined();
       }
     }
+
+    const overridden: FinaleProblem = {
+      ...cloneProblem(paper1Problems[0]),
+      id: "synthetic-override-test",
+      materialRole: "extended-reference",
+    };
+    expect(isExtendedReferenceProblem(overridden)).toBe(true);
+    const overriddenGroups = groupProblemsByYearPaper([overridden]);
+    expect(overriddenGroups[0].badgeLabel).toBe(EXTENDED_REFERENCE_BADGE.label);
 
     const extCatalog = PDF_ARCHIVE_CATALOG.filter(
       (item) => item.materialRole === "extended-reference",

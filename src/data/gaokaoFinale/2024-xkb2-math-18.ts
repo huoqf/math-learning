@@ -33,9 +33,9 @@ export const PROBLEM_2024_XKB2_MATH_18: FinaleProblem = {
     "(2) (i) 应该由甲参加第一阶段比赛；",
     "(ii) 应该由甲参加第一阶段比赛。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已通过高分辨率原页第 9–10 页核对并独立验算：官方答案 (1) $0.686$、(2)(i) 甲、(2)(ii) 甲 正确；修正原 PDF 第 9 页将“比赛成绩为 $0$ 分”错印为“比赛成员为 $0$ 分”及第 10 页解析的严重 OCR 乱码（$0.6^3$ 错印为 $\\theta.\\sigma^2$、$15q$ 错印为 $159$、$p$ 与 $q$ 混淆），全部重构为严谨的作差因式分解推导。",
+    "已通过高分辨率原页第 9–10 页核对并独立验算：PDF 参考答案 (1) $0.686$、(2)(i) 甲、(2)(ii) 甲 正确；修正原 PDF 第 9 页将“比赛成绩为 $0$ 分”错印为“比赛成员为 $0$ 分”及第 10 页解析的严重 OCR 乱码（$0.6^3$ 错印为 $\\theta.\\sigma^2$、$15q$ 错印为 $159$、$p$ 与 $q$ 混淆），全部重构为严谨的作差因式分解推导。",
   deconstruction: {
     onion: {
       baseModels: [

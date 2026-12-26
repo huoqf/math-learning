@@ -32,7 +32,7 @@ export const PROBLEM_2023_XKB1_MATH_21: FinaleProblem = {
     "(2) 第 $i$ 次投篮的人是甲的概率为 $a_i=\\frac{1}{6}\\left(\\frac{2}{5}\\right)^{i-1}+\\frac{1}{3}$；",
     "(3) $E(Y)=\\frac{n}{3}+\\frac{5}{18}-\\frac{1}{9}\\left(\\frac{2}{5}\\right)^{n-1}$。",
   ].join("\n"),
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：当 $n=1$ 时 $E(Y)=\\frac{1}{3}+\\frac{5}{18}-\\frac{1}{9}=\\frac{1}{2}=a_1$；当 $n=2$ 时 $E(Y)=\\frac{2}{3}+\\frac{5}{18}-\\frac{2}{45}=\\frac{9}{10}=a_1+a_2=0.5+0.4$，完全一致。",
   deconstruction: {

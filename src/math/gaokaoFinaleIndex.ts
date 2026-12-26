@@ -33,19 +33,29 @@ export function getPaperSeries(paper: string): PaperSeries {
   return "paper-1";
 }
 
+export function getProblemPaperSeries(
+  problem: Pick<FinaleProblem, "paper" | "paperSeries">,
+): PaperSeries {
+  return problem.paperSeries ?? getPaperSeries(problem.paper);
+}
+
+export function getDefaultMaterialRoleBySeries(
+  series: PaperSeries,
+): FinaleMaterialRole {
+  return series === "paper-2" ? "extended-reference" : "core";
+}
+
 export function getProblemMaterialRole(
-  problem: Pick<FinaleProblem, "paper" | "materialRole">,
+  problem: Pick<FinaleProblem, "paper" | "paperSeries" | "materialRole">,
 ): FinaleMaterialRole {
   return (
     problem.materialRole ??
-    (getPaperSeries(problem.paper) === "paper-2"
-      ? "extended-reference"
-      : "core")
+    getDefaultMaterialRoleBySeries(getProblemPaperSeries(problem))
   );
 }
 
 export function isExtendedReferenceProblem(
-  problem: Pick<FinaleProblem, "paper" | "materialRole">,
+  problem: Pick<FinaleProblem, "paper" | "paperSeries" | "materialRole">,
 ): boolean {
   return getProblemMaterialRole(problem) === "extended-reference";
 }
@@ -62,7 +72,7 @@ export function getPaperSeriesCounts(
   let paper1 = 0;
   let paper2 = 0;
   for (const p of problems) {
-    if (getPaperSeries(p.paper) === "paper-2") paper2 += 1;
+    if (getProblemPaperSeries(p) === "paper-2") paper2 += 1;
     else paper1 += 1;
   }
   return {
@@ -177,8 +187,10 @@ const TOPIC_ORDER_MAP = new Map<MathTopic, number>(
   MATH_TOPIC_CATALOG.map((item, idx) => [item.id, idx]),
 );
 
-function getPaperRank(paper: string): number {
-  return getPaperSeries(paper) === "paper-1" ? 1 : 2;
+function getPaperRank(
+  problem: Pick<FinaleProblem, "paper" | "paperSeries">,
+): number {
+  return getProblemPaperSeries(problem) === "paper-1" ? 1 : 2;
 }
 
 export function getAvailableYears(
@@ -219,7 +231,10 @@ export function filterFinaleProblems(
     if (categoryFilter !== "all" && problem.category !== categoryFilter) {
       return false;
     }
-    if (paperFilter !== "all" && getPaperSeries(problem.paper) !== paperFilter) {
+    if (
+      paperFilter !== "all" &&
+      getProblemPaperSeries(problem) !== paperFilter
+    ) {
       return false;
     }
     if (yearFilter !== "all" && problem.year !== yearFilter) return false;
@@ -239,7 +254,7 @@ export function groupProblemsByYearPaper(
 ): readonly ProblemGroup[] {
   const sorted = [...problems].sort((a, b) => {
     if (a.year !== b.year) return b.year - a.year;
-    const rankDiff = getPaperRank(a.paper) - getPaperRank(b.paper);
+    const rankDiff = getPaperRank(a) - getPaperRank(b);
     if (rankDiff !== 0) return rankDiff;
     if (a.paper !== b.paper) return a.paper.localeCompare(b.paper, "zh-CN");
     return a.questionNumber - b.questionNumber;
@@ -257,7 +272,7 @@ export function groupProblemsByYearPaper(
   }
 
   return Array.from(groupMap.entries()).map(([key, items]) => {
-    const isExtRef = getPaperSeries(items[0].paper) === "paper-2";
+    const isExtRef = items.every((item) => isExtendedReferenceProblem(item));
     return {
       key,
       title: `${items[0].year} ${items[0].paper}`,
@@ -281,7 +296,7 @@ export function groupProblemsByTopic(
     const orderB = TOPIC_ORDER_MAP.get(b.topic) ?? 99;
     if (orderA !== orderB) return orderA - orderB;
     if (a.year !== b.year) return b.year - a.year;
-    const rankDiff = getPaperRank(a.paper) - getPaperRank(b.paper);
+    const rankDiff = getPaperRank(a) - getPaperRank(b);
     if (rankDiff !== 0) return rankDiff;
     return a.questionNumber - b.questionNumber;
   });

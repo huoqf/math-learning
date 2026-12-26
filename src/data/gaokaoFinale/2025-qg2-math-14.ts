@@ -24,7 +24,7 @@ export const PROBLEM_2025_QG2_MATH_14: FinaleProblem = {
   stem:
     "一个底面半径为 $4\\,\\text{cm}$、高为 $9\\,\\text{cm}$ 的封闭圆柱形容器（容器壁厚度忽略不计）内有两个半径相等的铁球，则铁球半径的最大值为 $\\underline{\\qquad}\\,\\text{cm}$。",
   officialAnswer: "$2.5$（或 $\\frac{5}{2}$）。",
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 14 页的题号顺排笔误：原 PDF 误标为“第 19 题”，实际为 2025 年全国二卷填空小压轴第 14 题。",
   deconstruction: {

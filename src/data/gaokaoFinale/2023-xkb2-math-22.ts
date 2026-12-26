@@ -29,7 +29,7 @@ export const PROBLEM_2023_XKB2_MATH_22: FinaleProblem = {
     "(1) 见解析（利用一阶导数与辅助函数单调性分别证两侧不等式）；",
     "(2) $(-\\infty,-\\sqrt{2})\\cup(\\sqrt{2},+\\infty)$。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页第 7 页核对并独立验算：最终答案 $(-\\infty,-\\sqrt{2})\\cup(\\sqrt{2},+\\infty)$ 正确；原 PDF 第 7 页解析跳用了超纲高阶记号且遗漏了临界边界 $a=\\pm\\sqrt{2}$ 与充分性证明。已全部重构为严格调用第 (1) 问双侧放缩引理的 2019 新课标满分证明。",
   deconstruction: {

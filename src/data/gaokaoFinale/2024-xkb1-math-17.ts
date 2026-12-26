@@ -30,7 +30,7 @@ export const PROBLEM_2024_XKB1_MATH_17: FinaleProblem = {
     "(1) 见解析（先证 $AD\\perp AB$ 与 $BC\\perp AB$，得 $AD\\parallel BC$ 推线面平行）；",
     "(2) $AD=\\sqrt{3}$。",
   ].join("\n"),
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：在直角三角形 $ADC$ 中以 $D$ 为原点建系，$\\cos^2\\theta=\\frac{4-t^2}{4+t^2}=\\frac{1}{7}\\implies t^2=3\\implies AD=\\sqrt{3}$。",
   deconstruction: {

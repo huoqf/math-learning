@@ -26,7 +26,7 @@ export const PROBLEM_2024_XKB2_MATH_08: FinaleProblem = {
     "A. $\\frac{1}{8}$    B. $\\frac{1}{4}$    C. $\\frac{1}{2}$    D. $1$",
   ].join("\n"),
   officialAnswer: "C（$\\frac{1}{2}$）。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：两因子均在定义域 $(-b,+\\infty)$ 上严格递增，非负恒成立等价于两零点重合 $-a=1-b$，即 $b-a=1$，故 $a^2+b^2=(b-1)^2+b^2=2\\left(b-\\frac{1}{2}\\right)^2+\\frac{1}{2}\\ge\\frac{1}{2}$。",
   deconstruction: {
@@ -36,7 +36,7 @@ export const PROBLEM_2024_XKB2_MATH_08: FinaleProblem = {
           name: "单调乘积函数的变号零点分析",
           textbookModule: "必修第一册 · 第四章 函数的零点与方程的解",
           coreIdea:
-            "两个在 $(-b,+\\infty)$ 上均严格递增的连续函数相乘，若零点不同，则在两零点之间必出现“一正一负”使乘积严格为负。",
+            "两个在 $(-b,+\\infty)$ 上均严格递增的函数相乘，若零点不同，则在两零点之间必出现“一正一负”使乘积严格为负。",
           relatedRoute: "/function-zero",
           relatedRouteLabel: "打开函数零点实验室",
         },
@@ -172,7 +172,7 @@ export const PROBLEM_2024_XKB2_MATH_08: FinaleProblem = {
       },
     ],
     closingSummary: [
-      "两个同增（或同减）连续函数的乘积恒非负，第一直觉是检验“两零点必须重合”。",
+      "两个同增（或同减）单调函数的乘积恒非负，第一直觉是检验“两零点必须重合”。",
       "用定义域端点与零点位置排查反例区间，比盲目求导快十倍且零漏解。",
       "遇 $a^2+b^2$ 配线性约束，消元配方与“原点到直线距离平方”可互为双保险。",
     ],

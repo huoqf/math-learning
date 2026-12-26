@@ -27,7 +27,7 @@ export const PROBLEM_2023_XKB2_MATH_11: FinaleProblem = {
     "C. $b^2+8ac>0$    D. $ac<0$",
   ].join("\n"),
   officialAnswer: "BCD。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页第 2 页核对并独立验算：$f'(x)=\\frac{ax^2-bx-2c}{x^3}$ 在 $(0,+\\infty)$ 上有两个不同变号零点等价于 $\\Delta=b^2+8ac>0$、$ab>0$、$ac<0$，进而推出 $bc<0$，故正确选项为 BCD。",
   deconstruction: {

@@ -26,7 +26,7 @@ export const PROBLEM_2025_QG1_MATH_08: FinaleProblem = {
     "A. $x>y>z$　　B. $x>z>y$　　C. $y>x>z$　　D. $y>z>x$",
   ].join("\n"),
   officialAnswer: "B. $x>z>y$。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：设公值为 $m$，特值 $m=0,5,8$ 分别给出 A/C/D；同时严格通过比值函数单调性证得 $z>y\\implies m>9>5\\implies y>x$，故 B 绝不可能。",
   deconstruction: {

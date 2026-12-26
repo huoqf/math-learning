@@ -33,7 +33,7 @@ export const PROBLEM_2026_QG1_MATH_18: FinaleProblem = {
     "(2)(i) 直线 $l$ 的方程为 $y=\\frac{\\sqrt{5}}{2}(x+1)$；",
     "(2)(ii) $\\tan\\angle PQR$ 的最小值为 $4\\sqrt{3}$（当 $k=\\frac{\\sqrt{3}}{2}$ 时取到）。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 14 页 1 处排版笔误：第 (2)(i) 问面积比式分母误印为 $S_{\\triangle PFQ}$（实为 $S_{\\triangle PFO}$）；同时补充验证了 $\\angle PQR$ 恒为锐角（$1+k\\cdot k_{QR}=\\frac{1}{4}>0$ 且 $x_P>x_Q,\\,x_R>x_Q$），确保去掉绝对值号严密无误。",
   deconstruction: {

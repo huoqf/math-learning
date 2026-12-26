@@ -24,7 +24,7 @@ export const PROBLEM_2026_QG1_MATH_14: FinaleProblem = {
   stem:
     "设实数 $q$ 满足：存在数列 $\\{a_n\\}$，使得对于任意 $n\\in\\mathbb{N}^*$，均有 $a_1+a_2+\\dots+a_{3n}=n^2+n$，且 $\\{a_n\\}$ 中有某连续 $9$ 项 $a_k,a_{k+1},\\dots,a_{k+8}$ 是公比为 $q$ 的等比数列，则 $q$ 的最大值为 $\\underline{\\qquad}$。",
   officialAnswer: "$\\sqrt[3]{\\frac{3}{2}}$。",
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 8 页的重大印刷笔误：题干误印“均有均有 $a_1+a_2+\\dots+a_n=n^2+n$”（漏印下标系数 $3$；若为前 $n$ 项和则 $a_n=2n$ 唯一确定，不可能含连续 $9$ 项等比数列）。结合第 9 页完整三项块解析，原题应为 $a_1+a_2+\\dots+a_{3n}=n^2+n$。",
   deconstruction: {

@@ -29,7 +29,7 @@ export const PROBLEM_2026_QG2_MATH_11: FinaleProblem = {
     "D. 当 $k=2$ 时，$\\triangle ABC$ 面积的最小值为 $\\frac{\\sqrt{3}}{15}$",
   ].join("\n"),
   officialAnswer: "ABD。",
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 9 页的严重错误：原 PDF 解析误将定点 $(-1,0)$ 写作 $(1,0)$，导致 B/C/D 全错并误判为选 AB。严格按原题定点 $(-1,0)$ 验算得 B 正确、C 错误、D 正确，最终答案为 ABD。",
   deconstruction: {

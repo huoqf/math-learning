@@ -26,7 +26,7 @@ export const PROBLEM_2024_XKB1_MATH_08: FinaleProblem = {
     "A. $f(10)>100$　　B. $f(20)>1000$　　C. $f(10)<1000$　　D. $f(20)<10000$",
   ].join("\n"),
   officialAnswer: "B. $f(20)>1000$。",
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 2 页答案框误印为“C”的严重错误：因 $f(3)$ 只要求 $>f(2)+f(1)=3$ 而无任何上界，故 C、D 均可被任意放大推翻；按斐波那契下界逐项累加得 $f(10)>89$（不保证 $>100$），而 $f(16)>1597>1000$、$f(20)>10946>1000$，故一定正确的是 B。",
   deconstruction: {

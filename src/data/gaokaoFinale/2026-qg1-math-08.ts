@@ -26,7 +26,7 @@ export const PROBLEM_2026_QG1_MATH_08: FinaleProblem = {
     "A. $-\\frac{1}{21}$　　B. $-\\frac{1}{63}$　　C. $0$　　D. $\\frac{1}{7}$",
   ].join("\n"),
   officialAnswer: "A. $-\\frac{1}{21}$。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：全集 $U$ 共 $4^3=64$ 个点，坐标和总和为 $0$，剔除 $P(1,1,1)$ 后剩余 $63$ 个点的总和为 $-3$，故 $E(X)=\\frac{-3}{63}=-\\frac{1}{21}$。",
   deconstruction: {

@@ -32,7 +32,7 @@ export const PROBLEM_2024_XKB1_MATH_18: FinaleProblem = {
     "(2) 见解析（证明对任意 $x\\in(0,2)$ 有 $f(x)+f(2-x)=2a$，故曲线关于点 $(1,a)$ 中心对称）；",
     "(3) $b$ 的取值范围为 $\\left[-\\frac{2}{3},+\\infty\\right)$（即 $b\\ge -\\frac{2}{3}$）。",
   ].join("\n"),
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：第 (3) 问由连续性与中心对称先锁定 $f(1)=-2\\implies a=-2$，再通过换元 $t=x-1\\in(0,1)$ 严格证明充分性与必要性，得出 $b\\ge -\\frac{2}{3}$。",
   deconstruction: {

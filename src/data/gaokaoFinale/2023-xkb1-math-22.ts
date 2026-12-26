@@ -30,7 +30,7 @@ export const PROBLEM_2023_XKB1_MATH_22: FinaleProblem = {
     "(1) $y=x^2+\\frac{1}{4}$（或 $x^2=y-\\frac{1}{4}$）；",
     "(2) 见解析（利用垂直斜率乘积为 $-1$、三角不等式放缩与导数最小值，并由取等条件 $k=1$ 与 $k=\\frac{\\sqrt{2}}{2}$ 互斥证得严格大于 $3\\sqrt{3}$）。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页第 6–7 页核对并独立验算，修正原 PDF 第 7 页 2 处排版笔误：① 第 (1) 问“准线为 $y=$”漏印 $0$；② 第 (2) 问辅助函数 $f(x)=\\frac{(1+x)^3}{x}$ 分母误印为 $k$，并显式补全了证明严格不等号 $>$ 必需的“两次放缩取等条件互斥”说明。",
   deconstruction: {

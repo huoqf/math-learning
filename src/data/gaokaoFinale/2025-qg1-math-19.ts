@@ -31,7 +31,7 @@ export const PROBLEM_2025_QG1_MATH_19: FinaleProblem = {
     "(2) 见解析（利用余弦函数 $2\\pi$-周期性与偶性归约到 $a_0\\in[0,\\pi]$，分类选取 $y_0=a_0$ 或 $y_0=\\theta$ 即可证得）；",
     "(3) $b$ 的最小值为 $3\\sqrt{3}$。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 15 页的 2 处排版笔误：① 第 (2) 问网传 PDF 写成开区间 $(a-\\theta,a+\\theta)$，但在 $a=0$ 时开区间内任意 $y$ 均满足 $|y|<\\theta$ 故 $\\cos y>\\cos\\theta$，命题不成立（原页解析末尾亦写作闭区间 $[a-\\theta,a+\\theta]$），已修正为闭区间；② 第 (3) 问原页混用了字母 $t$ 与 $\\varphi$，已统一为 $\\varphi$。",
   deconstruction: {

@@ -33,7 +33,7 @@ export const PROBLEM_2025_QG2_MATH_18: FinaleProblem = {
     "(2)① 见解析（利用 $f'(x)=\\frac{3kx^2(x_1-x)}{1+x}$ 与辅助函数 $u(x)=\\frac{x^2}{1+x}$ 单调递增严格证明 $g'(t)<0$）；",
     "(2)② $2x_1>x_2$。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 11–12 页的 2 处重大错误：① 题号误顺排为“第 15 题”（实际为全国二卷第 18 题，17 分）；② 原 PDF 第 (2)① 问错误宣称 $\\varphi'(x)=-\\frac{1}{(1+x)^2}+1-6kx<0$ 在 $(0,+\\infty)$ 恒成立（事实上在 $x$ 靠近 $0$ 时 $\\varphi'(x)\\approx(2-6k)x>0$！），已彻底重写为严谨的因式分解与单调函数 $u(x)=\\frac{x^2}{1+x}$ 证明。",
   deconstruction: {

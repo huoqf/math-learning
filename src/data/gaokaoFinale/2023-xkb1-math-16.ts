@@ -24,7 +24,7 @@ export const PROBLEM_2023_XKB1_MATH_16: FinaleProblem = {
   stem:
     "已知双曲线 $C:\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\,(a>0,b>0)$ 的左、右焦点分别为 $F_1,F_2$，点 $A$ 在 $C$ 上，点 $B$ 在 $y$ 轴上，$\\overrightarrow{F_1A}\\perp\\overrightarrow{F_1B}$，$\\overrightarrow{F_2A}=-\\frac{2}{3}\\overrightarrow{F_2B}$，则 $C$ 的离心率为 $\\underline{\\qquad}$。",
   officialAnswer: "$\\frac{3\\sqrt{5}}{5}$。",
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页第 3 页核对并独立验算：设 $|AF_2|=2t$，$|BF_2|=|BF_1|=3t$，则 $|AF_1|=4t$、$a=t$；余弦定理得 $(2c)^2=\\frac{36}{5}t^2$，故 $e=\\frac{c}{a}=\\frac{3\\sqrt{5}}{5}$。",
   deconstruction: {

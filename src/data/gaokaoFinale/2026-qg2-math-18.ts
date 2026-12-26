@@ -33,7 +33,7 @@ export const PROBLEM_2026_QG2_MATH_18: FinaleProblem = {
     "(2)(i) $M$ 的方程为 $(t_0^2-2)x^2+4t_0 x+2t_0^2 y^2-2t_0^2=0\\,(y\\neq 0)$；",
     "(2)(ii) 当 $t_0=\\pm\\sqrt{2}$ 时，$M$ 为抛物线（挖去顶点）无中心点；当 $t_0\\neq\\pm\\sqrt{2}$ 且 $t_0\\neq 0$ 时，$M$ 有唯一中心点 $\\left(-\\frac{2t_0}{t_0^2-2},0\\right)$，平移到 $M'$ 后：当 $|t_0|>\\sqrt{2}$ 时 $M'$ 为椭圆（不含 $y=0$ 两点），当 $0<|t_0|<\\sqrt{2}$ 时 $M'$ 为双曲线（不含 $y=0$ 两点）。",
   ].join("\n"),
-  answerAnchorStatus: "official_with_pdf_typo_fixed",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 15–16 页的 2 处 OCR 笔误：① 题干误将“交 $y$ 轴于点 $B$”印为“交 $E$ 于点 $B$”；② 答案框误将 $t_0\\neq\\pm\\sqrt{2}$ 印为 $x_0\\neq\\sqrt{2}$。同时严格保留 $y\\neq 0$ 的挖点边界条件。",
   deconstruction: {

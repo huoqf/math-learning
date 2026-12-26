@@ -51,18 +51,31 @@ import { PROBLEM_2026_QG2_MATH_14 } from "@/data/gaokaoFinale/2026-qg2-math-14";
 import { PROBLEM_2026_QG2_MATH_17 } from "@/data/gaokaoFinale/2026-qg2-math-17";
 import { PROBLEM_2026_QG2_MATH_18 } from "@/data/gaokaoFinale/2026-qg2-math-18";
 import { PROBLEM_2026_QG2_MATH_19 } from "@/data/gaokaoFinale/2026-qg2-math-19";
-import { getPaperSeries } from "@/math/gaokaoFinaleIndex";
+import {
+  getDefaultMaterialRoleBySeries,
+  getPaperSeries,
+  getProblemMaterialRole,
+} from "@/math/gaokaoFinaleIndex";
 import type { FinaleProblem, PdfArchiveItem } from "@/types/gaokaoFinale";
+
+type RawPdfArchiveItem = Omit<PdfArchiveItem, "paperSeries" | "materialRole">;
 
 function withPaperMeta(problem: FinaleProblem): FinaleProblem {
   const paperSeries = problem.paperSeries ?? getPaperSeries(problem.paper);
-  const materialRole =
-    problem.materialRole ??
-    (paperSeries === "paper-2" ? "extended-reference" : "core");
+  const materialRole = getProblemMaterialRole({ ...problem, paperSeries });
   return {
     ...problem,
     paperSeries,
     materialRole,
+  };
+}
+
+function withArchiveMeta(item: RawPdfArchiveItem): PdfArchiveItem {
+  const paperSeries = getPaperSeries(item.paper);
+  return {
+    ...item,
+    paperSeries,
+    materialRole: getDefaultMaterialRoleBySeries(paperSeries),
   };
 }
 
@@ -121,141 +134,127 @@ export function getFinaleProblemById(id: string): FinaleProblem | undefined {
   return FINALE_PROBLEMS.find((problem) => problem.id === id);
 }
 
-export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = [
-  {
-    filename: "2026-全国一卷-数学-真题及答案.pdf",
-    year: 2026,
-    paper: "全国一卷",
-    paperSeries: "paper-1",
-    materialRole: "core",
-    status: "complete",
-    ingestedProblemIds: [
-      "2026-qg1-math-08",
-      "2026-qg1-math-11",
-      "2026-qg1-math-14",
-      "2026-qg1-math-17",
-      "2026-qg1-math-18",
-      "2026-qg1-math-19",
-    ],
-    note: "已全部录入：选填小压轴 Q8/Q11/Q14 + 解答大题 Q17/Q18/Q19",
-  },
-  {
-    filename: "2026-全国二卷-数学-真题及答案.pdf",
-    year: 2026,
-    paper: "全国二卷",
-    paperSeries: "paper-2",
-    materialRole: "extended-reference",
-    status: "complete",
-    ingestedProblemIds: [
-      "2026-qg2-math-11",
-      "2026-qg2-math-14",
-      "2026-qg2-math-17",
-      "2026-qg2-math-18",
-      "2026-qg2-math-19",
-    ],
-    note: "【拓展参考素材】已录：选填小压轴 Q11/Q14 + 解答大题 Q17/Q18/Q19（注：网传 PDF 含 Q17 重号，已选录立体几何标准大题）",
-  },
-  {
-    filename: "2025-全国一卷-数学-真题及答案.pdf",
-    year: 2025,
-    paper: "全国一卷",
-    paperSeries: "paper-1",
-    materialRole: "core",
-    status: "complete",
-    ingestedProblemIds: [
-      "2025-qg1-math-08",
-      "2025-qg1-math-11",
-      "2025-qg1-math-14",
-      "2025-qg1-math-17",
-      "2025-qg1-math-18",
-      "2025-qg1-math-19",
-    ],
-    note: "已全部录入：选填小压轴 Q8/Q11/Q14 + 解答大题 Q17/Q18/Q19",
-  },
-  {
-    filename: "2025-全国二卷-数学-真题及答案.pdf",
-    year: 2025,
-    paper: "全国二卷",
-    paperSeries: "paper-2",
-    materialRole: "extended-reference",
-    status: "complete",
-    ingestedProblemIds: [
-      "2025-qg2-math-10",
-      "2025-qg2-math-11",
-      "2025-qg2-math-14",
-      "2025-qg2-math-17",
-      "2025-qg2-math-18",
-      "2025-qg2-math-19",
-    ],
-    note: "【拓展参考素材】已全部录入：选填小压轴 Q10/Q11/Q14 + 解答大题 Q17/Q18/Q19",
-  },
-  {
-    filename: "2024-新课标I卷-数学-真题及答案.pdf",
-    year: 2024,
-    paper: "新课标I卷",
-    paperSeries: "paper-1",
-    materialRole: "core",
-    status: "complete",
-    ingestedProblemIds: [
-      "2024-xkb1-math-08",
-      "2024-xkb1-math-11",
-      "2024-xkb1-math-14",
-      "2024-xkb1-math-17",
-      "2024-xkb1-math-18",
-      "2024-xkb1-math-19",
-    ],
-    note: "已全部录入：选填小压轴 Q8/Q11/Q14 + 解答大题 Q17/Q18/Q19",
-  },
-  {
-    filename: "2024-新课标II卷-数学-真题及答案.pdf",
-    year: 2024,
-    paper: "新课标II卷",
-    paperSeries: "paper-2",
-    materialRole: "extended-reference",
-    status: "complete",
-    ingestedProblemIds: [
-      "2024-xkb2-math-08",
-      "2024-xkb2-math-11",
-      "2024-xkb2-math-14",
-      "2024-xkb2-math-17",
-      "2024-xkb2-math-18",
-      "2024-xkb2-math-19",
-    ],
-    note: "【拓展参考素材】已全部录入：选填小压轴 Q8/Q11/Q14 + 解答大题 Q17/Q18/Q19",
-  },
-  {
-    filename: "2023-新课标I卷-数学-真题及答案.pdf",
-    year: 2023,
-    paper: "新课标I卷",
-    paperSeries: "paper-1",
-    materialRole: "core",
-    status: "complete",
-    ingestedProblemIds: [
-      "2023-xkb1-math-11",
-      "2023-xkb1-math-12",
-      "2023-xkb1-math-16",
-      "2023-xkb1-math-19",
-      "2023-xkb1-math-20",
-      "2023-xkb1-math-21",
-      "2023-xkb1-math-22",
-    ],
-    note: "已全部录入：选填小压轴 Q11/Q12/Q16 + 解答大题 Q19/Q20/Q21/Q22",
-  },
-  {
-    filename: "2023-新课标II卷-数学-真题及答案.pdf",
-    year: 2023,
-    paper: "新课标II卷",
-    paperSeries: "paper-2",
-    materialRole: "extended-reference",
-    status: "complete",
-    ingestedProblemIds: [
-      "2023-xkb2-math-11",
-      "2023-xkb2-math-12",
-      "2023-xkb2-math-16",
-      "2023-xkb2-math-20",
-      "2023-xkb2-math-21",
-      "2023-xkb2-math-22",
-    ],
-    note: "【拓展参考素材】已全部录入：选填小压轴 Q11/Q12/Q16 + 解答大题 Q20/Q21/Q22",
-  },
-];
+export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = (
+  [
+    {
+      filename: "2026-全国一卷-数学-真题及答案.pdf",
+      year: 2026,
+      paper: "全国一卷",
+      status: "complete",
+      ingestedProblemIds: [
+        "2026-qg1-math-08",
+        "2026-qg1-math-11",
+        "2026-qg1-math-14",
+        "2026-qg1-math-17",
+        "2026-qg1-math-18",
+        "2026-qg1-math-19",
+      ],
+      note: "压轴选录完成：选填小压轴 Q8/Q11/Q14 + 解答大题 Q17/Q18/Q19（网传自动排版卷，已独立数学验算勘误，待官方原卷复核）",
+    },
+    {
+      filename: "2026-全国二卷-数学-真题及答案.pdf",
+      year: 2026,
+      paper: "全国二卷",
+      status: "complete",
+      ingestedProblemIds: [
+        "2026-qg2-math-11",
+        "2026-qg2-math-14",
+        "2026-qg2-math-17",
+        "2026-qg2-math-18",
+        "2026-qg2-math-19",
+      ],
+      note: "【拓展参考素材】压轴选录完成：选填小压轴 Q11/Q14 + 解答大题 Q17/Q18/Q19（注：网传 PDF 含 Q17 重号，已选录立体几何标准大题；网传自动排版卷，已独立数学验算勘误，待官方原卷复核）",
+    },
+    {
+      filename: "2025-全国一卷-数学-真题及答案.pdf",
+      year: 2025,
+      paper: "全国一卷",
+      status: "complete",
+      ingestedProblemIds: [
+        "2025-qg1-math-08",
+        "2025-qg1-math-11",
+        "2025-qg1-math-14",
+        "2025-qg1-math-17",
+        "2025-qg1-math-18",
+        "2025-qg1-math-19",
+      ],
+      note: "压轴选录完成：选填小压轴 Q8/Q11/Q14 + 解答大题 Q17/Q18/Q19",
+    },
+    {
+      filename: "2025-全国二卷-数学-真题及答案.pdf",
+      year: 2025,
+      paper: "全国二卷",
+      status: "complete",
+      ingestedProblemIds: [
+        "2025-qg2-math-10",
+        "2025-qg2-math-11",
+        "2025-qg2-math-14",
+        "2025-qg2-math-17",
+        "2025-qg2-math-18",
+        "2025-qg2-math-19",
+      ],
+      note: "【拓展参考素材】压轴选录完成：选填小压轴 Q10/Q11/Q14 + 解答大题 Q17/Q18/Q19",
+    },
+    {
+      filename: "2024-新课标I卷-数学-真题及答案.pdf",
+      year: 2024,
+      paper: "新课标I卷",
+      status: "complete",
+      ingestedProblemIds: [
+        "2024-xkb1-math-08",
+        "2024-xkb1-math-11",
+        "2024-xkb1-math-14",
+        "2024-xkb1-math-17",
+        "2024-xkb1-math-18",
+        "2024-xkb1-math-19",
+      ],
+      note: "压轴选录完成：选填小压轴 Q8/Q11/Q14 + 解答大题 Q17/Q18/Q19",
+    },
+    {
+      filename: "2024-新课标II卷-数学-真题及答案.pdf",
+      year: 2024,
+      paper: "新课标II卷",
+      status: "complete",
+      ingestedProblemIds: [
+        "2024-xkb2-math-08",
+        "2024-xkb2-math-11",
+        "2024-xkb2-math-14",
+        "2024-xkb2-math-17",
+        "2024-xkb2-math-18",
+        "2024-xkb2-math-19",
+      ],
+      note: "【拓展参考素材】压轴选录完成：选填小压轴 Q8/Q11/Q14 + 解答大题 Q17/Q18/Q19",
+    },
+    {
+      filename: "2023-新课标I卷-数学-真题及答案.pdf",
+      year: 2023,
+      paper: "新课标I卷",
+      status: "complete",
+      ingestedProblemIds: [
+        "2023-xkb1-math-11",
+        "2023-xkb1-math-12",
+        "2023-xkb1-math-16",
+        "2023-xkb1-math-19",
+        "2023-xkb1-math-20",
+        "2023-xkb1-math-21",
+        "2023-xkb1-math-22",
+      ],
+      note: "压轴选录完成：选填小压轴 Q11/Q12/Q16 + 解答大题 Q19/Q20/Q21/Q22",
+    },
+    {
+      filename: "2023-新课标II卷-数学-真题及答案.pdf",
+      year: 2023,
+      paper: "新课标II卷",
+      status: "complete",
+      ingestedProblemIds: [
+        "2023-xkb2-math-11",
+        "2023-xkb2-math-12",
+        "2023-xkb2-math-16",
+        "2023-xkb2-math-20",
+        "2023-xkb2-math-21",
+        "2023-xkb2-math-22",
+      ],
+      note: "【拓展参考素材】压轴选录完成：选填小压轴 Q11/Q12/Q16 + 解答大题 Q20/Q21/Q22",
+    },
+  ] satisfies readonly RawPdfArchiveItem[]
+).map(withArchiveMeta);

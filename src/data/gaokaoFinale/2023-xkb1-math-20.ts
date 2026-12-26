@@ -30,7 +30,7 @@ export const PROBLEM_2023_XKB1_MATH_20: FinaleProblem = {
     "(1) $a_n=3n$；",
     "(2) $d=\\frac{51}{50}$。",
   ].join("\n"),
-  answerAnchorStatus: "official_verified",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
     "已通过高分辨率原页第 5 页核对并独立验算：第 (1) 问舍去 $d=\\frac{1}{2}<1$ 得 $a_n=3n$；第 (2) 问由 $(dn+p)(kn+q)=n^2+n$ 恒成立得 $pq=0$，分 $p=0$ 得 $d=\\frac{51}{50}$ 与 $q=0$ 得 $d=1$ 或 $-\\frac{50}{51}$（均不满足 $d>1$ 舍去）。",
   deconstruction: {
