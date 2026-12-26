@@ -16,7 +16,11 @@ import { ConditionTable } from "@/features/gaokaoFinale/shared/ConditionTable";
 import { ExtensionBlock } from "@/features/gaokaoFinale/shared/ExtensionBlock";
 import { FinaleMathText } from "@/features/gaokaoFinale/shared/FinaleMathText";
 import { ProgressiveHintDeck } from "@/features/gaokaoFinale/shared/ProgressiveHintDeck";
-import { getQuestionFormatMeta } from "@/math/gaokaoFinaleIndex";
+import {
+  EXTENDED_REFERENCE_BADGE,
+  getQuestionFormatMeta,
+  isExtendedReferenceProblem,
+} from "@/math/gaokaoFinaleIndex";
 import { validateProblemRedlines } from "@/math/gaokaoFinaleValidator";
 import type { FinaleProblem } from "@/types/gaokaoFinale";
 
@@ -48,6 +52,7 @@ export function DeconstructionView({
 
   const report = useMemo(() => validateProblemRedlines(problem), [problem]);
   const formatMeta = getQuestionFormatMeta(problem.questionFormat);
+  const isExtendedRef = isExtendedReferenceProblem(problem);
 
   const anchorBadge =
     problem.answerAnchorStatus === "official_verified"
@@ -83,6 +88,13 @@ export function DeconstructionView({
               >
                 {formatMeta.label}
               </span>
+              {isExtendedRef && (
+                <span
+                  className={`rounded-full border px-3 py-0.5 font-semibold ${EXTENDED_REFERENCE_BADGE.badgeClass}`}
+                >
+                  {EXTENDED_REFERENCE_BADGE.label}
+                </span>
+              )}
               <span className="rounded-full bg-neutral-100 px-3 py-0.5 text-neutral-700">
                 {problem.totalScore} 分
               </span>
@@ -154,6 +166,15 @@ export function DeconstructionView({
             {report.isolatedExtensionCount} 处
           </span>
         </div>
+
+        {isExtendedRef && (
+          <div className="mt-3.5 rounded-lg border border-purple-200 bg-purple-50/70 px-4 py-3 text-[length:var(--finale-sub-size)] leading-relaxed text-purple-900">
+            <span className="font-semibold text-purple-800">
+              {EXTENDED_REFERENCE_BADGE.label}：
+            </span>
+            本题选自全国二卷 / 新课标 II 卷，作为一卷主考训练之外的横向拓展与同源模型对照参考。
+          </div>
+        )}
 
         {problem.answerAnchorNote && (
           <div className="mt-3.5 rounded-lg border border-sky-200 bg-sky-50/70 px-4 py-3 text-[length:var(--finale-sub-size)] leading-relaxed text-sky-900">

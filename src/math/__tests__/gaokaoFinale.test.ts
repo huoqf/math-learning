@@ -5,13 +5,16 @@ import katex from "katex";
 import { FINALE_PROBLEMS, PDF_ARCHIVE_CATALOG } from "@/data/gaokaoFinale";
 import { PATH_TO_LABEL } from "@/data/routeEntries";
 import {
+  EXTENDED_REFERENCE_BADGE,
   filterFinaleProblems,
   getAvailableYears,
   getCategoryCounts,
+  getPaperSeriesCounts,
   getQuestionFormatMeta,
   getTopicSummaries,
   groupProblemsByTopic,
   groupProblemsByYearPaper,
+  isExtendedReferenceProblem,
 } from "@/math/gaokaoFinaleIndex";
 import { validateProblemRedlines } from "@/math/gaokaoFinaleValidator";
 import {
@@ -222,16 +225,16 @@ describe("socraticCoachEngine 模式 B 教练状态机", () => {
 });
 
 describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => {
-  it("题库包含 31 道跨 2023–2026 四年、全部 7 个知识专题的真题（17 大题 + 14 选填小压轴）", () => {
-    expect(FINALE_PROBLEMS).toHaveLength(31);
+  it("题库包含 48 道跨 2023–2026 四年、全部 7 个知识专题的真题（25 大题 + 23 选填小压轴）", () => {
+    expect(FINALE_PROBLEMS).toHaveLength(48);
     expect(getAvailableYears(FINALE_PROBLEMS)).toEqual([2026, 2025, 2024, 2023]);
     expect(getTopicSummaries(FINALE_PROBLEMS)).toHaveLength(7);
 
     const counts = getCategoryCounts(FINALE_PROBLEMS);
     expect(counts).toEqual({
-      total: 31,
-      freeResponse: 17,
-      objectiveFinale: 14,
+      total: 48,
+      freeResponse: 25,
+      objectiveFinale: 23,
     });
 
     const formats = new Set(FINALE_PROBLEMS.map((p) => p.questionFormat));
@@ -259,6 +262,7 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
       "2024 新课标I卷",
       "2024 新课标II卷",
       "2023 新课标I卷",
+      "2023 新课标II卷",
     ]);
     const y2026q1 = groups.find((g) => g.title === "2026 全国一卷")!;
     expect(y2026q1.problems.map((p) => p.questionNumber)).toEqual([
@@ -275,6 +279,18 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     const y2024q1 = groups.find((g) => g.title === "2024 新课标I卷")!;
     expect(y2024q1.problems.map((p) => p.questionNumber)).toEqual([
       8, 11, 14, 17, 18, 19,
+    ]);
+    const y2024q2 = groups.find((g) => g.title === "2024 新课标II卷")!;
+    expect(y2024q2.problems.map((p) => p.questionNumber)).toEqual([
+      8, 11, 14, 17, 18, 19,
+    ]);
+    const y2023q1 = groups.find((g) => g.title === "2023 新课标I卷")!;
+    expect(y2023q1.problems.map((p) => p.questionNumber)).toEqual([
+      11, 12, 16, 19, 20, 21, 22,
+    ]);
+    const y2023q2 = groups.find((g) => g.title === "2023 新课标II卷")!;
+    expect(y2023q2.problems.map((p) => p.questionNumber)).toEqual([
+      11, 12, 16, 20, 21, 22,
     ]);
   });
 
@@ -312,6 +328,8 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     expect(unmastered.map((p) => p.id)).toEqual([
       "2026-qg1-math-18",
       "2026-qg2-math-18",
+      "2023-xkb1-math-22",
+      "2023-xkb2-math-21",
     ]);
   });
 
@@ -485,18 +503,83 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     }
   });
 
-  it("PDF_ARCHIVE_CATALOG 与 FINALE_PROBLEMS 双向一致且 sourcePdf 均真实存在", () => {
+  it("PDF_ARCHIVE_CATALOG 与 FINALE_PROBLEMS 双向一致、8 份试卷全部完成且 sourcePdf 均真实存在", () => {
     const catalogIds = PDF_ARCHIVE_CATALOG.flatMap(
       (item) => item.ingestedProblemIds,
     ).sort();
     const problemIds = FINALE_PROBLEMS.map((p) => p.id).sort();
     expect(catalogIds).toEqual(problemIds);
+    expect(PDF_ARCHIVE_CATALOG).toHaveLength(8);
+    for (const item of PDF_ARCHIVE_CATALOG) {
+      expect(
+        item.status,
+        `${item.filename} 尚未标记为 complete`,
+      ).toBe("complete");
+    }
 
     for (const problem of FINALE_PROBLEMS) {
       expect(
         existsSync(resolve(process.cwd(), problem.sourcePdf)),
         `${problem.id} 指向的 PDF 不存在: ${problem.sourcePdf}`,
       ).toBe(true);
+    }
+  });
+
+  it("卷别区分与二卷/II卷拓展参考素材标注严格一致", () => {
+    expect(getPaperSeriesCounts(FINALE_PROBLEMS)).toEqual({
+      total: 48,
+      paper1: 25,
+      paper2: 23,
+    });
+
+    const paper1Problems = filterFinaleProblems(FINALE_PROBLEMS, {
+      paperFilter: "paper-1",
+    });
+    const paper2Problems = filterFinaleProblems(FINALE_PROBLEMS, {
+      paperFilter: "paper-2",
+    });
+    expect(paper1Problems).toHaveLength(25);
+    expect(paper2Problems).toHaveLength(23);
+
+    for (const p of paper1Problems) {
+      expect(p.paperSeries).toBe("paper-1");
+      expect(p.materialRole).toBe("core");
+      expect(isExtendedReferenceProblem(p)).toBe(false);
+    }
+    for (const p of paper2Problems) {
+      expect(p.paperSeries).toBe("paper-2");
+      expect(p.materialRole).toBe("extended-reference");
+      expect(isExtendedReferenceProblem(p)).toBe(true);
+    }
+
+    const comboFiltered = filterFinaleProblems(FINALE_PROBLEMS, {
+      paperFilter: "paper-2",
+      yearFilter: 2026,
+      categoryFilter: "free-response",
+    });
+    expect(comboFiltered.map((p) => p.id)).toEqual([
+      "2026-qg2-math-17",
+      "2026-qg2-math-18",
+      "2026-qg2-math-19",
+    ]);
+
+    const groups = groupProblemsByYearPaper(FINALE_PROBLEMS);
+    for (const g of groups) {
+      const isPaper2 =
+        g.title.includes("全国二卷") || g.title.includes("新课标II卷");
+      if (isPaper2) {
+        expect(g.badgeLabel).toBe(EXTENDED_REFERENCE_BADGE.label);
+      } else {
+        expect(g.badgeLabel).toBeUndefined();
+      }
+    }
+
+    const extCatalog = PDF_ARCHIVE_CATALOG.filter(
+      (item) => item.materialRole === "extended-reference",
+    );
+    expect(extCatalog).toHaveLength(4);
+    for (const item of extCatalog) {
+      expect(item.paperSeries).toBe("paper-2");
     }
   });
 });

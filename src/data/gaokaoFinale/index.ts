@@ -1,15 +1,32 @@
 /**
  * @file src/data/gaokaoFinale/index.ts
- * @description 已录入高考压轴题注册表（31 道：17 解答大题 + 14 选填小压轴）与 高考真题/ 目录 8 份 PDF 卷库进度索引。
+ * @description 已录入高考压轴题注册表（48 道：25 解答大题 + 23 选填小压轴）与 高考真题/ 目录 8 份 PDF 卷库进度索引。
  */
 
+import { PROBLEM_2023_XKB1_MATH_11 } from "@/data/gaokaoFinale/2023-xkb1-math-11";
+import { PROBLEM_2023_XKB1_MATH_12 } from "@/data/gaokaoFinale/2023-xkb1-math-12";
+import { PROBLEM_2023_XKB1_MATH_16 } from "@/data/gaokaoFinale/2023-xkb1-math-16";
+import { PROBLEM_2023_XKB1_MATH_19 } from "@/data/gaokaoFinale/2023-xkb1-math-19";
+import { PROBLEM_2023_XKB1_MATH_20 } from "@/data/gaokaoFinale/2023-xkb1-math-20";
 import { PROBLEM_2023_XKB1_MATH_21 } from "@/data/gaokaoFinale/2023-xkb1-math-21";
+import { PROBLEM_2023_XKB1_MATH_22 } from "@/data/gaokaoFinale/2023-xkb1-math-22";
+import { PROBLEM_2023_XKB2_MATH_11 } from "@/data/gaokaoFinale/2023-xkb2-math-11";
+import { PROBLEM_2023_XKB2_MATH_12 } from "@/data/gaokaoFinale/2023-xkb2-math-12";
+import { PROBLEM_2023_XKB2_MATH_16 } from "@/data/gaokaoFinale/2023-xkb2-math-16";
+import { PROBLEM_2023_XKB2_MATH_20 } from "@/data/gaokaoFinale/2023-xkb2-math-20";
+import { PROBLEM_2023_XKB2_MATH_21 } from "@/data/gaokaoFinale/2023-xkb2-math-21";
+import { PROBLEM_2023_XKB2_MATH_22 } from "@/data/gaokaoFinale/2023-xkb2-math-22";
 import { PROBLEM_2024_XKB1_MATH_08 } from "@/data/gaokaoFinale/2024-xkb1-math-08";
 import { PROBLEM_2024_XKB1_MATH_11 } from "@/data/gaokaoFinale/2024-xkb1-math-11";
 import { PROBLEM_2024_XKB1_MATH_14 } from "@/data/gaokaoFinale/2024-xkb1-math-14";
 import { PROBLEM_2024_XKB1_MATH_17 } from "@/data/gaokaoFinale/2024-xkb1-math-17";
 import { PROBLEM_2024_XKB1_MATH_18 } from "@/data/gaokaoFinale/2024-xkb1-math-18";
 import { PROBLEM_2024_XKB1_MATH_19 } from "@/data/gaokaoFinale/2024-xkb1-math-19";
+import { PROBLEM_2024_XKB2_MATH_08 } from "@/data/gaokaoFinale/2024-xkb2-math-08";
+import { PROBLEM_2024_XKB2_MATH_11 } from "@/data/gaokaoFinale/2024-xkb2-math-11";
+import { PROBLEM_2024_XKB2_MATH_14 } from "@/data/gaokaoFinale/2024-xkb2-math-14";
+import { PROBLEM_2024_XKB2_MATH_17 } from "@/data/gaokaoFinale/2024-xkb2-math-17";
+import { PROBLEM_2024_XKB2_MATH_18 } from "@/data/gaokaoFinale/2024-xkb2-math-18";
 import { PROBLEM_2024_XKB2_MATH_19 } from "@/data/gaokaoFinale/2024-xkb2-math-19";
 import { PROBLEM_2025_QG1_MATH_08 } from "@/data/gaokaoFinale/2025-qg1-math-08";
 import { PROBLEM_2025_QG1_MATH_11 } from "@/data/gaokaoFinale/2025-qg1-math-11";
@@ -34,7 +51,20 @@ import { PROBLEM_2026_QG2_MATH_14 } from "@/data/gaokaoFinale/2026-qg2-math-14";
 import { PROBLEM_2026_QG2_MATH_17 } from "@/data/gaokaoFinale/2026-qg2-math-17";
 import { PROBLEM_2026_QG2_MATH_18 } from "@/data/gaokaoFinale/2026-qg2-math-18";
 import { PROBLEM_2026_QG2_MATH_19 } from "@/data/gaokaoFinale/2026-qg2-math-19";
+import { getPaperSeries } from "@/math/gaokaoFinaleIndex";
 import type { FinaleProblem, PdfArchiveItem } from "@/types/gaokaoFinale";
+
+function withPaperMeta(problem: FinaleProblem): FinaleProblem {
+  const paperSeries = problem.paperSeries ?? getPaperSeries(problem.paper);
+  const materialRole =
+    problem.materialRole ??
+    (paperSeries === "paper-2" ? "extended-reference" : "core");
+  return {
+    ...problem,
+    paperSeries,
+    materialRole,
+  };
+}
 
 export const FINALE_PROBLEMS: readonly FinaleProblem[] = [
   PROBLEM_2026_QG1_MATH_08,
@@ -66,9 +96,26 @@ export const FINALE_PROBLEMS: readonly FinaleProblem[] = [
   PROBLEM_2024_XKB1_MATH_17,
   PROBLEM_2024_XKB1_MATH_18,
   PROBLEM_2024_XKB1_MATH_19,
+  PROBLEM_2024_XKB2_MATH_08,
+  PROBLEM_2024_XKB2_MATH_11,
+  PROBLEM_2024_XKB2_MATH_14,
+  PROBLEM_2024_XKB2_MATH_17,
+  PROBLEM_2024_XKB2_MATH_18,
   PROBLEM_2024_XKB2_MATH_19,
+  PROBLEM_2023_XKB1_MATH_11,
+  PROBLEM_2023_XKB1_MATH_12,
+  PROBLEM_2023_XKB1_MATH_16,
+  PROBLEM_2023_XKB1_MATH_19,
+  PROBLEM_2023_XKB1_MATH_20,
   PROBLEM_2023_XKB1_MATH_21,
-];
+  PROBLEM_2023_XKB1_MATH_22,
+  PROBLEM_2023_XKB2_MATH_11,
+  PROBLEM_2023_XKB2_MATH_12,
+  PROBLEM_2023_XKB2_MATH_16,
+  PROBLEM_2023_XKB2_MATH_20,
+  PROBLEM_2023_XKB2_MATH_21,
+  PROBLEM_2023_XKB2_MATH_22,
+].map(withPaperMeta);
 
 export function getFinaleProblemById(id: string): FinaleProblem | undefined {
   return FINALE_PROBLEMS.find((problem) => problem.id === id);
@@ -79,6 +126,8 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = [
     filename: "2026-全国一卷-数学-真题及答案.pdf",
     year: 2026,
     paper: "全国一卷",
+    paperSeries: "paper-1",
+    materialRole: "core",
     status: "complete",
     ingestedProblemIds: [
       "2026-qg1-math-08",
@@ -94,6 +143,8 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = [
     filename: "2026-全国二卷-数学-真题及答案.pdf",
     year: 2026,
     paper: "全国二卷",
+    paperSeries: "paper-2",
+    materialRole: "extended-reference",
     status: "complete",
     ingestedProblemIds: [
       "2026-qg2-math-11",
@@ -102,12 +153,14 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = [
       "2026-qg2-math-18",
       "2026-qg2-math-19",
     ],
-    note: "已录：选填小压轴 Q11/Q14 + 解答大题 Q17/Q18/Q19（注：网传 PDF 含 Q17 重号，已选录立体几何标准大题）",
+    note: "【拓展参考素材】已录：选填小压轴 Q11/Q14 + 解答大题 Q17/Q18/Q19（注：网传 PDF 含 Q17 重号，已选录立体几何标准大题）",
   },
   {
     filename: "2025-全国一卷-数学-真题及答案.pdf",
     year: 2025,
     paper: "全国一卷",
+    paperSeries: "paper-1",
+    materialRole: "core",
     status: "complete",
     ingestedProblemIds: [
       "2025-qg1-math-08",
@@ -123,6 +176,8 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = [
     filename: "2025-全国二卷-数学-真题及答案.pdf",
     year: 2025,
     paper: "全国二卷",
+    paperSeries: "paper-2",
+    materialRole: "extended-reference",
     status: "complete",
     ingestedProblemIds: [
       "2025-qg2-math-10",
@@ -132,12 +187,14 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = [
       "2025-qg2-math-18",
       "2025-qg2-math-19",
     ],
-    note: "已全部录入：选填小压轴 Q10/Q11/Q14 + 解答大题 Q17/Q18/Q19",
+    note: "【拓展参考素材】已全部录入：选填小压轴 Q10/Q11/Q14 + 解答大题 Q17/Q18/Q19",
   },
   {
     filename: "2024-新课标I卷-数学-真题及答案.pdf",
     year: 2024,
     paper: "新课标I卷",
+    paperSeries: "paper-1",
+    materialRole: "core",
     status: "complete",
     ingestedProblemIds: [
       "2024-xkb1-math-08",
@@ -153,24 +210,52 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = [
     filename: "2024-新课标II卷-数学-真题及答案.pdf",
     year: 2024,
     paper: "新课标II卷",
-    status: "partial",
-    ingestedProblemIds: ["2024-xkb2-math-19"],
-    note: "已录 Q19（双曲线数列综合）；待补 Q8/Q11/Q14 选填小压轴 + Q17/Q18 大题",
+    paperSeries: "paper-2",
+    materialRole: "extended-reference",
+    status: "complete",
+    ingestedProblemIds: [
+      "2024-xkb2-math-08",
+      "2024-xkb2-math-11",
+      "2024-xkb2-math-14",
+      "2024-xkb2-math-17",
+      "2024-xkb2-math-18",
+      "2024-xkb2-math-19",
+    ],
+    note: "【拓展参考素材】已全部录入：选填小压轴 Q8/Q11/Q14 + 解答大题 Q17/Q18/Q19",
   },
   {
     filename: "2023-新课标I卷-数学-真题及答案.pdf",
     year: 2023,
     paper: "新课标I卷",
-    status: "partial",
-    ingestedProblemIds: ["2023-xkb1-math-21"],
-    note: "已录 Q21（概率递推与期望）；待补 Q12/Q16 选填小压轴 + Q19/Q20/Q22 大题",
+    paperSeries: "paper-1",
+    materialRole: "core",
+    status: "complete",
+    ingestedProblemIds: [
+      "2023-xkb1-math-11",
+      "2023-xkb1-math-12",
+      "2023-xkb1-math-16",
+      "2023-xkb1-math-19",
+      "2023-xkb1-math-20",
+      "2023-xkb1-math-21",
+      "2023-xkb1-math-22",
+    ],
+    note: "已全部录入：选填小压轴 Q11/Q12/Q16 + 解答大题 Q19/Q20/Q21/Q22",
   },
   {
     filename: "2023-新课标II卷-数学-真题及答案.pdf",
     year: 2023,
     paper: "新课标II卷",
-    status: "pending",
-    ingestedProblemIds: [],
-    note: "待按 gaokao-pdf-extractor 流程视觉精读录入 Q12/Q16 + Q20/Q21/Q22",
+    paperSeries: "paper-2",
+    materialRole: "extended-reference",
+    status: "complete",
+    ingestedProblemIds: [
+      "2023-xkb2-math-11",
+      "2023-xkb2-math-12",
+      "2023-xkb2-math-16",
+      "2023-xkb2-math-20",
+      "2023-xkb2-math-21",
+      "2023-xkb2-math-22",
+    ],
+    note: "【拓展参考素材】已全部录入：选填小压轴 Q11/Q12/Q16 + 解答大题 Q20/Q21/Q22",
   },
 ];

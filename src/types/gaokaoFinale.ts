@@ -16,6 +16,10 @@ export type MathTopic =
 
 export type FinaleQuestionCategory = "free-response" | "objective-finale";
 
+export type PaperSeries = "paper-1" | "paper-2";
+
+export type FinaleMaterialRole = "core" | "extended-reference";
+
 export type FinaleQuestionFormat =
   | "free-response"
   | "single-choice"
@@ -156,6 +160,8 @@ export interface FinaleProblem {
   readonly totalScore: number;
   readonly category: FinaleQuestionCategory;
   readonly questionFormat: FinaleQuestionFormat;
+  readonly paperSeries?: PaperSeries;
+  readonly materialRole?: FinaleMaterialRole;
   readonly title: string;
   readonly topic: MathTopic;
   readonly topicLabel: string;
@@ -175,6 +181,8 @@ export interface PdfArchiveItem {
   readonly filename: string;
   readonly year: number;
   readonly paper: string;
+  readonly paperSeries: PaperSeries;
+  readonly materialRole: FinaleMaterialRole;
   readonly status: "partial" | "pending" | "complete";
   readonly ingestedProblemIds: readonly string[];
   readonly note: string;

@@ -20,7 +20,11 @@ import {
 } from "@/features/gaokaoFinale/coachService";
 import { ErrorDiagnosisBadge } from "@/features/gaokaoFinale/shared/ErrorDiagnosisBadge";
 import { FinaleMathText } from "@/features/gaokaoFinale/shared/FinaleMathText";
-import { getQuestionFormatMeta } from "@/math/gaokaoFinaleIndex";
+import {
+  EXTENDED_REFERENCE_BADGE,
+  getQuestionFormatMeta,
+  isExtendedReferenceProblem,
+} from "@/math/gaokaoFinaleIndex";
 import {
   ALL_ERROR_CATEGORIES,
   ERROR_CATEGORY_META,
@@ -112,6 +116,7 @@ export function SocraticCoachView({
   const currentStepIndex = session?.currentStepIndex ?? 0;
   const isCompleted = session?.completed ?? false;
   const formatMeta = getQuestionFormatMeta(problem.questionFormat);
+  const isExtendedRef = isExtendedReferenceProblem(problem);
   const progressPercent = Math.round(
     (Math.min(currentStepIndex, checkpoints.length) / checkpoints.length) * 100,
   );
@@ -182,6 +187,13 @@ export function SocraticCoachView({
               >
                 {formatMeta.label}
               </span>
+              {isExtendedRef && (
+                <span
+                  className={`inline-flex items-center rounded-full border px-3 py-0.5 font-semibold ${EXTENDED_REFERENCE_BADGE.badgeClass}`}
+                >
+                  {EXTENDED_REFERENCE_BADGE.label}
+                </span>
+              )}
               <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-0.5 font-semibold text-emerald-800">
                 <Lock className="h-3.5 w-3.5" />
                 答案已锁定 · 防剧透通关

@@ -7,15 +7,19 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, FileText } from "lucide-react";
 import { PDF_ARCHIVE_CATALOG } from "@/data/gaokaoFinale";
 import {
+  EXTENDED_REFERENCE_BADGE,
   filterFinaleProblems,
   getAvailableYears,
   getCategoryCounts,
+  getPaperSeriesCounts,
   getQuestionFormatMeta,
   getTopicSummaries,
   groupProblemsByTopic,
   groupProblemsByYearPaper,
+  isExtendedReferenceProblem,
   type SidebarCategoryFilter,
   type SidebarIndexMode,
+  type SidebarPaperFilter,
   type SidebarStatusFilter,
 } from "@/math/gaokaoFinaleIndex";
 import type { FinaleProblem, MathTopic } from "@/types/gaokaoFinale";
@@ -47,6 +51,7 @@ export function ProblemSidebar({
   const [indexMode, setIndexMode] = useState<SidebarIndexMode>("year-paper");
   const [categoryFilter, setCategoryFilter] =
     useState<SidebarCategoryFilter>("all");
+  const [paperFilter, setPaperFilter] = useState<SidebarPaperFilter>("all");
   const [yearFilter, setYearFilter] = useState<number | "all">("all");
   const [topicFilter, setTopicFilter] = useState<MathTopic | "all">("all");
   const [statusFilter, setStatusFilter] = useState<SidebarStatusFilter>("all");
@@ -58,6 +63,7 @@ export function ProblemSidebar({
   const availableYears = useMemo(() => getAvailableYears(problems), [problems]);
   const topicSummaries = useMemo(() => getTopicSummaries(problems), [problems]);
   const categoryCounts = useMemo(() => getCategoryCounts(problems), [problems]);
+  const paperCounts = useMemo(() => getPaperSeriesCounts(problems), [problems]);
 
   const yearCountMap = useMemo(() => {
     const map = new Map<number, number>();
@@ -72,6 +78,7 @@ export function ProblemSidebar({
       filterFinaleProblems(problems, {
         statusFilter,
         categoryFilter,
+        paperFilter,
         yearFilter: indexMode === "year-paper" ? yearFilter : "all",
         topicFilter: indexMode === "topic" ? topicFilter : "all",
         bookmarkedIds,
@@ -81,6 +88,7 @@ export function ProblemSidebar({
       problems,
       statusFilter,
       categoryFilter,
+      paperFilter,
       indexMode,
       yearFilter,
       topicFilter,
@@ -221,6 +229,44 @@ export function ProblemSidebar({
           </div>
         )}
 
+        {/* 卷别快捷筛选：一/I 卷 vs 二/II 卷（拓展参考素材） */}
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-neutral-100 pt-2">
+          <span className="text-[13px] text-neutral-500">卷别：</span>
+          <button
+            type="button"
+            onClick={() => setPaperFilter("all")}
+            className={`rounded-md px-2.5 py-1 text-[13px] font-medium transition ${
+              paperFilter === "all"
+                ? "bg-indigo-600 text-white"
+                : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
+            }`}
+          >
+            全部 ({paperCounts.total})
+          </button>
+          <button
+            type="button"
+            onClick={() => setPaperFilter("paper-1")}
+            className={`rounded-md px-2.5 py-1 text-[13px] font-medium transition ${
+              paperFilter === "paper-1"
+                ? "bg-indigo-600 text-white"
+                : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+            }`}
+          >
+            一 / I 卷 ({paperCounts.paper1})
+          </button>
+          <button
+            type="button"
+            onClick={() => setPaperFilter("paper-2")}
+            className={`rounded-md px-2.5 py-1 text-[13px] font-medium transition ${
+              paperFilter === "paper-2"
+                ? "bg-purple-600 text-white"
+                : "bg-purple-50 text-purple-800 hover:bg-purple-100"
+            }`}
+          >
+            二 / II 卷 · 拓展参考 ({paperCounts.paper2})
+          </button>
+        </div>
+
         {/* 题型快捷筛选：解答大题 vs 选填小压轴 */}
         <div className="flex flex-wrap items-center gap-1.5 border-t border-neutral-100 pt-2">
           <span className="text-[13px] text-neutral-500">题型：</span>
@@ -301,13 +347,20 @@ export function ProblemSidebar({
                   onClick={() => toggleGroup(group.key)}
                   className="flex w-full items-center justify-between bg-neutral-100/80 px-3.5 py-2.5 text-left transition hover:bg-neutral-100"
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-bold text-neutral-800">
                       {group.title}
                     </span>
                     {group.subtitle && (
                       <span className="rounded-full bg-white px-2 py-0.5 text-[13px] font-medium text-neutral-600 border border-neutral-200">
                         {group.subtitle}
+                      </span>
+                    )}
+                    {group.badgeLabel && (
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[13px] font-medium ${group.badgeClass ?? EXTENDED_REFERENCE_BADGE.badgeClass}`}
+                      >
+                        {group.badgeLabel}
                       </span>
                     )}
                   </div>
@@ -363,6 +416,13 @@ export function ProblemSidebar({
                             <span className="rounded bg-neutral-100 px-2 py-0.5 text-neutral-700">
                               {problem.topicLabel}
                             </span>
+                            {isExtendedReferenceProblem(problem) && (
+                              <span
+                                className={`rounded border px-2 py-0.5 font-medium ${EXTENDED_REFERENCE_BADGE.badgeClass}`}
+                              >
+                                {EXTENDED_REFERENCE_BADGE.label}
+                              </span>
+                            )}
                             {isBookmarked && (
                               <span className="rounded bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
                                 已收藏
@@ -409,10 +469,19 @@ export function ProblemSidebar({
                 key={item.filename}
                 className="rounded-lg border border-neutral-200 bg-white p-2.5"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-neutral-800">
-                    {item.year} {item.paper}
-                  </span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-semibold text-neutral-800">
+                      {item.year} {item.paper}
+                    </span>
+                    {item.materialRole === "extended-reference" && (
+                      <span
+                        className={`rounded border px-2 py-0.5 text-[13px] font-medium ${EXTENDED_REFERENCE_BADGE.badgeClass}`}
+                      >
+                        {EXTENDED_REFERENCE_BADGE.label}
+                      </span>
+                    )}
+                  </div>
                   <span
                     className={`rounded px-2 py-0.5 text-[13px] font-medium ${
                       item.status === "partial"

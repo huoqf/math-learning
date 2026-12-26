@@ -4,10 +4,12 @@
  */
 
 import type {
+  FinaleMaterialRole,
   FinaleProblem,
   FinaleQuestionCategory,
   FinaleQuestionFormat,
   MathTopic,
+  PaperSeries,
 } from "@/types/gaokaoFinale";
 
 export type SidebarIndexMode = "year-paper" | "topic";
@@ -15,6 +17,60 @@ export type SidebarIndexMode = "year-paper" | "topic";
 export type SidebarStatusFilter = "all" | "unmastered" | "bookmarked";
 
 export type SidebarCategoryFilter = "all" | FinaleQuestionCategory;
+
+export type SidebarPaperFilter = "all" | PaperSeries;
+
+export const EXTENDED_REFERENCE_BADGE = {
+  label: "拓展参考素材",
+  shortLabel: "拓展参考",
+  badgeClass: "border-purple-200 bg-purple-50 text-purple-800",
+} as const;
+
+export function getPaperSeries(paper: string): PaperSeries {
+  if (paper.includes("全国二卷") || paper.includes("新课标II卷")) {
+    return "paper-2";
+  }
+  return "paper-1";
+}
+
+export function getProblemMaterialRole(
+  problem: Pick<FinaleProblem, "paper" | "materialRole">,
+): FinaleMaterialRole {
+  return (
+    problem.materialRole ??
+    (getPaperSeries(problem.paper) === "paper-2"
+      ? "extended-reference"
+      : "core")
+  );
+}
+
+export function isExtendedReferenceProblem(
+  problem: Pick<FinaleProblem, "paper" | "materialRole">,
+): boolean {
+  return getProblemMaterialRole(problem) === "extended-reference";
+}
+
+export interface PaperSeriesCounts {
+  readonly total: number;
+  readonly paper1: number;
+  readonly paper2: number;
+}
+
+export function getPaperSeriesCounts(
+  problems: readonly FinaleProblem[],
+): PaperSeriesCounts {
+  let paper1 = 0;
+  let paper2 = 0;
+  for (const p of problems) {
+    if (getPaperSeries(p.paper) === "paper-2") paper2 += 1;
+    else paper1 += 1;
+  }
+  return {
+    total: problems.length,
+    paper1,
+    paper2,
+  };
+}
 
 export interface QuestionFormatMeta {
   readonly label: string;
@@ -79,6 +135,8 @@ export interface ProblemGroup {
   readonly key: string;
   readonly title: string;
   readonly subtitle?: string;
+  readonly badgeLabel?: string;
+  readonly badgeClass?: string;
   readonly problems: readonly FinaleProblem[];
 }
 
@@ -94,6 +152,7 @@ export interface TopicSummary extends TopicCatalogItem {
 export interface ProblemFilterOptions {
   readonly statusFilter?: SidebarStatusFilter;
   readonly categoryFilter?: SidebarCategoryFilter;
+  readonly paperFilter?: SidebarPaperFilter;
   readonly yearFilter?: number | "all";
   readonly topicFilter?: MathTopic | "all";
   readonly bookmarkedIds?: readonly string[];
@@ -119,9 +178,7 @@ const TOPIC_ORDER_MAP = new Map<MathTopic, number>(
 );
 
 function getPaperRank(paper: string): number {
-  if (paper.includes("全国一卷") || paper.includes("新课标I卷")) return 1;
-  if (paper.includes("全国二卷") || paper.includes("新课标II卷")) return 2;
-  return 99;
+  return getPaperSeries(paper) === "paper-1" ? 1 : 2;
 }
 
 export function getAvailableYears(
@@ -151,6 +208,7 @@ export function filterFinaleProblems(
   const {
     statusFilter = "all",
     categoryFilter = "all",
+    paperFilter = "all",
     yearFilter = "all",
     topicFilter = "all",
     bookmarkedIds = [],
@@ -159,6 +217,9 @@ export function filterFinaleProblems(
 
   return problems.filter((problem) => {
     if (categoryFilter !== "all" && problem.category !== categoryFilter) {
+      return false;
+    }
+    if (paperFilter !== "all" && getPaperSeries(problem.paper) !== paperFilter) {
       return false;
     }
     if (yearFilter !== "all" && problem.year !== yearFilter) return false;
@@ -195,12 +256,21 @@ export function groupProblemsByYearPaper(
     }
   }
 
-  return Array.from(groupMap.entries()).map(([key, items]) => ({
-    key,
-    title: `${items[0].year} ${items[0].paper}`,
-    subtitle: `${items.length} 题`,
-    problems: items,
-  }));
+  return Array.from(groupMap.entries()).map(([key, items]) => {
+    const isExtRef = getPaperSeries(items[0].paper) === "paper-2";
+    return {
+      key,
+      title: `${items[0].year} ${items[0].paper}`,
+      subtitle: `${items.length} 题`,
+      ...(isExtRef
+        ? {
+            badgeLabel: EXTENDED_REFERENCE_BADGE.label,
+            badgeClass: EXTENDED_REFERENCE_BADGE.badgeClass,
+          }
+        : {}),
+      problems: items,
+    };
+  });
 }
 
 export function groupProblemsByTopic(
