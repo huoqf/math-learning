@@ -24,14 +24,14 @@ export const PROBLEM_2026_QG2_MATH_11: FinaleProblem = {
   stem: [
     "已知抛物线 $E:y^2=8x$，有一斜率 $k\\,(k>0)$ 的直线 $l$ 过点 $(-1,0)$，点 $A$ 在抛物线 $E$ 上，$B,C$ 两点在直线 $l$ 上，且 $\\triangle ABC$ 为等边三角形，则（ ）",
     "A. 抛物线准线方程为 $x=-2$",
-    "B. 当直线与抛物线 $E$ 无交点时，$k>\\sqrt{2}$",
-    "C. 若直线与抛物线 $E$ 相交于唯一一点 $B$，则抛物线 $E$ 的焦点在直线 $AB$ 上",
+    "B. 若 $l$ 与 $E$ 没有公共点，则 $k>\\sqrt{2}$",
+    "C. 若 $l$ 与 $E$ 有唯一公共点 $B$，则 $E$ 的焦点在直线 $AB$ 上",
     "D. 当 $k=2$ 时，$\\triangle ABC$ 面积的最小值为 $\\frac{\\sqrt{3}}{15}$",
   ].join("\n"),
   officialAnswer: "ABD。",
   answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 9 页的严重错误：原 PDF 解析误将定点 $(-1,0)$ 写作 $(1,0)$，导致 B/C/D 全错并误判为选 AB。严格按原题定点 $(-1,0)$ 验算得 B 正确、C 错误、D 正确，最终答案为 ABD。",
+    "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 9 页的严重错误：原 PDF 解析误将定点 $(-1,0)$ 写作 $(1,0)$，导致 B/C/D 全错并误判为选 AB。严格按原题定点 $(-1,0)$ 验算得 B 正确、C 错误、D 正确，最终答案为 ABD。已与正式出版真题册《核心卷》第 2-1 页及 P012/P014–015 复核确认。",
   deconstruction: {
     onion: {
       baseModels: [

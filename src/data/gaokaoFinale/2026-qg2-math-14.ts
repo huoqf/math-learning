@@ -26,7 +26,7 @@ export const PROBLEM_2026_QG2_MATH_14: FinaleProblem = {
   officialAnswer: "$\\frac{5\\sqrt{3}}{4}$。",
   answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 5 页 1 处排版笔误：原式 $3=(\\sqrt{3}-\\sqrt{2-r^2})^2$ 漏写 $+r^2$，补齐为 $3=(\\sqrt{3}-\\sqrt{2-r^2})^2+r^2$ 后展开直接得 $2\\sqrt{3}\\sqrt{2-r^2}=2\\implies r^2=\\frac{5}{3}$，结果仍为 $\\frac{5\\sqrt{3}}{4}$。",
+    "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 5 页 1 处排版笔误：原式 $3=(\\sqrt{3}-\\sqrt{2-r^2})^2$ 漏写 $+r^2$，补齐为 $3=(\\sqrt{3}-\\sqrt{2-r^2})^2+r^2$ 后展开直接得 $2\\sqrt{3}\\sqrt{2-r^2}=2\\implies r^2=\\frac{5}{3}$，结果仍为 $\\frac{5\\sqrt{3}}{4}$。已与正式出版真题册《核心卷》第 2-1 页及 P016 逐字复核确认。",
   deconstruction: {
     onion: {
       baseModels: [

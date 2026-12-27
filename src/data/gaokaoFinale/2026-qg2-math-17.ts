@@ -1,6 +1,6 @@
 /**
  * @file src/data/gaokaoFinale/2026-qg2-math-17.ts
- * @description 2026 年全国二卷数学第 17 题（15 分，立体几何 · 二次线面垂直与线面角）
+ * @description 2026 年全国二卷数学第 17 题（15 分，解答大题 · 解三角形与正余弦定理）
  */
 
 import type { FinaleProblem } from "@/types/gaokaoFinale";
@@ -14,206 +14,179 @@ export const PROBLEM_2026_QG2_MATH_17: FinaleProblem = {
   totalScore: 15,
   category: "free-response",
   questionFormat: "free-response",
-  title: "三棱锥二次线面垂直证明与平行构造建系求线面角",
-  topic: "solid-geometry",
-  topicLabel: "立体几何 · 二次线面垂直与线面角",
+  title: "两角和余弦判钝角与正余弦定理联立求周长",
+  topic: "trigonometry-vector",
+  topicLabel: "三角与向量 · 解三角形与正余弦定理",
   difficulty: 4,
-  textbookVersion: "2019 版人教 A 版 · 必修第二册 & 选择性必修第一册",
+  textbookVersion: "2019 版人教 A 版 · 必修第一册 & 必修第二册",
   sourcePdf: "高考真题/2026-全国二卷-数学-真题及答案.pdf",
-  sourcePages: "第 10–12 页",
+  sourcePages: "第 13–15 页",
   stem: [
-    "三棱锥 $A-BCD$ 中，$E$ 在 $BD$ 上，$AE\\perp CE$，$AE\\perp DE$，$CD\\perp AD$。",
-    "(1) 证明：$CD\\perp AB$；",
-    "(2) 若 $DE=2$，$BE=1$，$AE=\\sqrt{2}$，$CD=2\\sqrt{3}$，求 $AD$ 与平面 $ABC$ 所成角的正弦值。",
+    "在 $\\triangle ABC$ 中，已知 $\\cos B=\\frac{3}{4}$，$\\cos^2(A+C)+\\sin A\\sin C=1$。",
+    "(1) 证明：$\\triangle ABC$ 为钝角三角形；",
+    "(2) 若 $\\triangle ABC$ 面积为 $\\frac{\\sqrt{7}}{4}$，求 $\\triangle ABC$ 的周长。",
   ].join("\n"),
   officialAnswer: [
-    "(1) 见解析（两次运用线面垂直的判定定理与性质定理）；",
-    "(2) $\\frac{\\sqrt{6}}{3}$。",
+    "(1) 见解析（求得 $\\sin A\\sin C=\\frac{7}{16}$ 与 $\\cos A\\cos C=-\\frac{5}{16}<0$，故 $A,C$ 中必有一钝角）；",
+    "(2) $\\triangle ABC$ 的周长为 $3+\\sqrt{2}$。",
   ].join("\n"),
-  answerAnchorStatus: "pdf_typo_fixed",
+  answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
-    "已通过高分辨率原页第 10–12 页核对：PDF 参考答案 $\\frac{\\sqrt{6}}{3}$ 正确，但第 12 页解析在求得法向量 $\\vec{n}=\\left(\\frac{\\sqrt{6}}{2},-\\sqrt{2},1\\right)$ 后截断缺失了最后代入线面角公式一步。已通过空间向量法与等体积几何法双方法独立验算补全。",
+    "已与网传 PDF 第 13–15 页及正式出版真题册《核心卷》第 2-2 页、P018 逐字复核并独立验算：第 (1) 问 6 分，第 (2) 问 9 分（合计 15 分）；验算得 $b=\\sqrt{2},\\,ac=2,\\,a+c=3$（三边为 $1,\\sqrt{2},2$，满足 $1^2+(\\sqrt{2})^2<2^2$ 且 $\\cos B=\\frac{3}{4}$），周长 $3+\\sqrt{2}$ 无误。",
   deconstruction: {
     onion: {
       baseModels: [
         {
-          name: "线面垂直判定与性质链式传递",
-          textbookModule: "必修第二册 · 第八章 立体几何初步",
+          name: "两角和余弦公式与诱导公式",
+          textbookModule: "必修第一册 · 第五章 三角恒等变换",
           coreIdea:
-            "通过两次“线线垂直 $\\Rightarrow$ 线面垂直 $\\Rightarrow$ 线线垂直”完成从 $AE\\perp$ 平面 $BCD$ 到 $CD\\perp$ 平面 $ABD$ 的接力传递。",
-          relatedRoute: "/solid-position",
-          relatedRouteLabel: "打开空间位置关系实验室",
+            "利用三角形内角和 $A+C=\\pi-B$ 得 $\\cos(A+C)=-\\cos B$，再展开 $\\cos(A+C)=\\cos A\\cos C-\\sin A\\sin C$ 锁定 $\\cos A\\cos C$ 的符号。",
+          relatedRoute: "/trig-formulas",
+          relatedRouteLabel: "打开三角恒等变换实验室",
         },
         {
-          name: "空间向量法求线面角",
-          textbookModule: "选择性必修第一册 · 第一章 空间向量与立体几何",
+          name: "同角三角函数基本关系",
+          textbookModule: "必修第一册 · 第五章 三角函数",
           coreIdea:
-            "过 $E$ 作 $EH\\parallel CD$ 构造两两垂直三轴，建立空间直角坐标系后用 $\\sin\\theta=\\frac{|\\vec{n}\\cdot\\overrightarrow{AD}|}{|\\vec{n}||\\overrightarrow{AD}|}$ 求解。",
-          relatedRoute: "/solid-angle",
-          relatedRouteLabel: "打开空间角动态实验室",
+            "由 $B\\in(0,\\pi)$ 且 $\\cos B=\\frac{3}{4}>0$，直接算出 $\\sin B=\\sqrt{1-\\cos^2 B}=\\frac{\\sqrt{7}}{4}$。",
+          relatedRoute: "/trig-identity",
+          relatedRouteLabel: "打开同角三角函数实验室",
         },
         {
-          name: "等体积法求点面距（验算双保险）",
-          textbookModule: "必修第二册 · 第八章 空间几何体的体积",
+          name: "正弦定理、余弦定理与面积公式",
+          textbookModule: "必修第二册 · 第六章 解三角形",
           coreIdea:
-            "利用 $V_{D-ABC}=V_{C-ABD}$ 算出点 $D$ 到平面 $ABC$ 的距离 $h$，再用 $\\sin\\theta=\\frac{h}{AD}$ 与向量法互相校验。",
-          relatedRoute: "/solid-distance",
-          relatedRouteLabel: "打开空间距离实验室",
+            "由面积求出 $ac=2$，借正弦定理将 $\\frac{b^2}{\\sin^2 B}=\\frac{ac}{\\sin A\\sin C}$ 锁出 $b=\\sqrt{2}$，再用余弦定理整体配出 $(a+c)^2$。",
+          relatedRoute: "/triangle-solve",
+          relatedRouteLabel: "打开解三角形实验室",
         },
       ],
       stitchingPoints: [
-        "接口 1（第一问结论 → 建系垂直基）：第 (1) 问中证得的 $AE\\perp$ 平面 $BCD$ 与 $CD\\perp$ 平面 $ABD$，恰好给出两条现成的垂线方向；过 $E$ 作 $EH\\parallel CD$，三轴两两垂直直接落地！",
-        "接口 2（$E$ 为原点 → 全整坐标）：因 $E$ 在线段 $BD$ 上且 $BE=1,DE=2$，以 $E$ 为原点可让 $B,D,A$ 全部落在坐标轴上，向量运算零分数！",
-        "接口 3（等体积法交叉验算）：在 $\\triangle ABC$ 中 $AB^2+AC^2=BC^2$ 刚好是直角三角形，等体积法直接算出 $h=2$，迅速核对法向量有没有算错。",
+        "接口 1（诱导公式 → $\\cos A\\cos C<0$）：由 $\\cos^2(A+C)+\\sin A\\sin C=1$ 立刻得到 $\\sin A\\sin C=\\sin^2 B=\\frac{7}{16}$，回代 $\\cos(A+C)=\\cos A\\cos C-\\sin A\\sin C$ 得 $\\cos A\\cos C=-\\frac{5}{16}<0$。",
+        "接口 2（正弦积 → 边长 $b$）：第 (1) 问顺手算出的 $\\sin A\\sin C=\\frac{7}{16}$ 不是废料，在第 (2) 问直接与正弦定理联立，把 $b^2=\\frac{ac\\sin^2 B}{\\sin A\\sin C}$ 一行算成 $b=\\sqrt{2}$！",
+        "接口 3（整体配 $(a+c)^2$ → 免解单项）：余弦定理写成 $b^2=(a+c)^2-2ac(1+\\cos B)$，根本不需要分别求 $a,c$ 就能算出周长 $a+c+b$。",
       ],
       disguises: [
-        "无现成墙角陷阱：题干没有直接给出从同一顶点出发的三条两两垂直的棱，需要利用第 (1) 问中 $CD\\perp$ 平面 $ABD$ 平移一条 $EH\\parallel CD$ 才凑出标准右手系。",
-        "法向量取整技巧：直接令 $z=1$ 会出现 $\\frac{\\sqrt{6}}{2}$，改令 $z=2$ 即可化为 $\\vec{n}=(\\sqrt{6},-2\\sqrt{2},2)$，计算模长更清爽。",
+        "判钝角误区：很多同学算出 $\\cos B=\\frac{3}{4}>0$ 就不知道怎么找钝角；其实只需证 $\\cos A\\cos C<0$（一正一负），就能断定 $A,C$ 中必有一个角在 $\\left(\\frac{\\pi}{2},\\pi\\right)$ 内。",
+        "正弦定理变式陷阱：看到 $ac=2$ 和 $\\sin A\\sin C=\\frac{7}{16}$ 时，别忘了 $\\frac{a}{\\sin A}=\\frac{c}{\\sin C}=\\frac{b}{\\sin B}$ 两式相乘得 $\\frac{ac}{\\sin A\\sin C}=\\frac{b^2}{\\sin^2 B}$。",
       ],
     },
     conditionTable: [
       {
-        signal: "$E$ 在 $BD$ 上，$AE\\perp CE$，$AE\\perp DE$",
-        triggeredModel: "线面垂直判定定理（第一轮）",
-        hiddenTrap: "必须写明 $CE\\cap DE=E$ 且 $CE,DE\\subset$ 平面 $BCD$；注意 $B,E,D$ 共线说明 $CE$ 与 $DE$ 是平面 $BCD$ 内两条相交直线。",
-        firstAction: "先证 $AE\\perp$ 平面 $BCD$，再由 $CD\\subset$ 平面 $BCD$ 推出 $AE\\perp CD$。",
+        signal: "$\\cos B=\\frac{3}{4}$，$\\cos^2(A+C)+\\sin A\\sin C=1$",
+        triggeredModel: "诱导公式 + 两角和余弦展开",
+        hiddenTrap: "记住 $\\cos(A+C)=-\\cos B=-\\frac{3}{4}$，展开符号是 $\\cos A\\cos C-\\sin A\\sin C$，别写反加减号。",
+        firstAction: "先算 $\\sin A\\sin C=1-\\left(-\\frac{3}{4}\\right)^2=\\frac{7}{16}$，再求 $\\cos A\\cos C=-\\frac{3}{4}+\\frac{7}{16}=-\\frac{5}{16}$。",
       },
       {
-        signal: "已知 $CD\\perp AD$，要证 $CD\\perp AB$",
-        triggeredModel: "线面垂直判定与性质（第二轮）",
-        hiddenTrap: "不要遗漏 $AE\\cap AD=A$ 与 $AE,AD\\subset$ 平面 $ABD$ 这两个判定条件，否则会扣步骤分。",
-        firstAction: "合并 $CD\\perp AD$ 与刚证得的 $AE\\perp CD$，推出 $CD\\perp$ 平面 $ABD$，进而得 $CD\\perp AB$。",
+        signal: "已知 $S_{\\triangle ABC}=\\frac{\\sqrt{7}}{4}$ 与 $\\sin A\\sin C=\\frac{7}{16}$",
+        triggeredModel: "面积公式求 $ac$ + 正弦定理求 $b$",
+        hiddenTrap: "面积公式需先由 $B\\in(0,\\pi)$ 算出 $\\sin B=\\frac{\\sqrt{7}}{4}>0$。",
+        firstAction: "由 $\\frac{1}{2}ac\\sin B=\\frac{\\sqrt{7}}{4}$ 得 $ac=2$，再由 $b^2=\\frac{ac\\sin^2 B}{\\sin A\\sin C}$ 求 $b$。",
       },
       {
-        signal: "$DE=2,BE=1,AE=\\sqrt{2},CD=2\\sqrt{3}$，求 $AD$ 与平面 $ABC$ 所成角的正弦值",
-        triggeredModel: "平行构造三轴建系 + 向量线面角公式",
-        hiddenTrap: "建系前必须证明三轴两两垂直；代公式求的是**正弦值** $\\sin\\theta=|\\cos\\langle\\vec{n},\\overrightarrow{AD}\\rangle|$，不要误当余弦值。",
-        firstAction: "过 $E$ 作 $EH\\parallel CD$，以 $E$ 为原点、$EH,ED,EA$ 为 $x,y,z$ 轴写出 $A,B,C,D$ 四点坐标。",
+        signal: "已知 $b=\\sqrt{2},\\,ac=2,\\,\\cos B=\\frac{3}{4}$，求周长",
+        triggeredModel: "余弦定理整体配 $(a+c)^2$",
+        hiddenTrap: "周长是 $a+c+b$，不必解出 $a=1,c=2$（且 $a+c>0$ 要注明舍去负根）。",
+        firstAction: "写出 $b^2=(a+c)^2-2ac(1+\\cos B)$，直接解出 $a+c=3$。",
       },
     ],
     logicSteps: [
       {
         id: "step-1",
-        title: "第 (1) 问：两次线面垂直接力证明 $CD\\perp AB$",
-        scorePoint: "约 6 分",
+        title: "第 (1) 问：算出 $\\sin A\\sin C$ 与 $\\cos A\\cos C<0$ 证钝角",
+        scorePoint: "6 分",
         derivation:
-          "因为 $AE\\perp CE$，$AE\\perp DE$，且 $CE\\cap DE=E$，$CE\\subset$ 平面 $BCD$，$DE\\subset$ 平面 $BCD$，\n所以 $AE\\perp$ 平面 $BCD$。\n又 $CD\\subset$ 平面 $BCD$，故 $AE\\perp CD$。\n因为 $CD\\perp AD$，$AE\\cap AD=A$，且 $AE\\subset$ 平面 $ABD$，$AD\\subset$ 平面 $ABD$，\n所以 $CD\\perp$ 平面 $ABD$。\n又 $AB\\subset$ 平面 $ABD$，因此 $CD\\perp AB$。",
+          "在 $\\triangle ABC$ 中，$A+C=\\pi-B$，故 $\\cos(A+C)=-\\cos B=-\\frac{3}{4}$。\n由 $\\cos^2(A+C)+\\sin A\\sin C=1$，得\n$\\sin A\\sin C=1-\\left(-\\frac{3}{4}\\right)^2=\\frac{7}{16}.$\n又由两角和的余弦公式 $\\cos(A+C)=\\cos A\\cos C-\\sin A\\sin C$，得\n$\\cos A\\cos C=\\cos(A+C)+\\sin A\\sin C=-\\frac{3}{4}+\\frac{7}{16}=-\\frac{5}{16}<0.$\n因为 $A,C\\in(0,\\pi)$，且 $\\cos A$ 与 $\\cos C$ 异号，所以 $A,C$ 中必有一个角属于 $\\left(\\frac{\\pi}{2},\\pi\\right)$。\n因此 $\\triangle ABC$ 为钝角三角形。",
       },
       {
         id: "step-2",
-        title: "第 (2) 问前段：过 $E$ 作平行线构造两两垂直建系",
-        scorePoint: "约 4 分",
+        title: "第 (2) 问：正弦定理锁出 $b=\\sqrt{2}$，余弦定理配出 $a+c=3$",
+        scorePoint: "9 分",
         isDecisiveMove: true,
         motivation:
-          "题面里 $A,B,C,D$ 没有任何一个顶点同时出发三条两两垂直的棱，但第 (1) 问已经白送了 $AE\\perp$ 平面 $BCD$ 和 $CD\\perp$ 平面 $ABD$！只要过 $E$ 作 $EH\\parallel CD$，就能把 $CD$ 平移到 $E$ 点与 $ED,EA$ 拼成标准直角坐标系。",
+          "第 (1) 问送出的 $\\sin A\\sin C=\\frac{7}{16}$ 正好和面积公式算出的 $ac=2$ 组成一对“乘积比例”，利用正弦定理两式相乘一秒求出 $b$，再用余弦定理整体配出 $(a+c)^2$ 直接得周长！",
         derivation:
-          "由 (1) 知 $AE\\perp$ 平面 $BCD$，$CD\\perp$ 平面 $ABD$。在平面 $BCD$ 内过点 $E$ 作 $EH\\parallel CD$，则 $EH\\perp$ 平面 $ABD$，从而 $EH,ED,EA$ 两两垂直。\n以 $E$ 为坐标原点，分别以 $\\overrightarrow{EH},\\overrightarrow{ED},\\overrightarrow{EA}$ 的方向为 $x$ 轴、$y$ 轴、$z$ 轴正方向，建立空间直角坐标系 $E-xyz$。\n由 $DE=2,BE=1,AE=\\sqrt{2},CD=2\\sqrt{3}$ 且 $CD\\perp BD$，得各点坐标：\n$E(0,0,0),\\quad B(0,-1,0),\\quad D(0,2,0),\\quad A(0,0,\\sqrt{2}),\\quad C(2\\sqrt{3},2,0).$\n于是 $\\overrightarrow{AD}=(0,2,-\\sqrt{2})$，$\\overrightarrow{AB}=(0,-1,-\\sqrt{2})$，$\\overrightarrow{AC}=(2\\sqrt{3},2,-\\sqrt{2})$。",
-      },
-      {
-        id: "step-3",
-        title: "第 (2) 问后段：求平面 $ABC$ 法向量并代入线面角正弦公式",
-        scorePoint: "约 5 分",
-        derivation:
-          "设平面 $ABC$ 的法向量为 $\\vec{n}=(x,y,z)$，则\n$\\begin{cases}\\vec{n}\\cdot\\overrightarrow{AB}=-y-\\sqrt{2}z=0,\\\\\\vec{n}\\cdot\\overrightarrow{AC}=2\\sqrt{3}x+2y-\\sqrt{2}z=0.\\end{cases}$\n由第一式得 $y=-\\sqrt{2}z$，代入第二式得 $2\\sqrt{3}x-3\\sqrt{2}z=0$，即 $x=\\frac{\\sqrt{6}}{2}z$。\n令 $z=2$，则 $y=-2\\sqrt{2}$，$x=\\sqrt{6}$，取 $\\vec{n}=(\\sqrt{6},-2\\sqrt{2},2)$。\n计算模长与数量积：\n$|\\vec{n}|=\\sqrt{6+8+4}=3\\sqrt{2},\\quad |\\overrightarrow{AD}|=\\sqrt{0+4+2}=\\sqrt{6},\\quad \\vec{n}\\cdot\\overrightarrow{AD}=-4\\sqrt{2}-2\\sqrt{2}=-6\\sqrt{2}.$\n设 $AD$ 与平面 $ABC$ 所成角为 $\\theta$，则\n$\\sin\\theta=\\frac{|\\vec{n}\\cdot\\overrightarrow{AD}|}{|\\vec{n}||\\overrightarrow{AD}|}=\\frac{6\\sqrt{2}}{3\\sqrt{2}\\cdot\\sqrt{6}}=\\frac{2}{\\sqrt{6}}=\\frac{\\sqrt{6}}{3}.$",
-        extensionNote:
-          "几何等体积快速验算：由坐标得 $AB=\\sqrt{3},\\,AC=3\\sqrt{2},\\,BC=\\sqrt{21}$，满足 $AB^2+AC^2=BC^2$，故 $\\triangle ABC$ 是直角三角形且 $S_{\\triangle ABC}=\\frac{3\\sqrt{6}}{2}$。又 $V_{C-ABD}=\\frac{1}{3}S_{\\triangle ABD}\\cdot CD=\\frac{1}{3}\\cdot\\left(\\frac{1}{2}\\cdot 3\\cdot\\sqrt{2}\\right)\\cdot 2\\sqrt{3}=\\sqrt{6}$，由 $V_{D-ABC}=V_{C-ABD}$ 得 $D$ 到平面 $ABC$ 的距离 $h=2$，从而 $\\sin\\theta=\\frac{h}{AD}=\\frac{2}{\\sqrt{6}}=\\frac{\\sqrt{6}}{3}$，完全一致！",
+          "因为 $\\cos B=\\frac{3}{4}$ 且 $B\\in(0,\\pi)$，所以 $\\sin B=\\sqrt{1-\\cos^2 B}=\\frac{\\sqrt{7}}{4}$。\n由面积公式 $S_{\\triangle ABC}=\\frac{1}{2}ac\\sin B=\\frac{\\sqrt{7}}{4}$，得 $\\frac{\\sqrt{7}}{8}ac=\\frac{\\sqrt{7}}{4}$，故 $ac=2$。\n由正弦定理 $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}$，得 $\\frac{b^2}{\\sin^2 B}=\\frac{ac}{\\sin A\\sin C}$，因此\n$b^2=\\frac{ac\\sin^2 B}{\\sin A\\sin C}=\\frac{2\\times\\left(\\frac{\\sqrt{7}}{4}\\right)^2}{\\frac{7}{16}}=2\\implies b=\\sqrt{2}.$\n再由余弦定理得\n$b^2=a^2+c^2-2ac\\cos B=(a+c)^2-2ac(1+\\cos B).$\n代入 $b=\\sqrt{2},\\,ac=2,\\,\\cos B=\\frac{3}{4}$，得 $2=(a+c)^2-4\\times\\frac{7}{4}=(a+c)^2-7$，即 $(a+c)^2=9$。\n因为 $a+c>0$，所以 $a+c=3$。故 $\\triangle ABC$ 的周长为 $a+c+b=3+\\sqrt{2}$。",
       },
     ],
     hintCards: [
       {
         level: 1,
-        stage: "第 (1) 问接力",
+        stage: "诱导转换",
         prompt:
-          "先盯住垂直关系 $AE\\perp CE$ 和 $AE\\perp DE$，它们共同指向 $AE$ 垂直于哪个平面？由此先得到 $AE$ 垂直于哪条棱？",
+          "在 $\\triangle ABC$ 中，$A+C=\\pi-B$。把 $\\cos(A+C)$ 换成含 $B$ 的式子后，先算出 $\\sin A\\sin C$ 等于多少？",
       },
       {
         level: 2,
-        stage: "平移凑墙角",
+        stage: "符号判钝角",
         prompt:
-          "第 (2) 问里 $E$ 在 $BD$ 上且 $AE\\perp$ 平面 $BCD$，同时 $CD\\perp$ 平面 $ABD$。如果过 $E$ 作一条直线平行于 $CD$，哪三条直线就两两垂直了？",
+          "展开 $\\cos(A+C)=\\cos A\\cos C-\\sin A\\sin C$，把已知的 $-\\frac{3}{4}$ 和 $\\frac{7}{16}$ 代进去，看看 $\\cos A\\cos C$ 的正负号说明什么？",
       },
       {
         level: 3,
-        stage: "求法向量收尾",
+        stage: "双定理联立",
         prompt:
-          "写出 $\\overrightarrow{AB}=(0,-1,-\\sqrt{2})$、$\\overrightarrow{AC}=(2\\sqrt{3},2,-\\sqrt{2})$ 后，令法向量 $z=2$ 避开分数，算出 $|\\vec{n}|$ 后别忘了线面角正弦公式是 $\\frac{|\\vec{n}\\cdot\\overrightarrow{AD}|}{|\\vec{n}||\\overrightarrow{AD}|}$！",
+          "由面积先算出 $ac=2$，把正弦定理 $\\frac{a}{\\sin A}=\\frac{c}{\\sin C}=\\frac{b}{\\sin B}$ 相乘求 $b$，再把余弦定理改写成 $(a+c)^2-2ac(1+\\cos B)$！",
       },
     ],
     microVariant: {
-      title: "检查若将 $CD$ 改为 $\\sqrt{6}$ 时线面角正弦值",
+      title: "将三角形面积翻倍为 $\\frac{\\sqrt{7}}{2}$",
       statement:
-        "保持 $DE=2,BE=1,AE=\\sqrt{2}$ 不变，将第 (2) 问中的 $CD=2\\sqrt{3}$ 改为 $CD=\\sqrt{6}$。",
+        "保持 $\\cos B=\\frac{3}{4}$ 与 $\\cos^2(A+C)+\\sin A\\sin C=1$ 不变，将第 (2) 问的面积改为 $\\frac{\\sqrt{7}}{2}$。",
       oralRequirement:
-        "只需口述：点 $C$ 坐标里只有哪一个分量会变？法向量 $\\vec{n}$ 的哪一个分量会相应改变？",
+        "只需口述：新三角形与原三角形是什么关系？周长会变成原来的多少倍？",
       referenceApproach:
-        "只有 $C$ 的 $x$ 坐标变为 $\\sqrt{6}$；$-y-\\sqrt{2}z=0$ 不变故 $y=-\\sqrt{2}z$ 仍不变，仅 $x$ 由 $\\frac{\\sqrt{6}}{2}z$ 变为 $\\frac{\\sqrt{3}}{2}z$（取 $z=2$ 得 $\\vec{n}=(\\sqrt{3},-2\\sqrt{2},2)$），从而 $\\sin\\theta=\\frac{6\\sqrt{2}}{\\sqrt{15}\\cdot\\sqrt{6}}=\\frac{2\\sqrt{5}}{5}$。",
+        "角完全确定（三内角大小不变），面积翻倍相当于相似三角形面积比为 $2$，故边长与周长均变为原来的 $\\sqrt{2}$ 倍，即周长为 $\\sqrt{2}(3+\\sqrt{2})=3\\sqrt{2}+2$。",
     },
   },
   coachScript: {
     openingMessage:
-      "这道立体几何大题非常工整！第 (1) 问靠两次线面垂直完成接力：由 $AE\\perp CE$ 和 $AE\\perp DE$ 你能先推出 $AE$ 垂直于哪个平面，进而推出 $AE\\perp CD$ 吗？",
+      "这道解三角形大题逻辑非常丝滑！先看第 (1) 问：利用 $A+C=\\pi-B$ 得 $\\cos(A+C)=-\\cos B=-\\frac{3}{4}$，据此算出 $\\sin A\\sin C$ 和 $\\cos A\\cos C$ 各等于多少？",
     checkpoints: [
       {
         id: "q17-26b-cp-1",
-        title: "二次线面垂直证 $CD\\perp AB$",
+        title: "计算 sinAsinC 与 cosAcosC 判钝角",
         prompt:
-          "写出第 (1) 问的关键两步：先由 $AE\\perp CE,AE\\perp DE$ 推出哪个线面垂直？再结合 $CD\\perp AD$ 推出 $CD$ 垂直于哪个平面？",
-        expectedKeywords: ["BCD", "ABD", "AE⊥CD", "相交"],
-        successFeedback: "完全正确！先证 $AE\\perp$ 平面 $BCD$ 得 $AE\\perp CD$，再证 $CD\\perp$ 平面 $ABD$ 得 $CD\\perp AB$。",
+          "写出 $\\sin A\\sin C$ 和 $\\cos A\\cos C$ 的值，并说明为什么 $\\triangle ABC$ 是钝角三角形。",
+        expectedKeywords: ["7/16", "-5/16", "异号", "钝角", "小于0"],
+        successFeedback: "全对！$\\sin A\\sin C=\\frac{7}{16}$，$\\cos A\\cos C=-\\frac{5}{16}<0$，所以 $A,C$ 必有一钝角。",
         diagnostics: {
           missed_condition:
-            "写判定定理时务必补全“两条相交直线在平面内”：$CE\\cap DE=E$ 与 $AE\\cap AD=A$。",
+            "记住三角形内角均在 $(0,\\pi)$ 内，所以余弦值小于 $0$ 的角一定是钝角。",
           wrong_model:
-            "思路是标准接力链：线线垂直 $\\to$ $AE\\perp$ 面 $BCD$ $\\to$ $AE\\perp CD$ $\\to$ $CD\\perp$ 面 $ABD$ $\\to$ $CD\\perp AB$。",
+            "不要盲目去求单个角 $A$ 或 $C$ 的值，只需确定乘积 $\\cos A\\cos C<0$。",
           tool_conversion_stuck:
-            "看 $CE$ 和 $DE$ 都落在底面哪个三角形里？再看 $AE$ 和 $AD$ 共同决定哪个平面？",
+            "先算 $\\sin A\\sin C=1-\\left(-\\frac{3}{4}\\right)^2$，再代入 $\\cos(A+C)=\\cos A\\cos C-\\sin A\\sin C$？",
           calculation_slip:
-            "注意最终要证的是 $CD\\perp AB$，所以第二轮要把 $CD$ 垂直于包含 $AB$ 的平面 $ABD$。",
+            "$\\cos A\\cos C=-\\frac{3}{4}+\\frac{7}{16}=-\\frac{12}{16}+\\frac{7}{16}=-\\frac{5}{16}$，别忘了负号。",
         },
       },
       {
         id: "q17-26b-cp-2",
-        title: "平移 $EH\\parallel CD$ 建系求法向量",
+        title: "正余弦定理联立求周长",
         prompt:
-          "过 $E$ 作 $EH\\parallel CD$，以 $E$ 为原点建系得 $B(0,-1,0),D(0,2,0),A(0,0,\\sqrt{2}),C(2\\sqrt{3},2,0)$。请写出平面 $ABC$ 的一个法向量 $\\vec{n}$。",
-        expectedKeywords: ["√6", "-2√2", "-√2", "√6/2"],
-        successFeedback: "算得很稳！取 $\\vec{n}=(\\sqrt{6},-2\\sqrt{2},2)$（或 $(\\frac{\\sqrt{6}}{2},-\\sqrt{2},1)$）完全无分数最好算。",
+          "由面积算得 $ac=2$。用正弦定理求 $b$，再用余弦定理求 $a+c$，最终周长是多少？",
+        expectedKeywords: ["3+√2", "√2+3", "3+根号2"],
+        successFeedback: "通关！$b^2=\\frac{2\\times 7/16}{7/16}=2\\implies b=\\sqrt{2}$，$(a+c)^2=2+7=9\\implies a+c=3$，周长为 $3+\\sqrt{2}$！",
         diagnostics: {
           missed_condition:
-            "建系前别忘用第 (1) 问的 $CD\\perp$ 平面 $ABD$ 说明 $EH\\perp$ 平面 $ABD$，保证三轴两两垂直。",
+            "第 (1) 问算出的 $\\sin A\\sin C=\\frac{7}{16}$ 要在第 (2) 问直接复用来求 $b$！",
           wrong_model:
-            "先写出 $\\overrightarrow{AB}=(0,-1,-\\sqrt{2})$ 和 $\\overrightarrow{AC}=(2\\sqrt{3},2,-\\sqrt{2})$，再列两个点积为零的方程。",
+            "不用分别解出 $a$ 和 $c$，把余弦定理写成 $b^2=(a+c)^2-2ac(1+\\cos B)$ 整体求 $a+c$。",
           tool_conversion_stuck:
-            "从 $-y-\\sqrt{2}z=0$ 先用 $z$ 表示 $y$，再代进 $2\\sqrt{3}x+2y-\\sqrt{2}z=0$ 求出 $x$？",
+            "正弦定理两式相乘得到 $b^2=\\frac{ac\\sin^2 B}{\\sin A\\sin C}$，先算出 $b^2$ 等于多少？",
           calculation_slip:
-            "代入后是 $2\\sqrt{3}x-3\\sqrt{2}z=0$，令 $z=2$ 得 $y=-2\\sqrt{2}$、$x=\\sqrt{6}$。",
-        },
-      },
-      {
-        id: "q17-26b-cp-3",
-        title: "代入公式求线面角正弦值",
-        prompt:
-          "已知 $\\vec{n}=(\\sqrt{6},-2\\sqrt{2},2)$ 与 $\\overrightarrow{AD}=(0,2,-\\sqrt{2})$，算出 $AD$ 与平面 $ABC$ 所成角的正弦值。",
-        expectedKeywords: ["√6/3", "2/√6", "根号6/3"],
-        successFeedback: "通关！$\\sin\\theta=\\frac{6\\sqrt{2}}{3\\sqrt{2}\\cdot\\sqrt{6}}=\\frac{\\sqrt{6}}{3}$，而且用等体积法算得 $h=2$、结果完全一致！",
-        diagnostics: {
-          missed_condition:
-            "注意求的是**线面角的正弦值**，公式是 $|\\cos\\langle\\vec{n},\\overrightarrow{AD}\\rangle|$，不是余弦值！",
-          wrong_model:
-            "直接套用 $\\sin\\theta=\\frac{|\\vec{n}\\cdot\\overrightarrow{AD}|}{|\\vec{n}||\\overrightarrow{AD}|}$ 即可，不用先算余弦再开方。",
-          tool_conversion_stuck:
-            "分别算三项：$|\\vec{n}|=\\sqrt{6+8+4}$、$|\\overrightarrow{AD}|=\\sqrt{4+2}$、$|\\vec{n}\\cdot\\overrightarrow{AD}|=|-4\\sqrt{2}-2\\sqrt{2}|$。",
-          calculation_slip:
-            "分子 $6\\sqrt{2}$，分母 $3\\sqrt{2}\\cdot\\sqrt{6}$，约掉 $3\\sqrt{2}$ 得 $\\frac{2}{\\sqrt{6}}=\\frac{\\sqrt{6}}{3}$。",
+            "代入 $b^2=2,ac=2,\\cos B=\\frac{3}{4}$ 得 $2=(a+c)^2-4\\times\\frac{7}{4}$，所以 $(a+c)^2=9$。",
         },
       },
     ],
     closingSummary: [
-      "遇连续垂直条件，优先用“线线垂直 $\\to$ 线面垂直 $\\to$ 线线垂直”的接力链打通目标棱垂直。",
-      "棱锥里没有现成墙角时，常靠第 (1) 问的线面垂直过底面点作平行线凑出两两垂直三轴。",
-      "求法向量时灵活放大 $z$ 值消分母，最后用等体积法交叉验算一次点面距可防一切粗心失误。",
+      "证明三角形是钝角三角形，除了余弦定理判大边对大角，还可直接证 $\\cos A\\cos C<0$。",
+      "题干前问算出的 $\\sin A\\sin C$ 与面积给的 $ac$，通过正弦定理相乘能直接锁出第三边 $b$。",
+      "求周长时优先将余弦定理改写成 $(a+c)^2-2ac(1+\\cos B)$ 整体求 $a+c$。",
     ],
     variantQuestion:
-      "若保持 $DE,BE,AE$ 不变，仅将 $CD$ 改为 $\\sqrt{6}$，请口述法向量 $\\vec{n}$ 中哪一个分量会变？",
+      "若保持各角不变、仅把三角形面积翻倍为 $\\frac{\\sqrt{7}}{2}$，请口述周长变成多少？",
   },
 };

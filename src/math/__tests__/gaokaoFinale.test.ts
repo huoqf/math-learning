@@ -225,16 +225,16 @@ describe("socraticCoachEngine 模式 B 教练状态机", () => {
 });
 
 describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => {
-  it("题库包含 48 道跨 2023–2026 四年、全部 7 个知识专题的真题（25 大题 + 23 选填小压轴）", () => {
-    expect(FINALE_PROBLEMS).toHaveLength(48);
+  it("题库包含 50 道跨 2023–2026 四年、全部 7 个知识专题的真题（26 大题 + 24 选填小压轴）", () => {
+    expect(FINALE_PROBLEMS).toHaveLength(50);
     expect(getAvailableYears(FINALE_PROBLEMS)).toEqual([2026, 2025, 2024, 2023]);
     expect(getTopicSummaries(FINALE_PROBLEMS)).toHaveLength(7);
 
     const counts = getCategoryCounts(FINALE_PROBLEMS);
     expect(counts).toEqual({
-      total: 48,
-      freeResponse: 25,
-      objectiveFinale: 23,
+      total: 50,
+      freeResponse: 26,
+      objectiveFinale: 24,
     });
 
     const formats = new Set(FINALE_PROBLEMS.map((p) => p.questionFormat));
@@ -267,6 +267,10 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     const y2026q1 = groups.find((g) => g.title === "2026 全国一卷")!;
     expect(y2026q1.problems.map((p) => p.questionNumber)).toEqual([
       8, 11, 14, 17, 18, 19,
+    ]);
+    const y2026q2 = groups.find((g) => g.title === "2026 全国二卷")!;
+    expect(y2026q2.problems.map((p) => p.questionNumber)).toEqual([
+      8, 11, 14, 16, 17, 18, 19,
     ]);
     const y2025q1 = groups.find((g) => g.title === "2025 全国一卷")!;
     expect(y2025q1.problems.map((p) => p.questionNumber)).toEqual([
@@ -315,6 +319,7 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
       "2026-qg1-math-08",
       "2026-qg1-math-11",
       "2026-qg1-math-14",
+      "2026-qg2-math-08",
       "2026-qg2-math-11",
       "2026-qg2-math-14",
     ]);
@@ -527,9 +532,9 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
 
   it("卷别区分与二卷/II卷拓展参考素材标注严格一致", () => {
     expect(getPaperSeriesCounts(FINALE_PROBLEMS)).toEqual({
-      total: 48,
+      total: 50,
       paper1: 25,
-      paper2: 23,
+      paper2: 25,
     });
 
     const paper1Problems = filterFinaleProblems(FINALE_PROBLEMS, {
@@ -539,7 +544,7 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
       paperFilter: "paper-2",
     });
     expect(paper1Problems).toHaveLength(25);
-    expect(paper2Problems).toHaveLength(23);
+    expect(paper2Problems).toHaveLength(25);
 
     for (const p of paper1Problems) {
       expect(p.paperSeries).toBe("paper-1");
@@ -558,6 +563,7 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
       categoryFilter: "free-response",
     });
     expect(comboFiltered.map((p) => p.id)).toEqual([
+      "2026-qg2-math-16",
       "2026-qg2-math-17",
       "2026-qg2-math-18",
       "2026-qg2-math-19",

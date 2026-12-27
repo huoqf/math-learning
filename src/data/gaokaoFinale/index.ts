@@ -1,6 +1,7 @@
 /**
  * @file src/data/gaokaoFinale/index.ts
- * @description 已录入高考压轴题注册表（48 道：25 解答大题 + 23 选填小压轴）与 高考真题/ 目录 8 份 PDF 卷库进度索引。
+ * @description 已录入高考压轴题注册表（50 道：26 解答大题 + 24 选填小压轴）与 高考真题/ 目录 8 份 PDF 卷库进度索引。
+ * @note 2026 卷复核页码约定：“第 1-1/1-2、2-1/2-2 页”指《核心卷》试题卷第 1/2 套页标，“P001–P021”指配套答案册页码。
  */
 
 import { PROBLEM_2023_XKB1_MATH_11 } from "@/data/gaokaoFinale/2023-xkb1-math-11";
@@ -46,8 +47,10 @@ import { PROBLEM_2026_QG1_MATH_14 } from "@/data/gaokaoFinale/2026-qg1-math-14";
 import { PROBLEM_2026_QG1_MATH_17 } from "@/data/gaokaoFinale/2026-qg1-math-17";
 import { PROBLEM_2026_QG1_MATH_18 } from "@/data/gaokaoFinale/2026-qg1-math-18";
 import { PROBLEM_2026_QG1_MATH_19 } from "@/data/gaokaoFinale/2026-qg1-math-19";
+import { PROBLEM_2026_QG2_MATH_08 } from "@/data/gaokaoFinale/2026-qg2-math-08";
 import { PROBLEM_2026_QG2_MATH_11 } from "@/data/gaokaoFinale/2026-qg2-math-11";
 import { PROBLEM_2026_QG2_MATH_14 } from "@/data/gaokaoFinale/2026-qg2-math-14";
+import { PROBLEM_2026_QG2_MATH_16 } from "@/data/gaokaoFinale/2026-qg2-math-16";
 import { PROBLEM_2026_QG2_MATH_17 } from "@/data/gaokaoFinale/2026-qg2-math-17";
 import { PROBLEM_2026_QG2_MATH_18 } from "@/data/gaokaoFinale/2026-qg2-math-18";
 import { PROBLEM_2026_QG2_MATH_19 } from "@/data/gaokaoFinale/2026-qg2-math-19";
@@ -86,8 +89,10 @@ export const FINALE_PROBLEMS: readonly FinaleProblem[] = [
   PROBLEM_2026_QG1_MATH_17,
   PROBLEM_2026_QG1_MATH_18,
   PROBLEM_2026_QG1_MATH_19,
+  PROBLEM_2026_QG2_MATH_08,
   PROBLEM_2026_QG2_MATH_11,
   PROBLEM_2026_QG2_MATH_14,
+  PROBLEM_2026_QG2_MATH_16,
   PROBLEM_2026_QG2_MATH_17,
   PROBLEM_2026_QG2_MATH_18,
   PROBLEM_2026_QG2_MATH_19,
@@ -157,13 +162,15 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = (
       paper: "全国二卷",
       status: "complete",
       ingestedProblemIds: [
+        "2026-qg2-math-08",
         "2026-qg2-math-11",
         "2026-qg2-math-14",
+        "2026-qg2-math-16",
         "2026-qg2-math-17",
         "2026-qg2-math-18",
         "2026-qg2-math-19",
       ],
-      note: "【拓展参考素材】压轴选录完成：选填小压轴 Q11/Q14 + 解答大题 Q17/Q18/Q19（注：网传 PDF 含 Q17 重号，已选录立体几何标准大题；网传自动排版卷，已独立数学验算勘误，待官方原卷复核）",
+      note: "【拓展参考素材】压轴选录完成：选填小压轴 Q8/Q11/Q14 + 解答大题 Q16/Q17/Q18/Q19（已与正式出版真题册《核心卷》逐字复核，并修正网传 PDF 的题号错位与 Q17 重号）",
     },
     {
       filename: "2025-全国一卷-数学-真题及答案.pdf",
