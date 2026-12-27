@@ -22,12 +22,12 @@ export const PROBLEM_2026_QG1_MATH_19: FinaleProblem = {
   sourcePdf: "高考真题/2026-全国一卷-数学-真题及答案.pdf",
   sourcePages: "第 14–18 页",
   stem: [
-    "已知函数 $f(x)$ 的定义域为 $\\mathbb{R}$，且当 $x<0$ 时，$f(x)=2^x$。对于任意 $x_0\\in\\mathbb{R}$，定义集合 $D(x_0)=\\{d\\in\\mathbb{R}\\mid f(x_0+d)>f(x_0)\\}$。",
+    "已知函数 $f(x)$ 的定义域为 $\\mathbb{R}$，且当 $x<0$ 时，$f(x)=2^x$。对任意 $x_0\\in\\mathbb{R}$，定义集合 $D(x_0)=\\{d\\in\\mathbb{R}\\mid f(x_0+d)>f(x_0)\\}$。",
     "(1) 若当 $x\\ge 0$ 时，$f(x)=1-x$，求 $D(-1)$；",
     "(2) 若 $f(x)$ 是奇函数，$f(x_1)\\le f(x_2)$，且 $x_1 x_2\\neq 0$，证明：$D(x_2)\\subseteq D(x_1)$；",
     "(3) 设 $f(x)$ 满足：① 若 $f(x_1)\\le f(x_2)$，则 $D(x_2)\\subseteq D(x_1)$；② 当 $0<x<1$ 时，$f(x)<f(0)$。",
     "(i) 证明：$f(0)\\ge 1$；",
-    "(ii) 证明：$f(x)$ 在区间 $(0,+\\infty)$ 单调递增。",
+    "(ii) 证明：$f(x)$ 在区间 $(0,+\\infty)$ 上单调递增。",
   ].join("\n"),
   officialAnswer: [
     "(1) $D(-1)=\\{d\\mid 0<d<\\frac{3}{2}\\}$；",
@@ -36,7 +36,7 @@ export const PROBLEM_2026_QG1_MATH_19: FinaleProblem = {
   ].join("\n"),
   answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 15–18 页的 3 处排版笔误：① 第 (2) 问 $x_1>0$ 时 $D(x_1)=(-\\infty,-x_1]\\cup(0,+\\infty)$，原 PDF 漏含端点 $-x_1$（因 $f(0)=0>-2^{-x_1}=f(x_1)$）；② 第 (3)(i) 问误写 $D(\\frac{x_0}{2})>D(x_0)$，实为 $f(\\frac{x_0}{2})>f(x_0)$；③ 第 (3)(ii) 问末段误写 $D(-(x_6-x_5))\\subseteq f(x_5)$，实为 $D(-(x_6-x_5))\\subseteq D(x_5)$。",
+    "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 15–18 页的 3 处排版笔误：① 第 (2) 问 $x_1>0$ 时 $D(x_1)=(-\\infty,-x_1]\\cup(0,+\\infty)$，原 PDF 漏含端点 $-x_1$（因 $f(0)=0>-2^{-x_1}=f(x_1)$）；② 第 (3)(i) 问误写 $D(\\frac{x_0}{2})>D(x_0)$，实为 $f(\\frac{x_0}{2})>f(x_0)$；③ 第 (3)(ii) 问末段误写 $D(-(x_6-x_5))\\subseteq f(x_5)$，实为 $D(-(x_6-x_5))\\subseteq D(x_5)$。已与《参考答案及评分建议》双源交叉复核，第 (2) 问闭端点 $-x_1$ 勘误与采分点（4 分 + 5 分 + 4 分 + 4 分）完全吻合。",
   deconstruction: {
     onion: {
       baseModels: [
@@ -98,24 +98,24 @@ export const PROBLEM_2026_QG1_MATH_19: FinaleProblem = {
       {
         id: "step-1",
         title: "第 (1) 问与第 (2) 问：直接刻画集合 $D(x)$",
-        scorePoint: "约 7 分",
+        scorePoint: "9 分（评分建议：(1) 4 分 + (2) 5 分）",
         derivation:
           "(1) $f(-1)=2^{-1}=\\frac{1}{2}$。解 $f(-1+d)>\\frac{1}{2}$：\n- 当 $-1+d<0$（即 $d<1$）时，$2^{-1+d}>2^{-1}\\implies 0<d<1$；\n- 当 $-1+d\\ge 0$（即 $d\\ge 1$）时，$1-(-1+d)=2-d>\\frac{1}{2}\\implies 1\\le d<\\frac{3}{2}$。\n合并得 $D(-1)=\\{d\\mid 0<d<\\frac{3}{2}\\}$。\n(2) 由奇函数得 $f(0)=0$，且当 $x>0$ 时 $f(x)=-f(-x)=-2^{-x}\\in(-1,0)$。直接算出：\n- 若 $x<0$，则 $D(x)=(0,-x)$；\n- 若 $x>0$，则 $D(x)=(-\\infty,-x]\\cup(0,+\\infty)$（因 $f(0)=0>f(x)$）。\n当 $f(x_1)\\le f(x_2)$ 且 $x_1x_2\\neq 0$ 时：\n- 若 $x_1,x_2<0$，则 $x_1\\le x_2\\implies -x_2\\le -x_1\\implies D(x_2)\\subseteq D(x_1)$；\n- 若 $x_1,x_2>0$，则 $x_1\\le x_2\\implies -x_2\\le -x_1\\implies D(x_2)\\subseteq D(x_1)$；\n- 若 $x_1>0>x_2$（因值域负与正分离），有 $D(x_2)=(0,-x_2)\\subseteq(-\\infty,-x_1]\\cup(0,+\\infty)=D(x_1)$。\n故 $D(x_2)\\subseteq D(x_1)$ 恒成立。",
       },
       {
         id: "step-2",
         title: "第 (3)(i) 问：反证法证明 $f(0)\\ge 1$",
-        scorePoint: "约 4 分",
+        scorePoint: "4 分（评分建议）",
         isDecisiveMove: true,
         motivation:
           "当 $x<0$ 时 $2^x$ 的值域是 $(0,1)$，如果 $f(0)<1$，就能在 $(-2,0)$ 里找到一个点 $x_0$ 的函数值比 $f(0)$ 还大，再利用“取半点”把正步长 $-\\frac{x_0}{2}\\in(0,1)$ 迁移给 $D(0)$，直接撞上条件 ②。",
         derivation:
-          "假设 $f(0)<1$。因为当 $x\\in(-2,0)$ 时 $2^x$ 连续递增且取值范围为 $(\\frac{1}{4},1)$，故存在 $x_0\\in(-2,0)$ 使得 $f(x_0)=2^{x_0}>f(0)$。由条件 ① 得 $D(x_0)\\subseteq D(0)$。\n另一方面，因为 $x_0<0$，所以 $x_0<\\frac{x_0}{2}<0$，从而 $f\\left(\\frac{x_0}{2}\\right)=2^{x_0/2}>2^{x_0}=f(x_0)$，即 $-\\frac{x_0}{2}\\in D(x_0)$。\n因此 $-\\frac{x_0}{2}\\in D(0)$，即 $f\\left(-\\frac{x_0}{2}\\right)>f(0)$。但因 $x_0\\in(-2,0)$，有 $-\\frac{x_0}{2}\\in(0,1)$，这与条件 ② 矛盾！故 $f(0)\\ge 1$。",
+          "假设 $f(0)<1$。分两种情况构造 $x_0\\in[-1,0)$ 使 $f(x_0)>f(0)$：若 $f(0)<\\frac{1}{2}$，直接取 $x_0=-1$，则 $f(x_0)=2^{-1}=\\frac{1}{2}>f(0)$；若 $\\frac{1}{2}\\le f(0)<1$，则 $-1\\le\\log_2 f(0)<0$，取 $x_0=\\frac{1}{2}\\log_2 f(0)\\in\\left[-\\frac{1}{2},0\\right)$，由 $x_0>\\log_2 f(0)$ 及 $2^x$ 在 $(-\\infty,0)$ 严格递增得 $f(x_0)=2^{x_0}>f(0)$。由条件 ① 得 $D(x_0)\\subseteq D(0)$。\n另一方面，因 $x_0\\in[-1,0)$，有 $x_0<\\frac{x_0}{2}<0$，从而 $f\\left(\\frac{x_0}{2}\\right)=2^{x_0/2}>2^{x_0}=f(x_0)$，即 $-\\frac{x_0}{2}\\in D(x_0)$。\n因此 $-\\frac{x_0}{2}\\in D(0)$，即 $f\\left(-\\frac{x_0}{2}\\right)>f(0)$。但 $-\\frac{x_0}{2}\\in\\left(0,\\frac{1}{2}\\right]\\subset(0,1)$，这与条件 ② 矛盾！故 $f(0)\\ge 1$。",
       },
       {
         id: "step-3",
         title: "第 (3)(ii) 问：两步反证锁定 $f(x)\\le 0$，再用负半轴桥接证递增",
-        scorePoint: "约 6 分",
+        scorePoint: "4 分（评分建议：非正性 2 + 递增 2）",
         isDecisiveMove: true,
         motivation:
           "只要证明了正半轴上所有函数值都满足 $f(x)\\le 0$，对任意 $0<x_5<x_6$，就可以挑负点 $y=-(x_6-x_5)<0$ 作为跳板：因为 $f(x_5)\\le 0<f(y)<1\\le f(0)$，所以跳步 $x_6-x_5\\in D(y)\\subseteq D(x_5)$，一行直接推出 $f(x_6)>f(x_5)$！",

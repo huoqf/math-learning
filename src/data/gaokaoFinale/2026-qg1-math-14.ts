@@ -26,7 +26,7 @@ export const PROBLEM_2026_QG1_MATH_14: FinaleProblem = {
   officialAnswer: "$\\sqrt[3]{\\frac{3}{2}}$。",
   answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 8 页的重大印刷笔误：题干误印“均有均有 $a_1+a_2+\\dots+a_n=n^2+n$”（漏印下标系数 $3$；若为前 $n$ 项和则 $a_n=2n$ 唯一确定，不可能含连续 $9$ 项等比数列）。结合第 9 页完整三项块解析，原题应为 $a_1+a_2+\\dots+a_{3n}=n^2+n$。",
+    "已与本地《数学一卷》及《参考答案及评分建议》双源交叉复核并独立验算：此前从网传 PDF 第 8 页漏印反推修正的 $a_1+a_2+\\dots+a_{3n}=n^2+n$ 已在《数学一卷》原文逐字印证，答案 $\\sqrt[3]{\\frac{3}{2}}$ 完全吻合。",
   deconstruction: {
     onion: {
       baseModels: [

@@ -25,7 +25,7 @@ export const PROBLEM_2026_QG1_MATH_18: FinaleProblem = {
     "已知椭圆 $C:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\,(a>b>0)$ 的左焦点为 $F(-1,0)$，离心率为 $\\frac{1}{2}$。",
     "(1) 求 $C$ 的方程；",
     "(2) 设 $O$ 为坐标原点，过 $F$ 且斜率大于 $0$ 的动直线 $l$ 与 $C$ 交于 $P,Q$ 两点，其中 $Q$ 在第三象限，直线 $PO$ 与 $C$ 的另一个交点为 $R$。",
-    "(i) 若 $\\triangle PQR$ 的面积为 $\\triangle PFO$ 的面积的 $3$ 倍，求 $l$ 的方程；",
+    "(i) 若 $\\triangle PQR$ 的面积是 $\\triangle PFO$ 的面积的 $3$ 倍，求 $l$ 的方程；",
     "(ii) 求 $\\tan\\angle PQR$ 的最小值。",
   ].join("\n"),
   officialAnswer: [
@@ -35,7 +35,7 @@ export const PROBLEM_2026_QG1_MATH_18: FinaleProblem = {
   ].join("\n"),
   answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 14 页 1 处排版笔误：第 (2)(i) 问面积比式分母误印为 $S_{\\triangle PFQ}$（实为 $S_{\\triangle PFO}$）；同时补充验证了 $\\angle PQR$ 恒为锐角（$1+k\\cdot k_{QR}=\\frac{1}{4}>0$ 且 $x_P>x_Q,\\,x_R>x_Q$），确保去掉绝对值号严密无误。",
+    "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 14 页 1 处排版笔误：第 (2)(i) 问面积比式分母误印为 $S_{\\triangle PFQ}$（实为 $S_{\\triangle PFO}$）；同时补充验证了 $\\angle PQR$ 恒为锐角（$1+k\\cdot k_{QR}=\\frac{1}{4}>0$ 且 $x_P>x_Q,\\,x_R>x_Q$），确保去掉绝对值号严密无误。已与《参考答案及评分建议》双源交叉复核，原勘误 $S_{\\triangle PFO}$、直线方程 $\\sqrt{5}x-2y+\\sqrt{5}=0$、最小值 $4\\sqrt{3}$ 及采分点（3 分 + 7 分 + 7 分）完全吻合。",
   deconstruction: {
     onion: {
       baseModels: [
@@ -104,35 +104,39 @@ export const PROBLEM_2026_QG1_MATH_18: FinaleProblem = {
       {
         id: "step-1",
         title: "第 (1) 问：由焦点与离心率求椭圆方程",
-        scorePoint: "约 4 分",
+        scorePoint: "3 分（评分建议）",
         derivation:
           "由题意知椭圆焦点在 $x$ 轴上，且 $c=1$，$e=\\frac{c}{a}=\\frac{1}{2}$，所以 $a=2$，$b^2=a^2-c^2=4-1=3$。因此椭圆 $C$ 的方程为 $\\frac{x^2}{4}+\\frac{y^2}{3}=1$。",
       },
       {
         id: "step-2",
         title: "第 (2)(i) 问：用中心对称将面积比化为横坐标方程",
-        scorePoint: "约 6 分",
+        scorePoint: "7 分（评分建议：联立对称 2 + 面积比 2 + 求方程 3）",
         derivation:
-          "设直线 $l$ 的方程为 $y=k(x+1)\\,(k>0)$，交点 $P(x_P,y_P),\\,Q(x_Q,y_Q)$。联立 $\\frac{x^2}{4}+\\frac{y^2}{3}=1$ 得 $(3+4k^2)x^2+8k^2x+4k^2-12=0$。判别式 $\\Delta=64k^4-4(3+4k^2)(4k^2-12)=144(k^2+1)>0$，由求根公式与 $Q$ 在第三象限（$x_Q<-1<x_P$）得\n$x_P=\\frac{-4k^2+6\\sqrt{k^2+1}}{3+4k^2},\\qquad x_Q=\\frac{-4k^2-6\\sqrt{k^2+1}}{3+4k^2}.$\n因为 $R$ 与 $P$ 关于原点 $O$ 对称，点 $O$ 是 $PR$ 中点，故点 $R$ 到直线 $l$ 的距离是点 $O$ 到 $l$ 距离的 $2$ 倍。因此\n$\\frac{S_{\\triangle PQR}}{S_{\\triangle PFO}}=\\frac{\\frac{1}{2}|PQ|\\cdot 2d(O,l)}{\\frac{1}{2}|PF|\\cdot d(O,l)}=\\frac{2|PQ|}{|PF|}=3\\implies\\frac{|PQ|}{|PF|}=\\frac{3}{2}\\implies |PF|=2|FQ|.$\n由 $x_Q<-1<x_P$ 得 $x_P+1=2(-1-x_Q)$，即 $x_P+2x_Q=-3$。将 $x_P,x_Q$ 代入得 $\\frac{-12k^2-6\\sqrt{k^2+1}}{3+4k^2}=-3$，化简得 $2\\sqrt{k^2+1}=3$，解得 $k^2=\\frac{5}{4}$。因 $k>0$，故 $k=\\frac{\\sqrt{5}}{2}$，直线 $l$ 的方程为 $y=\\frac{\\sqrt{5}}{2}(x+1)$。",
+          "设直线 $l$ 的方程为 $y=k(x+1)\\,(k>0)$，交点 $P(x_P,y_P),\\,Q(x_Q,y_Q)$。联立 $\\frac{x^2}{4}+\\frac{y^2}{3}=1$ 得 $(3+4k^2)x^2+8k^2x+4k^2-12=0$。由韦达定理得\n$x_P+x_Q=\\frac{-8k^2}{3+4k^2},\\qquad x_Px_Q=\\frac{4k^2-12}{3+4k^2}.$\n因为 $R$ 与 $P$ 关于原点 $O$ 对称，点 $O$ 是 $PR$ 中点，故点 $R$ 到直线 $l$ 的距离是点 $O$ 到 $l$ 距离的 $2$ 倍。因此\n$\\frac{S_{\\triangle PQR}}{S_{\\triangle PFO}}=\\frac{\\frac{1}{2}|PQ|\\cdot 2d(O,l)}{\\frac{1}{2}|PF|\\cdot d(O,l)}=\\frac{2|PQ|}{|PF|}=3\\implies\\frac{|PQ|}{|PF|}=\\frac{3}{2}\\implies |PF|=2|FQ|.$\n由 $Q$ 在第三象限（$x_Q<-1<x_P$）得 $x_P+1=2(-1-x_Q)$，即 $x_P=-2x_Q-3$。代入 $x_P+x_Q=\\frac{-8k^2}{3+4k^2}$ 得\n$-x_Q-3=\\frac{-8k^2}{3+4k^2}\\implies x_Q=\\frac{-9-4k^2}{3+4k^2},\\qquad x_P=-2x_Q-3=\\frac{9-4k^2}{3+4k^2}.$\n再代入 $x_Px_Q=\\frac{4k^2-12}{3+4k^2}$ 得 $\\frac{16k^4-81}{(3+4k^2)^2}=\\frac{4k^2-12}{3+4k^2}$，去分母整理为 $36k^2=45$。因 $k>0$，故 $k=\\frac{\\sqrt{5}}{2}$，直线 $l$ 的方程为 $y=\\frac{\\sqrt{5}}{2}(x+1)$。",
+        extensionNote:
+          "横截式速解（免求根公式、计算量更小）：设 $l:x=my-1\\,(m>0)$ 联立椭圆得 $(3m^2+4)y^2-6my-9=0$。由 $S_{\\triangle PQR}=3S_{\\triangle PFO}$ 得 $y_P=-2y_Q$，代入韦达定理 $y_P+y_Q=\\frac{6m}{3m^2+4}$ 与 $y_Py_Q=\\frac{-9}{3m^2+4}$ 得 $y_Q=-\\frac{6m}{3m^2+4}$ 且 $y_Q^2=\\frac{9}{2(3m^2+4)}$，消元两行解得 $m=\\frac{2\\sqrt{5}}{5}$，即 $k=\\frac{\\sqrt{5}}{2}$。",
       },
       {
         id: "step-3",
         title: "第 (2)(ii) 问前段：整体代入韦达定理锁定 $k_{QR}$",
-        scorePoint: "约 4 分",
+        scorePoint: "3 分（评分建议：求斜率关系）",
         isDecisiveMove: true,
         motivation:
           "千万别把 $x_P,x_Q$ 的根式直接代入 $k_{QR}$！观察到 $R(-x_P,-y_P)$ 让 $k_{QR}=\\frac{y_P+y_Q}{x_P+x_Q}$ 恰好只含有**和** $x_P+x_Q$，代入韦达定理瞬间消掉复杂根式，露出椭圆斜率积定值 $-\\frac{3}{4}$。",
         derivation:
           "因为 $R(-x_P,-y_P)$，且 $y_P=k(x_P+1),\\,y_Q=k(x_Q+1)$，所以\n$k_{QR}=\\frac{y_R-y_Q}{x_R-x_Q}=\\frac{-y_P-y_Q}{-x_P-x_Q}=\\frac{y_P+y_Q}{x_P+x_Q}=\\frac{k(x_P+x_Q)+2k}{x_P+x_Q}=k+\\frac{2k}{x_P+x_Q}.$\n由韦达定理知 $x_P+x_Q=\\frac{-8k^2}{3+4k^2}$，代入上式得\n$k_{QR}=k+\\frac{2k(3+4k^2)}{-8k^2}=k-\\frac{3+4k^2}{4k}=-\\frac{3}{4k}.$\n（注：$k_{QP}\\cdot k_{QR}=-\\frac{3}{4}$。）",
         extensionNote:
-          "这里用到的 $k_{QP}\\cdot k_{QR}=-\\frac{b^2}{a^2}$ 就是解析几何中常说的“椭圆第三定义”（过原点弦 $PR$ 两端点与椭圆上另一点 $Q$ 连线的斜率积为定值），大题按上面两行代数代入即可严密证出，无需背诵结论。",
+          "点差法免联立两行直出：将 $P,Q$ 代入椭圆方程作差得 $y_Q^2-y_P^2=-\\frac{3}{4}(x_Q^2-x_P^2)$，故 $k_{PQ}\\cdot k_{QR}=\\frac{y_Q-y_P}{x_Q-x_P}\\cdot\\frac{y_Q+y_P}{x_Q+x_P}=\\frac{y_Q^2-y_P^2}{x_Q^2-x_P^2}=-\\frac{3}{4}$，即 $k_{QR}=-\\frac{3}{4k}$（解析几何中常称为“椭圆第三定义”斜率积定值）。",
       },
       {
         id: "step-4",
         title: "第 (2)(ii) 问后段：验证锐角并用基本不等式求最小值",
-        scorePoint: "约 3 分",
+        scorePoint: "4 分（评分建议：正切公式 2 + 最值 2）",
         derivation:
           "因为 $k>0$ 且 $k_{QR}=-\\frac{3}{4k}<0$，同时 $1+k\\cdot k_{QR}=1-\\frac{3}{4}=\\frac{1}{4}>0$，所以向量 $\\overrightarrow{QP}$ 与 $\\overrightarrow{QR}$ 的数量积满足\n$\\overrightarrow{QP}\\cdot\\overrightarrow{QR}=(x_P-x_Q)(x_R-x_Q)(1+k\\cdot k_{QR})>0$\n（因 $x_Q<x_P$ 且 $x_R-x_Q=-x_P-x_Q=\\frac{8k^2}{3+4k^2}>0$）。故 $\\angle PQR$ 恒为锐角。\n从而由两直线夹角正切公式及基本不等式得：\n$\\tan\\angle PQR=\\frac{k-k_{QR}}{1+k\\cdot k_{QR}}=\\frac{k+\\frac{3}{4k}}{\\frac{1}{4}}=4k+\\frac{3}{k}\\ge 2\\sqrt{4k\\cdot\\frac{3}{k}}=4\\sqrt{3}.$\n当且仅当 $4k=\\frac{3}{k}$，即 $k=\\frac{\\sqrt{3}}{2}>0$ 时取等号。因此 $\\tan\\angle PQR$ 的最小值为 $4\\sqrt{3}$。",
+        extensionNote:
+          "几何外角视角：设直线 $QR$ 交 $x$ 轴于点 $B$，利用外角 $\\angle PQR=\\angle FBQ+\\angle BFQ$ 与两角和正切公式 $\\tan(\\angle FBQ+\\angle BFQ)=\\frac{\\frac{3}{4k}+k}{1-\\frac{3}{4}}=4k+\\frac{3}{k}$，可直接得出正切表达式并避开绝对值符号。",
       },
     ],
     hintCards: [

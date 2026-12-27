@@ -28,7 +28,7 @@ export const PROBLEM_2026_QG1_MATH_08: FinaleProblem = {
   officialAnswer: "A. $-\\frac{1}{21}$。",
   answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
-    "已通过高分辨率原页核对并独立验算：全集 $U$ 共 $4^3=64$ 个点，坐标和总和为 $0$，剔除 $P(1,1,1)$ 后剩余 $63$ 个点的总和为 $-3$，故 $E(X)=\\frac{-3}{63}=-\\frac{1}{21}$。",
+    "已通过高分辨率原页核对并独立验算：全集 $U$ 共 $4^3=64$ 个点，坐标和总和为 $0$，剔除 $P(1,1,1)$ 后剩余 $63$ 个点的总和为 $-3$，故 $E(X)=\\frac{-3}{63}=-\\frac{1}{21}$；已与《参考答案及评分建议》交叉复核确认选 A。",
   deconstruction: {
     onion: {
       baseModels: [

@@ -35,7 +35,7 @@ export const PROBLEM_2026_QG1_MATH_17: FinaleProblem = {
   ].join("\n"),
   answerAnchorStatus: "pdf_verified",
   answerAnchorNote:
-    "已通过高分辨率原页核对并独立验算：第 (1) 问概率总和 $\\frac{9+6+4+8}{27}=\\frac{27}{27}=1$，且 $X=4$ 包含“前 $3$ 次未中、第 $4$ 次无论中与否”两类情况。",
+    "已通过高分辨率原页核对并独立验算：第 (1) 问概率总和 $\\frac{9+6+4+8}{27}=\\frac{27}{27}=1$，且 $X=4$ 包含“前 $3$ 次未中、第 $4$ 次无论中与否”两类情况。已与《参考答案及评分建议》双源交叉复核，答案与采分点（6 分 + 3 分 + 6 分）完全吻合。",
   deconstruction: {
     onion: {
       baseModels: [
@@ -96,14 +96,14 @@ export const PROBLEM_2026_QG1_MATH_17: FinaleProblem = {
       {
         id: "step-1",
         title: "第 (1) 问：写出 $X=1,2,3,4$ 的分布列并校验归一性",
-        scorePoint: "约 6 分",
+        scorePoint: "6 分（评分建议：取值 1 + 概率 3 + 分布列 2）",
         derivation:
           "当 $N=4,\\,p=\\frac{1}{3}$ 时，$X$ 的所有可能取值为 $1,2,3,4$，未投中的概率为 $1-p=\\frac{2}{3}$。\n- $P(X=1)=\\frac{1}{3}$；\n- $P(X=2)=\\frac{2}{3}\\times\\frac{1}{3}=\\frac{2}{9}$；\n- $P(X=3)=\\left(\\frac{2}{3}\\right)^2\\times\\frac{1}{3}=\\frac{4}{27}$；\n- $P(X=4)$ 表示前 $3$ 次均未投中（第 $4$ 次投中或未中均停止），故 $P(X=4)=\\left(\\frac{2}{3}\\right)^3=\\frac{8}{27}$。\n校验概率之和：$\\frac{1}{3}+\\frac{2}{9}+\\frac{4}{27}+\\frac{8}{27}=\\frac{9+6+4+8}{27}=1$。",
       },
       {
         id: "step-2",
         title: "第 (2) 问：直接翻译尾事件并证明无记忆性",
-        scorePoint: "约 9 分",
+        scorePoint: "9 分（评分建议：(i) 3 分 + (ii) 6 分）",
         isDecisiveMove: true,
         motivation:
           "若从分布列逐项累加求 $P(X>k)$，要写等比求和还要单独处理最后一项 $P(X=N)$；其实从实际含义看，$X>k$ 就是“前 $k$ 次一次都没中”，一行直接出答案。",
