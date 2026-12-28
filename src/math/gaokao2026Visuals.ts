@@ -1,6 +1,6 @@
 /**
  * @file src/math/gaokao2026Visuals.ts
- * @description 2026 年全国一卷专属数形结合动态实验台纯数学计算层。
+ * @description 高考真题专属数形结合动态实验台纯数学计算层（覆盖 2026 全国一卷、2026 全国二卷、2025 全国一卷）。
  * 严禁引入 React / DOM / window / 全局 Store。
  */
 
@@ -358,5 +358,328 @@ export function calcQ19Metrics(rawX0: number, rawMode: number): Q19Metrics {
     dIntervals: [{ left: null, right: 0, leftClosed: false, rightClosed: false }],
     dFormulaText: "(-\\infty, 0)",
     includesZeroClosed: false,
+  };
+}
+
+// ── 2026 全国二卷 Q11：抛物线 y² = 8x、过 (-1,0) 动直线 y = k(x+1) 与等边三角形 ──
+
+export interface Qg2Q11Metrics {
+  readonly k: number;
+  readonly y0: number;
+  readonly discriminant: number;
+  readonly intersectCount: 0 | 1 | 2;
+  readonly intersections: readonly Point2D[];
+  readonly tangentAngleTan: number | null;
+  readonly A: Point2D;
+  readonly H: Point2D;
+  readonly B: Point2D | null;
+  readonly C: Point2D | null;
+  readonly F: Point2D;
+  readonly height: number;
+  readonly area: number;
+  readonly minHeightTheory: number | null;
+  readonly minAreaTheory: number | null;
+  readonly minPointA: Point2D | null;
+}
+
+export function calc2026Qg2Q11Metrics(rawK: number, rawY0: number): Qg2Q11Metrics {
+  const k = Math.max(0.4, rawK);
+  const y0 = rawY0;
+  const discriminant = 64 - 32 * k * k;
+  const kSq = k * k;
+  const denom = Math.sqrt(kSq + 1);
+  const F: Point2D = { x: 2, y: 0 };
+
+  let intersectCount: 0 | 1 | 2 = 0;
+  const intersections: Point2D[] = [];
+  let tangentAngleTan: number | null = null;
+
+  if (Math.abs(k - Math.SQRT2) <= 0.005) {
+    intersectCount = 1;
+    const tx = 1;
+    const ty = 2 * Math.SQRT2;
+    intersections.push({ x: tx, y: ty });
+    const kBF = (0 - ty) / (2 - tx);
+    tangentAngleTan = Math.abs((k - kBF) / (1 + k * kBF));
+  } else if (discriminant > 0) {
+    intersectCount = 2;
+    const sqrtD = Math.sqrt(discriminant);
+    const x1 = (8 - 2 * kSq - sqrtD) / (2 * kSq);
+    const x2 = (8 - 2 * kSq + sqrtD) / (2 * kSq);
+    intersections.push({ x: x1, y: k * (x1 + 1) }, { x: x2, y: k * (x2 + 1) });
+  }
+
+  const xA = (y0 * y0) / 8;
+  const A: Point2D = { x: xA, y: y0 };
+  // 直线 l: k*x - y + k = 0
+  const signedVal = k * xA - y0 + k;
+  const height = Math.abs(signedVal) / denom;
+  const xH = xA - (k * signedVal) / (kSq + 1);
+  const yH = y0 + signedVal / (kSq + 1);
+  const H: Point2D = { x: xH, y: yH };
+
+  let B: Point2D | null = null;
+  let C: Point2D | null = null;
+  if (height > 1e-4) {
+    const halfSide = height / Math.sqrt(3);
+    const ux = 1 / denom;
+    const uy = k / denom;
+    B = { x: xH - halfSide * ux, y: yH - halfSide * uy };
+    C = { x: xH + halfSide * ux, y: yH + halfSide * uy };
+  }
+
+  const area = (Math.sqrt(3) / 3) * height * height;
+
+  let minHeightTheory: number | null = null;
+  let minAreaTheory: number | null = null;
+  let minPointA: Point2D | null = null;
+  if (k > Math.SQRT2) {
+    const yStar = 4 / k;
+    const xStar = 2 / kSq;
+    minPointA = { x: xStar, y: yStar };
+    minHeightTheory = (kSq - 2) / (k * denom);
+    minAreaTheory = (Math.sqrt(3) / 3) * minHeightTheory * minHeightTheory;
+  }
+
+  return {
+    k,
+    y0,
+    discriminant,
+    intersectCount,
+    intersections,
+    tangentAngleTan,
+    A,
+    H,
+    B,
+    C,
+    F,
+    height,
+    area,
+    minHeightTheory,
+    minAreaTheory,
+    minPointA,
+  };
+}
+
+// ── 2026 全国二卷 Q18：椭圆 x²/2 + y² = 1 与交轨点 P = AO ∩ GB ──
+
+export type Qg2Q18LocusKind = "ellipse" | "parabola" | "hyperbola";
+
+export interface Qg2Q18Metrics {
+  readonly t: number;
+  readonly theta: number;
+  readonly A: Point2D;
+  readonly B: Point2D;
+  readonly G: Point2D;
+  readonly P: Point2D | null;
+  readonly pValid: boolean;
+  readonly locusKind: Qg2Q18LocusKind;
+  readonly centerX: number | null;
+  readonly semiA: number | null;
+  readonly semiB: number | null;
+  readonly eqCoeffX2: number;
+  readonly eqCoeffX: number;
+  readonly eqCoeffY2: number;
+  readonly eqConst: number;
+}
+
+export function calc2026Qg2Q18Metrics(rawT: number, rawTheta: number): Qg2Q18Metrics {
+  const t = Math.max(0.5, rawT);
+  const theta = Math.min(2.95, Math.max(0.2, rawTheta));
+  const x0 = Math.SQRT2 * Math.cos(theta);
+  const y0 = Math.sin(theta);
+
+  const A: Point2D = { x: x0, y: y0 };
+  const B: Point2D = { x: 0, y: y0 };
+  const G: Point2D = { x: t, y: 0 };
+
+  // 直线 AO: y = (y0/x0)x; 直线 GB: x/t + y/y0 = 1 => P = (t*x0/(t+x0), t*y0/(t+x0))
+  const denom = t + x0;
+  const pValid = Math.abs(denom) > 0.04;
+  const P: Point2D | null = pValid
+    ? { x: (t * x0) / denom, y: (t * y0) / denom }
+    : null;
+
+  const tSq = t * t;
+  const diff = tSq - 2;
+  let locusKind: Qg2Q18LocusKind = "ellipse";
+  let centerX: number | null = null;
+  let semiA: number | null = null;
+  let semiB: number | null = null;
+
+  if (Math.abs(diff) < 0.005) {
+    locusKind = "parabola";
+  } else if (diff > 0) {
+    locusKind = "ellipse";
+    centerX = (-2 * t) / diff;
+    semiA = (Math.SQRT2 * tSq) / diff;
+    semiB = t / Math.sqrt(diff);
+  } else {
+    locusKind = "hyperbola";
+    const absDiff = -diff;
+    centerX = (2 * t) / absDiff;
+    semiA = (Math.SQRT2 * tSq) / absDiff;
+    semiB = t / Math.sqrt(absDiff);
+  }
+
+  return {
+    t,
+    theta,
+    A,
+    B,
+    G,
+    P,
+    pValid,
+    locusKind,
+    centerX,
+    semiA,
+    semiB,
+    eqCoeffX2: diff,
+    eqCoeffX: 4 * t,
+    eqCoeffY2: 2 * tSq,
+    eqConst: -2 * tSq,
+  };
+}
+
+export function sample2026Qg2Q18Parabola(t: number, yMax = 2.6, steps = 80): readonly Point2D[] {
+  const safeT = Math.max(0.5, t);
+  const pts: Point2D[] = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const y = -yMax + (2 * yMax * i) / steps;
+    const x = (safeT * (1 - y * y)) / 2;
+    pts.push({ x, y });
+  }
+  return pts;
+}
+
+export function sample2026Qg2Q18HyperbolaBranch(
+  centerX: number,
+  semiA: number,
+  semiB: number,
+  sign: 1 | -1,
+  uMax = 1.6,
+  steps = 60,
+): readonly Point2D[] {
+  const pts: Point2D[] = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const u = -uMax + (2 * uMax * i) / steps;
+    pts.push({
+      x: centerX + sign * semiA * Math.cosh(u),
+      y: semiB * Math.sinh(u),
+    });
+  }
+  return pts;
+}
+
+// ── 2025 全国一卷 Q8：指对连等 2+log2 x = 3+log3 y = 5+log5 z = m ──
+
+export const QG1_2025_Q08_M_XY =
+  (3 * Math.log(3) - 2 * Math.log(2)) / (Math.log(3) - Math.log(2));
+export const QG1_2025_Q08_M_XZ =
+  (5 * Math.log(5) - 2 * Math.log(2)) / (Math.log(5) - Math.log(2));
+export const QG1_2025_Q08_M_YZ =
+  (5 * Math.log(5) - 3 * Math.log(3)) / (Math.log(5) - Math.log(3));
+
+export interface Qg125Q08Metrics {
+  readonly m: number;
+  readonly lnX: number;
+  readonly lnY: number;
+  readonly lnZ: number;
+  readonly orderText: string;
+  readonly orderOption: "A" | "C" | "D" | "BEYOND";
+  readonly yOverX: number;
+  readonly zOverY: number;
+}
+
+export function calc2025Qg1Q08Metrics(rawM: number): Qg125Q08Metrics {
+  const m = rawM;
+  const lnX = (m - 2) * Math.LN2;
+  const lnY = (m - 3) * Math.log(3);
+  const lnZ = (m - 5) * Math.log(5);
+
+  let orderText = "z > y > x (超越态)";
+  let orderOption: "A" | "C" | "D" | "BEYOND" = "BEYOND";
+  if (lnX >= lnY && lnY >= lnZ) {
+    orderText = "x > y > z (选项 A)";
+    orderOption = "A";
+  } else if (lnY >= lnX && lnX >= lnZ) {
+    orderText = "y > x > z (选项 C)";
+    orderOption = "C";
+  } else if (lnY >= lnZ && lnZ >= lnX) {
+    orderText = "y > z > x (选项 D)";
+    orderOption = "D";
+  }
+
+  const clampExp = (d: number) => Math.exp(Math.max(-20, Math.min(20, d)));
+  return {
+    m,
+    lnX,
+    lnY,
+    lnZ,
+    orderText,
+    orderOption,
+    yOverX: clampExp(lnY - lnX),
+    zOverY: clampExp(lnZ - lnY),
+  };
+}
+
+// ── 2025 全国一卷 Q10：抛物线 y² = 6x 焦点弦 AB、准线垂足 D 与 EF ⊥ AB ──
+
+export interface Qg125Q10Metrics {
+  readonly m: number;
+  readonly F: Point2D;
+  readonly A: Point2D;
+  readonly B: Point2D;
+  readonly D: Point2D;
+  readonly E: Point2D;
+  readonly lenAD: number;
+  readonly lenAF: number;
+  readonly lenAB: number;
+  readonly lenEF: number;
+  readonly lenAE: number;
+  readonly lenBE: number;
+  readonly prodAEBE: number;
+  readonly dotEAEB: number;
+}
+
+export function calc2025Qg1Q10Metrics(rawM: number): Qg125Q10Metrics {
+  const m = rawM;
+  const F: Point2D = { x: 1.5, y: 0 };
+  const s = Math.sqrt(m * m + 1);
+  const yA = 3 * (m + s);
+  const yB = 3 * (m - s);
+  const xA = (yA * yA) / 6;
+  const xB = (yB * yB) / 6;
+
+  const A: Point2D = { x: xA, y: yA };
+  const B: Point2D = { x: xB, y: yB };
+  const D: Point2D = { x: -1.5, y: yA };
+  const E: Point2D = { x: -1.5, y: 3 * m };
+
+  const dist = (p: Point2D, q: Point2D) => Math.hypot(p.x - q.x, p.y - q.y);
+  const lenAD = dist(A, D);
+  const lenAF = dist(A, F);
+  const lenAB = 6 * (1 + m * m);
+  const lenEF = 3 * s;
+  const lenAE = dist(A, E);
+  const lenBE = dist(B, E);
+  const prodAEBE = lenAE * lenBE;
+  const dotEAEB = (A.x - E.x) * (B.x - E.x) + (A.y - E.y) * (B.y - E.y);
+
+  return {
+    m,
+    F,
+    A,
+    B,
+    D,
+    E,
+    lenAD,
+    lenAF,
+    lenAB,
+    lenEF,
+    lenAE,
+    lenBE,
+    prodAEBE,
+    dotEAEB,
   };
 }

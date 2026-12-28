@@ -30,6 +30,21 @@ export const PROBLEM_2025_QG1_MATH_08: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：设公值为 $m$，特值 $m=0,5,8$ 分别给出 A/C/D；同时严格通过比值函数单调性证得 $z>y\\implies m>9>5\\implies y>x$，故 B 绝不可能。",
   deconstruction: {
+    primaryMethodLabel: "连等设参指对互化 + 特值排除与比值论证",
+    visualLinks: [
+      {
+        label: "专属动画：指对连等取对数化三直线",
+        route: "/gaokao-finale-visual?id=2025-qg1-math-08",
+        usageTip: "滑动公值 $m$，沿三条直线 $L_x,L_y,L_z$ 的高低顺序亲眼验证 $x>z>y$ 为何不可能！",
+        isDedicatedAnimation: true,
+      },
+      {
+        label: "指对数比大小实验室",
+        route: "/exp-log-compare",
+        usageTip: "复习指数与对数函数比大小的经典数形结合方法。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -88,6 +103,76 @@ export const PROBLEM_2025_QG1_MATH_08: FinaleProblem = {
           "比值 $\\frac{y}{x}$ 与 $\\frac{z}{y}$ 都是底数大于 $1$ 的指数函数，只要证明 $y$ 超越 $x$ 发生在 $m=5$ 之前，而 $z$ 超越 $y$ 发生在 $m=9$ 之后，就不可能出现 $z>y$ 同时又 $x>y$！",
         derivation:
           "考察两个严格递增的比值函数：\n$\\frac{y}{x}=\\frac{3^{m-3}}{2^{m-2}}=\\frac{4}{27}\\left(\\frac{3}{2}\\right)^m,\\qquad \\frac{z}{y}=\\frac{5^{m-5}}{3^{m-3}}=\\frac{27}{3125}\\left(\\frac{5}{3}\\right)^m.$\n在 $m=5$ 时，$\\frac{y}{x}=\\frac{9}{8}>1$，故凡 $m\\ge 5$ 必有 $y>x$。\n在 $m=9$ 时，$\\frac{z}{y}=\\frac{5^4}{3^6}=\\frac{625}{729}<1$，故凡 $m\\le 9$ 必有 $z<y$。\n因此若 $z>y$ 成立，必有 $m>9>5$，从而必有 $y>x$，与 $x>y$ 矛盾！故 $x>z>y$ 绝不可能成立。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-log-lines",
+        title: "两边取自然对数化三直线交点排序法",
+        perspective: "数形结合 · 线性交点",
+        suitableFor: "all",
+        keyIdea:
+          "将 $x=2^{m-2},\\,y=3^{m-3},\\,z=5^{m-5}$ 两边取 $\\ln$，立刻变成三条递增直线 $L_x,L_y,L_z$，比指数曲线直观十倍！",
+        derivation:
+          "设公值为 $m$，因 $\\ln t$ 在 $(0,+\\infty)$ 严格递增，比较 $x,y,z$ 等价于比较三条直线：\n$L_x(m)=(m-2)\\ln 2,\\quad L_y(m)=(m-3)\\ln 3,\\quad L_z(m)=(m-5)\\ln 5.$\n两两求交点横坐标：\n- $L_x=L_y\\implies m_{xy}=\\frac{3\\ln 3-2\\ln 2}{\\ln 3-\\ln 2}\\approx 4.71$；\n- $L_y=L_z\\implies m_{yz}=\\frac{5\\ln 5-3\\ln 3}{\\ln 5-\\ln 3}\\approx 9.30$。\n（用整数放缩验证：$m=5$ 时 $3^2=9>8=2^3\\implies L_y>L_x$，故 $m_{xy}<5$；$m=9$ 时 $3^6=729>625=5^4\\implies L_y>L_z$，故 $m_{yz}>9$！）\n因为 $m_{xy}<5<9<m_{yz}$，直线 $L_y$ 在整个区间 $[5,9]$ 上稳居最高，且当 $z>y$ 时必有 $m>m_{yz}>m_{xy}$ 即 $y>x$，绝不可能出现 $x>z>y$（B），选 B！",
+        prosAndCons: "把弯曲的三条指数曲线瞬间拉直成三条直线，交点先后顺序一眼看穿，绝对零近似误差。",
+        visualLinks: [
+          {
+            label: "专属动画：指对连等取对数化三直线",
+            route: "/gaokao-finale-visual?id=2025-qg1-math-08",
+            usageTip: "直观拖动 $m$ 跨过临界点 $4.71$ 与 $9.30$，亲眼看到三条直线的交叉顺序。",
+            isDedicatedAnimation: true,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "取自然对数将指数比大小线性化",
+              textbookModule: "必修第一册 · 第四章 指数函数与对数函数",
+              coreIdea: "$A>B>0\\iff \\ln A>\\ln B$，可把 $a^{m-k}$ 变成关于 $m$ 的直线 $(m-k)\\ln a$。",
+              relatedRoute: "/exp-log-compare",
+              relatedRouteLabel: "打开指对数比大小实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（两条直线斜率大小）：$\\ln 2<\\ln 3<\\ln 5$ 保证每对直线至多一个交点，超越后永不反超。",
+          ],
+          disguises: [
+            "不需要计算 $\\ln 2,\\ln 3,\\ln 5$ 的小数近似，只需在 $m=5$ 与 $m=9$ 处比整数幂即可！",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "三变量 $x=2^{m-2},y=3^{m-3},z=5^{m-5}$",
+            triggeredModel: "取 $\\ln$ 化三条一次函数",
+            hiddenTrap: "斜率满足 $\\ln 2<\\ln 3<\\ln 5$，故超越顺序是单向不可逆的。",
+            firstAction: "写出 $L_x,L_y,L_z$ 并比较 $m=5$ 与 $m=9$ 处的函数值。",
+          },
+          {
+            signal: "验证 $m_{xy}<m_{yz}$",
+            triggeredModel: "整数幂夹逼",
+            hiddenTrap: "$m=5$ 时 $9>8$，$m=9$ 时 $729>625$。",
+            firstAction: "锁定 $m_{xy}<5<9<m_{yz}$，彻底否定 $x>z>y$。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "取自然对数将指数比较拉直为三直线比较",
+            scorePoint: "降维转化",
+            isDecisiveMove: true,
+            motivation: "指数函数曲线难画交点，取 $\\ln$ 后立刻变成斜率递增的三条直线 $L_x,L_y,L_z$，直观性拉满！",
+            derivation:
+              "$L_x=(m-2)\\ln 2,\\;L_y=(m-3)\\ln 3,\\;L_z=(m-5)\\ln 5$，且斜率 $\\ln 2<\\ln 3<\\ln 5$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "用 $m=5,9$ 锁死交点顺序否定选项 B",
+            scorePoint: "收尾论证",
+            derivation:
+              "在 $m=5$ 处 $y=9>8=x$（故 $m_{xy}<5$）；在 $m=9$ 处 $y=3^6=729>625=5^4=z$（故 $m_{yz}>9$）。因此 $z>y\\implies m>9>5\\implies y>x$，选项 B 绝不可能。",
+          },
+        ],
       },
     ],
     hintCards: [

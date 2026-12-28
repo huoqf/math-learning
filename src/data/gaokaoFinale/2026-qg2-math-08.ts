@@ -30,6 +30,21 @@ export const PROBLEM_2026_QG2_MATH_08: FinaleProblem = {
   answerAnchorNote:
     "已与正式出版真题册《核心卷》第 2-1 页及 P013 逐字复核并独立验算：网传 PDF 第 3 页将第 7 题与第 8 题题号对调，本题实为第 8 题；由偶函数与 $f(x)+f(x-2)=0$ 解得 $a=-4,\\,b=3$，选 D。",
   deconstruction: {
+    primaryMethodLabel: "反周期区间搬运与偶函数对称轴法",
+    visualLinks: [
+      {
+        label: "函数奇偶性实验室",
+        route: "/function-parity",
+        usageTip: "回顾偶函数图象关于 $y$ 轴对称的性质。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "函数对称性实验室",
+        route: "/function-symmetry",
+        usageTip: "演示反周期 $f(x)+f(x-2)=0$ 产生的半周期平移与对称轴。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -99,6 +114,76 @@ export const PROBLEM_2026_QG2_MATH_08: FinaleProblem = {
           "在 $f(x)+f(x-2)=0$ 中令 $x=1$，得 $f(1)+f(-1)=0$。结合偶函数性质 $f(-1)=f(1)$，有 $2f(1)=0$，即 $f(1)=0$。\n再由 $f(3)=-f(1)=0$ 及 $3\\in\\left[\\frac{3}{2},3\\right]$，代入解析式得\n$3^2+(-4)\\times 3+b=0\\implies 9-12+b=0\\implies b=3.$\n综上，$a=-4,\\,b=3$，选 D。",
         extensionNote:
           "对称端点速解：也可直接利用 $f\\left(\\frac{3}{2}\\right)=f\\left(-\\frac{3}{2}\\right)=-f\\left(\\frac{1}{2}\\right)=f\\left(\\frac{5}{2}\\right)$，说明 $\\left[\\frac{3}{2},3\\right]$ 上的二次函数对称轴为 $x=\\frac{\\frac{3}{2}+\\frac{5}{2}}{2}=2$，即 $-\\frac{a}{2}=2\\implies a=-4$，再用 $f(3)=0$ 得 $b=3$。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-endpoint-symmetry",
+        title: "端点镜像推导对称轴 $x=2$ 速解法",
+        perspective: "对称性联动 · 零展开",
+        suitableFor: "objective-fast",
+        keyIdea:
+          "直接把左端点 $\\frac{3}{2}$ 经过偶性与反周期两次映射落到区间内部 $\\frac{5}{2}$，两等值点中点瞬间锁定对称轴 $x=2$！",
+        derivation:
+          "连续使用偶性与反周期 $f(t)=-f(t+2)$：\n$f\\left(\\frac{3}{2}\\right)=f\\left(-\\frac{3}{2}\\right)=-f\\left(\\frac{1}{2}\\right)=f\\left(\\frac{5}{2}\\right).$\n因 $\\frac{3}{2}$ 与 $\\frac{5}{2}$ 均在二次函数区间 $\\left[\\frac{3}{2},3\\right]$ 内，其对称轴为 $x=\\frac{\\frac{3}{2}+\\frac{5}{2}}{2}=2$，故 $-\\frac{a}{2}=2\\implies a=-4$。\n再代 $x=1$ 得 $f(1)+f(-1)=2f(1)=0\\implies f(3)=-f(1)=0$，即 $9-12+b=0\\implies b=3$，选 D！",
+        prosAndCons: "完全不用展开 $(x+2)^2$，三秒心算锁死 $a=-4$ 与 $b=3$。",
+        visualLinks: [
+          {
+            label: "函数对称性实验室",
+            route: "/function-symmetry",
+            usageTip: "动态验证偶函数与反周期复合出的对称轴 $x=2$。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "奇偶性与反周期复合对称轴",
+              textbookModule: "必修第一册 · 第三章 函数的性质",
+              coreIdea: "若 $f(-x)=f(x)$ 且 $f(x)+f(x-2)=0$，则 $f(x+4)=f(x)$ 且图象关于 $x=2$ 对称。",
+              relatedRoute: "/function-symmetry",
+              relatedRouteLabel: "打开函数对称性实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（两次反号 → 正号抵消）：$f(-\\frac{3}{2})=-f(\\frac{1}{2})=-(-f(\\frac{5}{2}))=f(\\frac{5}{2})$。",
+          ],
+          disguises: [
+            "容易漏掉中间多一步反号而把 $f(\\frac{3}{2})$ 错连成 $-f(\\frac{5}{2})$。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "已知区间 $\\left[\\frac{3}{2},3\\right]$ 的左端点 $\\frac{3}{2}$",
+            triggeredModel: "偶性 + 反周期连续映射",
+            hiddenTrap: "必须经过两次反周期变换才能回到正号。",
+            firstAction: "写出 $f(\\frac{3}{2})=f(-\\frac{3}{2})=-f(\\frac{1}{2})=f(\\frac{5}{2})$。",
+          },
+          {
+            signal: "同区间内两不等点函数值相等",
+            triggeredModel: "二次函数对称轴中点公式",
+            hiddenTrap: "仅需算中点 $\\frac{3/2+5/2}{2}=2$ 即可直接得 $-\\frac{a}{2}=2$。",
+            firstAction: "锁定 $a=-4$，再用 $f(3)=0$ 得 $b=3$。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "映射端点找出同值点 $f(\\frac{3}{2})=f(\\frac{5}{2})$",
+            scorePoint: "对称洞察",
+            isDecisiveMove: true,
+            motivation: "利用偶函数和两次反周期抵消负号，直接在已知区间内部凑出两个相等函数值点，免去展开多项式。",
+            derivation:
+              "$f(\\frac{3}{2})=f(-\\frac{3}{2})=-f(\\frac{1}{2})=f(\\frac{5}{2})$，且 $\\frac{3}{2},\\frac{5}{2}\\in\\left[\\frac{3}{2},3\\right]$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "由对称轴 $x=2$ 与 $f(3)=0$ 秒得 $a,b$",
+            scorePoint: "收尾计算",
+            derivation:
+              "对称轴 $-\\frac{a}{2}=\\frac{\\frac{3}{2}+\\frac{5}{2}}{2}=2\\implies a=-4$；又 $f(3)=-f(1)=0\\implies 9-12+b=0\\implies b=3$，选 D。",
+          },
+        ],
       },
     ],
     hintCards: [

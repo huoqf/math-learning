@@ -1,6 +1,6 @@
 /**
  * @file src/data/registries/gaokao2026Visuals.ts
- * @description 2026 全国一卷专属数形结合实验台参数、元数据与预设情景（SSOT）。
+ * @description 高考真题专属数形结合实验台参数、元数据与预设情景（SSOT，覆盖 2026 一卷、2026 二卷、2025 一卷）。
  */
 
 import type { GaokaoVisualLabId } from "@/data/gaokaoFinale/visualLabs";
@@ -14,6 +14,10 @@ export interface Gaokao2026VisualParams {
   paramK: number;
   paramB: number;
   fnMode: number;
+  paramY0: number;
+  paramT: number;
+  paramTheta: number;
+  paramM: number;
 }
 
 export const DEFAULT_VISUAL_PARAMS: Record<
@@ -26,6 +30,10 @@ export const DEFAULT_VISUAL_PARAMS: Record<
     paramK: 1.0,
     paramB: 0.0,
     fnMode: 0,
+    paramY0: 2.0,
+    paramT: 2.0,
+    paramTheta: 1.0,
+    paramM: 5.0,
   },
   "2026-qg1-math-11": {
     paramA: 1.0,
@@ -33,6 +41,10 @@ export const DEFAULT_VISUAL_PARAMS: Record<
     paramK: 2.06,
     paramB: 0.0,
     fnMode: 0,
+    paramY0: 2.0,
+    paramT: 2.0,
+    paramTheta: 1.0,
+    paramM: 5.0,
   },
   "2026-qg1-math-18": {
     paramA: 1.0,
@@ -40,6 +52,10 @@ export const DEFAULT_VISUAL_PARAMS: Record<
     paramK: 0.87,
     paramB: 0.0,
     fnMode: 0,
+    paramY0: 2.0,
+    paramT: 2.0,
+    paramTheta: 1.0,
+    paramM: 5.0,
   },
   "2026-qg1-math-19": {
     paramA: 1.0,
@@ -47,6 +63,54 @@ export const DEFAULT_VISUAL_PARAMS: Record<
     paramK: 1.0,
     paramB: 0.0,
     fnMode: 0,
+    paramY0: 2.0,
+    paramT: 2.0,
+    paramTheta: 1.0,
+    paramM: 5.0,
+  },
+  "2026-qg2-math-11": {
+    paramA: 1.0,
+    paramX0: 0.0,
+    paramK: 2.0,
+    paramB: 0.0,
+    fnMode: 0,
+    paramY0: 2.0,
+    paramT: 2.0,
+    paramTheta: 1.0,
+    paramM: 5.0,
+  },
+  "2026-qg2-math-18": {
+    paramA: 1.0,
+    paramX0: 0.0,
+    paramK: 1.0,
+    paramB: 0.0,
+    fnMode: 0,
+    paramY0: 2.0,
+    paramT: 2.0,
+    paramTheta: 1.05,
+    paramM: 5.0,
+  },
+  "2025-qg1-math-08": {
+    paramA: 1.0,
+    paramX0: 0.0,
+    paramK: 1.0,
+    paramB: 0.0,
+    fnMode: 0,
+    paramY0: 2.0,
+    paramT: 2.0,
+    paramTheta: 1.0,
+    paramM: 5.0,
+  },
+  "2025-qg1-math-10": {
+    paramA: 1.0,
+    paramX0: 0.0,
+    paramK: 1.0,
+    paramB: 0.0,
+    fnMode: 0,
+    paramY0: 2.0,
+    paramT: 2.0,
+    paramTheta: 1.0,
+    paramM: 0.0,
   },
 };
 
@@ -125,6 +189,62 @@ export const VISUAL_PARAM_META: Record<
       label: "函数构型",
       color: MATH_COLORS.paramTertiary,
       group: "观察点",
+    },
+  },
+  "2026-qg2-math-11": {
+    paramK: {
+      min: 0.6,
+      max: 2.6,
+      step: 0.01,
+      label: "直线斜率 k",
+      color: MATH_COLORS.paramPrimary,
+      group: "核心参数",
+    },
+    paramY0: {
+      min: -2.0,
+      max: 4.5,
+      step: 0.05,
+      label: "动点纵坐标 y₀",
+      color: MATH_COLORS.paramSecondary,
+      group: "核心参数",
+    },
+  },
+  "2026-qg2-math-18": {
+    paramT: {
+      min: 0.8,
+      max: 2.8,
+      step: 0.02,
+      label: "定点横坐标 t",
+      color: MATH_COLORS.paramPrimary,
+      group: "曲线形变",
+    },
+    paramTheta: {
+      min: 0.25,
+      max: 2.85,
+      step: 0.02,
+      label: "动点角 θ",
+      color: MATH_COLORS.paramSecondary,
+      group: "曲线形变",
+    },
+  },
+  "2025-qg1-math-08": {
+    paramM: {
+      min: -1.0,
+      max: 11.0,
+      step: 0.1,
+      label: "公值 m",
+      color: MATH_COLORS.paramPrimary,
+      group: "核心参数",
+    },
+  },
+  "2025-qg1-math-10": {
+    paramM: {
+      min: -1.2,
+      max: 1.2,
+      step: 0.05,
+      label: "倾斜系数 m",
+      color: MATH_COLORS.paramPrimary,
+      group: "焦弦参数",
     },
   },
 };
@@ -287,6 +407,150 @@ export const GAOKAO_2026_VISUAL_SCENARIOS: Record<
         "因为 $f(0)=0>-\\frac{1}{2}=f(1)$，步长集合 $D(1)$ 的端点 $-1$ 应该开区间还是闭区间？",
       presetParams: { paramX0: 1.0, fnMode: 1 },
       variant: "warning",
+    },
+  },
+  "2026-qg2-math-11": {
+    minArea: {
+      id: "minArea",
+      name: "最小等边面积",
+      badge: "选项 D · k=2 临界",
+      background:
+        "2026 全国二卷第 11 题：抛物线 $y^2=8x$ 上点 $A$ 到过 $(-1,0)$ 直线 $l$ 的距离即为等边三角形的高。",
+      condition: "当前设定斜率 $k=2$，动点纵坐标 $y_0=2$（即 $A(\\frac{1}{2},2)$）。",
+      question:
+        "此时高 $h$ 是否达到最小值 $\\frac{1}{\\sqrt{5}}$？面积 $S=\\frac{\\sqrt{3}}{3}h^2$ 的最小值是多少？",
+      presetParams: { paramK: 2.0, paramY0: 2.0 },
+      variant: "primary",
+    },
+    tangent: {
+      id: "tangent",
+      name: "相切夹角检验",
+      badge: "选项 C · 反证 60°",
+      background: "调节斜率至 $k=\\sqrt{2}\\approx 1.41$，使直线与抛物线恰好相切于 $B(1,2\\sqrt{2})$。",
+      condition: "当前设定斜率 $k=1.41$，观察切线与直线 $BF$ 的夹角。",
+      question:
+        "验证直线 $BF$ 与切线 $l$ 的夹角正切值是否等于 $\\sqrt{2}\\neq\\sqrt{3}$？由此判断焦点 $F$ 是否在 $AB$ 上？",
+      presetParams: { paramK: 1.414, paramY0: 2.83 },
+      variant: "warning",
+    },
+    twoCross: {
+      id: "twoCross",
+      name: "两交点对比",
+      badge: "选项 B · 判别式为正",
+      background: "将斜率调小至 $k<\\sqrt{2}$，此时直线 $l$ 穿过抛物线内部。",
+      condition: "当前设定斜率 $k=1.0$，动点纵坐标 $y_0=3.5$。",
+      question:
+        "判断此时判别式 $\\Delta=64-32k^2$ 的符号，为什么 $k>\\sqrt{2}$ 是无公共点的充要条件？",
+      presetParams: { paramK: 1.0, paramY0: 3.5 },
+      variant: "info",
+    },
+  },
+  "2026-qg2-math-18": {
+    ellipse: {
+      id: "ellipse",
+      name: "椭圆轨迹构型",
+      badge: "t > √2 · 焦点在 x 轴",
+      background:
+        "2026 全国二卷第 18 题：当 $t>\\sqrt{2}$ 时，交轨点 $P=AO\\cap GB$ 的轨迹为椭圆（挖去左、右顶点）。",
+      condition: "当前设定 $t=2.0$，动点角 $\\theta=1.05$。",
+      question:
+        "验证此时对称中心是否位于 $(-2,0)$？为什么平移到原点后的曲线 $M'$ 是焦点在 $x$ 轴上的椭圆？",
+      presetParams: { paramT: 2.0, paramTheta: 1.05 },
+      variant: "primary",
+    },
+    parabola: {
+      id: "parabola",
+      name: "抛物线临界态",
+      badge: "t = √2 · 无对称中心",
+      background: "将定点 $G(t,0)$ 移动到 $t=\\sqrt{2}\\approx 1.414$，$x^2$ 项系数 $t^2-2$ 恰好归零。",
+      condition: "当前设定 $t=1.414$，动点角 $\\theta=1.05$。",
+      question:
+        "此时轨迹方程退化为什么曲线？为什么它没有对称中心？",
+      presetParams: { paramT: 1.414, paramTheta: 1.05 },
+      variant: "warning",
+    },
+    hyperbola: {
+      id: "hyperbola",
+      name: "双曲线轨迹构型",
+      badge: "0 < t < √2 · 一正一负",
+      background: "当 $0<t<\\sqrt{2}$ 时，方程配方后 $X^2$ 与 $Y^2$ 系数异号，曲线切换为双曲线。",
+      condition: "当前设定 $t=1.0$，动点角 $\\theta=0.95$。",
+      question:
+        "求此时双曲线的对称中心坐标，并判断焦点落在哪条坐标轴上？",
+      presetParams: { paramT: 1.0, paramTheta: 0.95 },
+      variant: "accent",
+    },
+  },
+  "2025-qg1-math-08": {
+    stateC: {
+      id: "stateC",
+      name: "特值五排序",
+      badge: "m = 5 · 排除选项 C",
+      background:
+        "2025 全国一卷第 8 题：对 $2+\\log_2 x=3+\\log_3 y=5+\\log_5 z=m$ 两边取自然对数，化为三条直线比较高低。",
+      condition: "当前设定公值 $m=5$，对应 $x=8,\\,y=9,\\,z=1$。",
+      question:
+        "三条直线从高到低依次是哪条？为什么此时可立刻排除选项 C？",
+      presetParams: { paramM: 5.0 },
+      variant: "primary",
+    },
+    stateA: {
+      id: "stateA",
+      name: "特值零排序",
+      badge: "m = 0 · 排除选项 A",
+      background: "向左拖动公值至 $m=0$，检验直线斜率最小者 $L_x$ 是否位于最上方。",
+      condition: "当前设定公值 $m=0$，对应 $x=\\frac{1}{4},\\,y=\\frac{1}{27},\\,z=\\frac{1}{3125}$。",
+      question:
+        "验证此时 $x,y,z$ 的大小顺序为何是 $x>y>z$（选项 A）？",
+      presetParams: { paramM: 0.0 },
+      variant: "info",
+    },
+    stateD: {
+      id: "stateD",
+      name: "特值八排序",
+      badge: "m = 8 · 排除选项 D",
+      background: "向右拖动至 $m=8$，斜率最大的直线 $L_z$ 已超过 $L_x$，但仍低于 $L_y$。",
+      condition: "当前设定公值 $m=8$，对应 $x=64,\\,y=243,\\,z=125$。",
+      question:
+        "判断 $L_z$ 超越 $L_y$ 的临界点是否晚于 $L_y$ 超越 $L_x$ 的临界点？为什么 $x>z>y$ 绝不可能？",
+      presetParams: { paramM: 8.0 },
+      variant: "warning",
+    },
+  },
+  "2025-qg1-math-10": {
+    latus: {
+      id: "latus",
+      name: "通径垂直临界",
+      badge: "m = 0 · 最短焦弦",
+      background:
+        "2025 全国一卷第 10 题：抛物线 $y^2=6x$ 的焦点弦垂直于 $x$ 轴时取到最短通径。",
+      condition: "当前设定倾斜系数 $m=0$，即焦弦 $x=\\frac{3}{2}$。",
+      question:
+        "验证此时 $|AD|=|AF|$、$|AB|=6$ 且 $|AE|=|BE|=3\\sqrt{2}\\neq 6$，为什么 $|AE|\\cdot|BE|$ 恰好等于最小值 $18$？",
+      presetParams: { paramM: 0.0 },
+      variant: "primary",
+    },
+    tilted: {
+      id: "tilted",
+      name: "倾斜焦弦验证",
+      badge: "m = 0.6 · ∠AEB 恒直角",
+      background: "转动焦弦至倾斜态，保持 $EF\\perp AB$ 交准线于点 $E$。",
+      condition: "当前设定倾斜系数 $m=0.6$，焦弦 $x=0.6y+\\frac{3}{2}$。",
+      question:
+        "验证不论 $m$ 如何变化，向量点积 $\\overrightarrow{EA}\\cdot\\overrightarrow{EB}$ 是否恒为 $0$？此时 $|AB|$ 和 $|AE|\\cdot|BE|$ 如何增大？",
+      presetParams: { paramM: 0.6 },
+      variant: "accent",
+    },
+    steep: {
+      id: "steep",
+      name: "负斜率对称态",
+      badge: "m = -0.8 · 对称检验",
+      background: "切换至负倾斜系数，验证抛物线关于 $x$ 轴对称时的等距与垂直性质。",
+      condition: "当前设定倾斜系数 $m=-0.8$。",
+      question:
+        "判断 $|AD|=|AF|$ 与 $\\angle AEB=90^\\circ$ 是否依然严格成立？",
+      presetParams: { paramM: -0.8 },
+      variant: "info",
     },
   },
 };

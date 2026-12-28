@@ -1,6 +1,6 @@
 /**
  * @file src/features/gaokaoVisualLab/components/GaokaoVisualLabScene.tsx
- * @description 2026 全国一卷 Q6/Q11/Q18/Q19 专属数形结合 2D 动态 SVG 场景。
+ * @description 高考真题专属数形结合 2D 动态 SVG 场景（覆盖 2026 一卷 / 2026 二卷 / 2025 一卷共 8 题）。
  */
 
 import React, { useMemo } from "react";
@@ -20,6 +20,15 @@ import {
   calcQ18Metrics,
   calcQ19Metrics,
   evalQ19Fn,
+  calc2026Qg2Q11Metrics,
+  calc2026Qg2Q18Metrics,
+  sample2026Qg2Q18Parabola,
+  sample2026Qg2Q18HyperbolaBranch,
+  calc2025Qg1Q08Metrics,
+  calc2025Qg1Q10Metrics,
+  QG1_2025_Q08_M_XY,
+  QG1_2025_Q08_M_XZ,
+  QG1_2025_Q08_M_YZ,
 } from "@/math/gaokao2026Visuals";
 import { MATH_COLORS, withAlpha } from "@/theme";
 import { mathToDesign } from "@/utils/coordinate";
@@ -442,6 +451,374 @@ export const GaokaoVisualLabScene: React.FC<GaokaoVisualLabSceneProps> = ({
     );
   }, [activeLab, params.paramX0, params.fnMode, scale, fontScale]);
 
+  const qg2Q11Content = useMemo(() => {
+    if (activeLab !== "2026-qg2-math-11") return null;
+    const m = calc2026Qg2Q11Metrics(params.paramK, params.paramY0);
+    const lLeft = mathToDesign(-2.4, m.k * (-2.4 + 1), scale);
+    const lRight = mathToDesign(4.0, m.k * (4.0 + 1), scale);
+    const dTop = mathToDesign(-2, 5.2, scale);
+    const dBot = mathToDesign(-2, -3.6, scale);
+    const ptA = mathToDesign(m.A.x, m.A.y, scale);
+    const ptH = mathToDesign(m.H.x, m.H.y, scale);
+    const ptF = mathToDesign(m.F.x, m.F.y, scale);
+
+    const labels: LabelItem[] = [
+      { key: "qg2-11-A", text: "A", x: ptA.x, y: ptA.y, color: MATH_COLORS.paramSecondary },
+      { key: "qg2-11-F", text: "F(2,0)", x: ptF.x, y: ptF.y, color: MATH_COLORS.focusPoint },
+      { key: "qg2-11-M", text: "(-1,0)", x: mathToDesign(-1, 0, scale).x, y: mathToDesign(-1, 0, scale).y, color: MATH_COLORS.paramPrimary },
+    ];
+    if (m.B && m.C) {
+      const ptB = mathToDesign(m.B.x, m.B.y, scale);
+      const ptC = mathToDesign(m.C.x, m.C.y, scale);
+      labels.push(
+        { key: "qg2-11-B", text: "B", x: ptB.x, y: ptB.y, color: MATH_COLORS.paramTertiary },
+        { key: "qg2-11-C", text: "C", x: ptC.x, y: ptC.y, color: MATH_COLORS.paramTertiary },
+      );
+    }
+
+    const paraPts: string[] = [];
+    for (let i = 0; i <= 90; i += 1) {
+      const y = -4.8 + (9.6 * i) / 90;
+      const x = (y * y) / 8;
+      if (x <= 5.5) {
+        const pt = mathToDesign(x, y, scale);
+        paraPts.push(`${pt.x},${pt.y}`);
+      }
+    }
+
+    return (
+      <g>
+        {/* 准线 x = -2 */}
+        <line
+          x1={dTop.x}
+          y1={dTop.y}
+          x2={dBot.x}
+          y2={dBot.y}
+          stroke={withAlpha(MATH_COLORS.line, 0.7)}
+          strokeWidth={1.6}
+          strokeDasharray="6 4"
+        />
+        {/* 抛物线 y² = 8x */}
+        <polyline
+          points={paraPts.join(" ")}
+          fill="none"
+          stroke={MATH_COLORS.function}
+          strokeWidth={2.5}
+        />
+        {/* 动直线 l: y = k(x+1) */}
+        <line
+          x1={lLeft.x}
+          y1={lLeft.y}
+          x2={lRight.x}
+          y2={lRight.y}
+          stroke={MATH_COLORS.paramPrimary}
+          strokeWidth={2}
+        />
+        {/* 等边三角形 ABC */}
+        {m.B && m.C && (
+          <polygon
+            points={`${ptA.x},${ptA.y} ${mathToDesign(m.B.x, m.B.y, scale).x},${mathToDesign(m.B.x, m.B.y, scale).y} ${mathToDesign(m.C.x, m.C.y, scale).x},${mathToDesign(m.C.x, m.C.y, scale).y}`}
+            fill={withAlpha(MATH_COLORS.paramTertiary, 0.18)}
+            stroke={MATH_COLORS.paramTertiary}
+            strokeWidth={2}
+          />
+        )}
+        {/* 高 AH */}
+        <line
+          x1={ptA.x}
+          y1={ptA.y}
+          x2={ptH.x}
+          y2={ptH.y}
+          stroke={MATH_COLORS.paramSecondary}
+          strokeWidth={1.8}
+          strokeDasharray="4 3"
+        />
+        {/* 相切时绘制 BF 验证线 */}
+        {m.intersectCount === 1 && m.intersections[0] && (
+          <line
+            x1={mathToDesign(m.intersections[0].x, m.intersections[0].y, scale).x}
+            y1={mathToDesign(m.intersections[0].x, m.intersections[0].y, scale).y}
+            x2={ptF.x}
+            y2={ptF.y}
+            stroke={MATH_COLORS.highlight}
+            strokeWidth={2}
+            strokeDasharray="5 3"
+          />
+        )}
+        {/* 交点与关键点 */}
+        {m.intersections.map((p, idx) => (
+          <MathPoint
+            key={`qg2-11-i-${idx}`}
+            cx={p.x}
+            cy={p.y}
+            scale={scale}
+            color={MATH_COLORS.highlight}
+            variant="hollow"
+          />
+        ))}
+        <MathPoint cx={-1} cy={0} scale={scale} color={MATH_COLORS.paramPrimary} variant="solid" />
+        <MathPoint cx={2} cy={0} scale={scale} color={MATH_COLORS.focusPoint} variant="focus" />
+        <MathPoint cx={m.A.x} cy={m.A.y} scale={scale} color={MATH_COLORS.paramSecondary} variant="solid" />
+        <MathPoint cx={m.H.x} cy={m.H.y} scale={scale} color={MATH_COLORS.paramTertiary} variant="foot" />
+        {m.B && <MathPoint cx={m.B.x} cy={m.B.y} scale={scale} color={MATH_COLORS.paramTertiary} variant="solid" />}
+        {m.C && <MathPoint cx={m.C.x} cy={m.C.y} scale={scale} color={MATH_COLORS.paramTertiary} variant="solid" />}
+        <SceneLabelGroup items={labels} fontScale={fontScale} />
+      </g>
+    );
+  }, [activeLab, params.paramK, params.paramY0, scale, fontScale]);
+
+  const qg2Q18Content = useMemo(() => {
+    if (activeLab !== "2026-qg2-math-18") return null;
+    const m = calc2026Qg2Q18Metrics(params.paramT, params.paramTheta);
+    const origin = mathToDesign(0, 0, scale);
+    const rxE = Math.abs(mathToDesign(Math.SQRT2, 0, scale).x - origin.x);
+    const ryE = Math.abs(mathToDesign(0, 1, scale).y - origin.y);
+
+    const ptA = mathToDesign(m.A.x, m.A.y, scale);
+    const ptB = mathToDesign(m.B.x, m.B.y, scale);
+    const ptG = mathToDesign(m.G.x, m.G.y, scale);
+
+    const labels: LabelItem[] = [
+      { key: "qg2-18-A", text: "A", x: ptA.x, y: ptA.y, color: MATH_COLORS.paramSecondary },
+      { key: "qg2-18-B", text: "B", x: ptB.x, y: ptB.y, color: MATH_COLORS.line },
+      { key: "qg2-18-G", text: "G(t,0)", x: ptG.x, y: ptG.y, color: MATH_COLORS.paramPrimary },
+    ];
+    if (m.P) {
+      const ptP = mathToDesign(m.P.x, m.P.y, scale);
+      labels.push({ key: "qg2-18-P", text: "P", x: ptP.x, y: ptP.y, color: MATH_COLORS.paramTertiary });
+    }
+    if (m.centerX !== null && Math.abs(m.centerX) <= 5.5) {
+      const ptC = mathToDesign(m.centerX, 0, scale);
+      labels.push({ key: "qg2-18-C", text: "对称中心", x: ptC.x, y: ptC.y, color: MATH_COLORS.focusPoint });
+    }
+
+    const toPoly = (pts: readonly { x: number; y: number }[]) =>
+      pts
+        .filter((p) => Math.abs(p.x) <= 7.5 && Math.abs(p.y) <= 5)
+        .map((p) => {
+          const d = mathToDesign(p.x, p.y, scale);
+          return `${d.x},${d.y}`;
+        })
+        .join(" ");
+
+    return (
+      <g>
+        {/* 原椭圆 E: x²/2 + y² = 1 */}
+        <ellipse
+          cx={origin.x}
+          cy={origin.y}
+          rx={rxE}
+          ry={ryE}
+          fill={withAlpha(MATH_COLORS.function, 0.05)}
+          stroke={MATH_COLORS.function}
+          strokeWidth={2}
+        />
+        {/* 轨迹曲线 M */}
+        {m.locusKind === "ellipse" && m.centerX !== null && m.semiA !== null && m.semiB !== null && (
+          <ellipse
+            cx={mathToDesign(m.centerX, 0, scale).x}
+            cy={origin.y}
+            rx={Math.abs(mathToDesign(m.centerX + m.semiA, 0, scale).x - mathToDesign(m.centerX, 0, scale).x)}
+            ry={Math.abs(mathToDesign(0, m.semiB, scale).y - origin.y)}
+            fill="none"
+            stroke={MATH_COLORS.paramTertiary}
+            strokeWidth={2.5}
+          />
+        )}
+        {m.locusKind === "parabola" && (
+          <polyline
+            points={toPoly(sample2026Qg2Q18Parabola(m.t))}
+            fill="none"
+            stroke={MATH_COLORS.paramTertiary}
+            strokeWidth={2.5}
+          />
+        )}
+        {m.locusKind === "hyperbola" && m.centerX !== null && m.semiA !== null && m.semiB !== null && (
+          <g>
+            <polyline
+              points={toPoly(sample2026Qg2Q18HyperbolaBranch(m.centerX, m.semiA, m.semiB, 1))}
+              fill="none"
+              stroke={MATH_COLORS.paramTertiary}
+              strokeWidth={2.5}
+            />
+            <polyline
+              points={toPoly(sample2026Qg2Q18HyperbolaBranch(m.centerX, m.semiA, m.semiB, -1))}
+              fill="none"
+              stroke={MATH_COLORS.paramTertiary}
+              strokeWidth={2.5}
+            />
+          </g>
+        )}
+        {/* 垂线 AB */}
+        <line
+          x1={ptA.x}
+          y1={ptA.y}
+          x2={ptB.x}
+          y2={ptB.y}
+          stroke={withAlpha(MATH_COLORS.line, 0.7)}
+          strokeWidth={1.5}
+          strokeDasharray="4 3"
+        />
+        {/* 直线 AO 与 GB 交于 P */}
+        <line
+          x1={origin.x}
+          y1={origin.y}
+          x2={m.P ? mathToDesign(m.P.x, m.P.y, scale).x : ptA.x}
+          y2={m.P ? mathToDesign(m.P.x, m.P.y, scale).y : ptA.y}
+          stroke={MATH_COLORS.paramSecondary}
+          strokeWidth={1.8}
+        />
+        <line
+          x1={ptG.x}
+          y1={ptG.y}
+          x2={m.P ? mathToDesign(m.P.x, m.P.y, scale).x : ptB.x}
+          y2={m.P ? mathToDesign(m.P.x, m.P.y, scale).y : ptB.y}
+          stroke={MATH_COLORS.paramPrimary}
+          strokeWidth={1.8}
+        />
+        <MathPoint cx={m.A.x} cy={m.A.y} scale={scale} color={MATH_COLORS.paramSecondary} variant="solid" />
+        <MathPoint cx={m.B.x} cy={m.B.y} scale={scale} color={MATH_COLORS.line} variant="foot" />
+        <MathPoint cx={m.G.x} cy={m.G.y} scale={scale} color={MATH_COLORS.paramPrimary} variant="solid" />
+        {m.P && <MathPoint cx={m.P.x} cy={m.P.y} scale={scale} color={MATH_COLORS.paramTertiary} variant="focus" />}
+        {m.centerX !== null && Math.abs(m.centerX) <= 5.5 && (
+          <MathPoint cx={m.centerX} cy={0} scale={scale} color={MATH_COLORS.focusPoint} variant="hollow" />
+        )}
+        <SceneLabelGroup items={labels} fontScale={fontScale} />
+      </g>
+    );
+  }, [activeLab, params.paramT, params.paramTheta, scale, fontScale]);
+
+  const qg125Q08Content = useMemo(() => {
+    if (activeLab !== "2025-qg1-math-08") return null;
+    const m = calc2025Qg1Q08Metrics(params.paramM);
+    const topV = mathToDesign(m.m, 10.5, scale);
+    const botV = mathToDesign(m.m, -10.5, scale);
+
+    const drawLine = (fn: (x: number) => number, color: string) => {
+      const p1 = mathToDesign(-1.0, fn(-1.0), scale);
+      const p2 = mathToDesign(11.0, fn(11.0), scale);
+      return <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={color} strokeWidth={2.4} />;
+    };
+
+    const labels: LabelItem[] = [
+      { key: "q8-Lx", text: "Lₓ=(m-2)ln2", x: mathToDesign(9.2, (9.2 - 2) * Math.LN2, scale).x, y: mathToDesign(9.2, (9.2 - 2) * Math.LN2, scale).y, color: MATH_COLORS.paramPrimary },
+      { key: "q8-Ly", text: "Lᵧ=(m-3)ln3", x: mathToDesign(6.2, (6.2 - 3) * Math.log(3), scale).x, y: mathToDesign(6.2, (6.2 - 3) * Math.log(3), scale).y, color: MATH_COLORS.paramSecondary },
+      { key: "q8-Lz", text: "L_z=(m-5)ln5", x: mathToDesign(10.0, (10.0 - 5) * Math.log(5), scale).x, y: mathToDesign(10.0, (10.0 - 5) * Math.log(5), scale).y, color: MATH_COLORS.paramTertiary },
+    ];
+
+    return (
+      <g>
+        {/* 竖直扫描线 m */}
+        <line
+          x1={topV.x}
+          y1={topV.y}
+          x2={botV.x}
+          y2={botV.y}
+          stroke={withAlpha(MATH_COLORS.line, 0.7)}
+          strokeWidth={1.6}
+          strokeDasharray="6 4"
+        />
+        {/* 交点竖直虚线 */}
+        {[QG1_2025_Q08_M_XY, QG1_2025_Q08_M_XZ, QG1_2025_Q08_M_YZ].map((mx, i) => {
+          const pTop = mathToDesign(mx, 10.2, scale);
+          const pBot = mathToDesign(mx, -2.5, scale);
+          return (
+            <line
+              key={`cross-${i}`}
+              x1={pTop.x}
+              y1={pTop.y}
+              x2={pBot.x}
+              y2={pBot.y}
+              stroke={withAlpha(MATH_COLORS.function, 0.35)}
+              strokeWidth={1.2}
+              strokeDasharray="3 3"
+            />
+          );
+        })}
+        {drawLine((x) => (x - 2) * Math.LN2, MATH_COLORS.paramPrimary)}
+        {drawLine((x) => (x - 3) * Math.log(3), MATH_COLORS.paramSecondary)}
+        {drawLine((x) => (x - 5) * Math.log(5), MATH_COLORS.paramTertiary)}
+        <MathPoint cx={m.m} cy={m.lnX} scale={scale} color={MATH_COLORS.paramPrimary} variant="solid" />
+        <MathPoint cx={m.m} cy={m.lnY} scale={scale} color={MATH_COLORS.paramSecondary} variant="solid" />
+        <MathPoint cx={m.m} cy={m.lnZ} scale={scale} color={MATH_COLORS.paramTertiary} variant="solid" />
+        <MathPoint cx={QG1_2025_Q08_M_XY} cy={(QG1_2025_Q08_M_XY - 2) * Math.LN2} scale={scale} color={MATH_COLORS.function} variant="hollow" />
+        <MathPoint cx={QG1_2025_Q08_M_YZ} cy={(QG1_2025_Q08_M_YZ - 3) * Math.log(3)} scale={scale} color={MATH_COLORS.function} variant="hollow" />
+        <SceneLabelGroup items={labels} fontScale={fontScale} />
+      </g>
+    );
+  }, [activeLab, params.paramM, scale, fontScale]);
+
+  const qg125Q10Content = useMemo(() => {
+    if (activeLab !== "2025-qg1-math-10") return null;
+    const m = calc2025Qg1Q10Metrics(params.paramM);
+    const dTop = mathToDesign(-1.5, 6.5, scale);
+    const dBot = mathToDesign(-1.5, -6.5, scale);
+    const ptA = mathToDesign(m.A.x, m.A.y, scale);
+    const ptB = mathToDesign(m.B.x, m.B.y, scale);
+    const ptD = mathToDesign(m.D.x, m.D.y, scale);
+    const ptE = mathToDesign(m.E.x, m.E.y, scale);
+    const ptF = mathToDesign(m.F.x, m.F.y, scale);
+
+    const paraPts: string[] = [];
+    for (let i = 0; i <= 90; i += 1) {
+      const y = -6.2 + (12.4 * i) / 90;
+      const x = (y * y) / 6;
+      if (x <= 7.5) {
+        const pt = mathToDesign(x, y, scale);
+        paraPts.push(`${pt.x},${pt.y}`);
+      }
+    }
+
+    const labels: LabelItem[] = [
+      { key: "q10-A", text: "A", x: ptA.x, y: ptA.y, color: MATH_COLORS.paramPrimary },
+      { key: "q10-B", text: "B", x: ptB.x, y: ptB.y, color: MATH_COLORS.paramPrimary },
+      { key: "q10-D", text: "D", x: ptD.x, y: ptD.y, color: MATH_COLORS.paramSecondary },
+      { key: "q10-E", text: "E", x: ptE.x, y: ptE.y, color: MATH_COLORS.paramTertiary },
+      { key: "q10-F", text: "F", x: ptF.x, y: ptF.y, color: MATH_COLORS.focusPoint },
+    ];
+
+    return (
+      <g>
+        {/* 准线 x = -3/2 */}
+        <line
+          x1={dTop.x}
+          y1={dTop.y}
+          x2={dBot.x}
+          y2={dBot.y}
+          stroke={withAlpha(MATH_COLORS.line, 0.75)}
+          strokeWidth={1.8}
+          strokeDasharray="6 4"
+        />
+        {/* 抛物线 y² = 6x */}
+        <polyline
+          points={paraPts.join(" ")}
+          fill="none"
+          stroke={MATH_COLORS.function}
+          strokeWidth={2.5}
+        />
+        {/* △AEB 直角填充 */}
+        <polygon
+          points={`${ptA.x},${ptA.y} ${ptE.x},${ptE.y} ${ptB.x},${ptB.y}`}
+          fill={withAlpha(MATH_COLORS.paramTertiary, 0.14)}
+          stroke={MATH_COLORS.paramTertiary}
+          strokeWidth={1.8}
+        />
+        {/* 焦点弦 AB */}
+        <line x1={ptA.x} y1={ptA.y} x2={ptB.x} y2={ptB.y} stroke={MATH_COLORS.paramPrimary} strokeWidth={2.5} />
+        {/* 准线垂线段 AD */}
+        <line x1={ptA.x} y1={ptA.y} x2={ptD.x} y2={ptD.y} stroke={MATH_COLORS.paramSecondary} strokeWidth={2} strokeDasharray="5 3" />
+        {/* 垂线 EF */}
+        <line x1={ptE.x} y1={ptE.y} x2={ptF.x} y2={ptF.y} stroke={MATH_COLORS.focusPoint} strokeWidth={1.8} strokeDasharray="4 3" />
+        <MathPoint cx={m.A.x} cy={m.A.y} scale={scale} color={MATH_COLORS.paramPrimary} variant="solid" />
+        <MathPoint cx={m.B.x} cy={m.B.y} scale={scale} color={MATH_COLORS.paramPrimary} variant="solid" />
+        <MathPoint cx={m.D.x} cy={m.D.y} scale={scale} color={MATH_COLORS.paramSecondary} variant="foot" />
+        <MathPoint cx={m.E.x} cy={m.E.y} scale={scale} color={MATH_COLORS.paramTertiary} variant="solid" />
+        <MathPoint cx={m.F.x} cy={m.F.y} scale={scale} color={MATH_COLORS.focusPoint} variant="focus" />
+        <SceneLabelGroup items={labels} fontScale={fontScale} />
+      </g>
+    );
+  }, [activeLab, params.paramM, scale, fontScale]);
+
   return (
     <g>
       <CoordinateGrid scale={scale} fontScale={fontScale} showGrid={false} />
@@ -449,6 +826,10 @@ export const GaokaoVisualLabScene: React.FC<GaokaoVisualLabSceneProps> = ({
       {q11Content}
       {q18Content}
       {q19Content}
+      {qg2Q11Content}
+      {qg2Q18Content}
+      {qg125Q08Content}
+      {qg125Q10Content}
     </g>
   );
 };

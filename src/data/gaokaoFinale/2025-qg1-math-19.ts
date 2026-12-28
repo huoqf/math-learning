@@ -35,6 +35,27 @@ export const PROBLEM_2025_QG1_MATH_19: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 15 页的 2 处排版笔误：① 第 (2) 问网传 PDF 写成开区间 $(a-\\theta,a+\\theta)$，但在 $a=0$ 时开区间内任意 $y$ 均满足 $|y|<\\theta$ 故 $\\cos y>\\cos\\theta$，命题不成立（原页解析末尾亦写作闭区间 $[a-\\theta,a+\\theta]$），已修正为闭区间；② 第 (3) 问原页混用了字母 $t$ 与 $\\varphi$，已统一为 $\\varphi$。",
   deconstruction: {
+    primaryMethodLabel: "导数驻点 + 周期偶性折叠 + 双向界定法",
+    visualLinks: [
+      {
+        label: "导数单调性与极值实验室",
+        route: "/derivative-monotonicity",
+        usageTip: "观察双余弦组合函数在 $[0,\\frac{\\pi}{4}]$ 上的驻点与峰值 $3\\sqrt{3}$。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "诱导公式与对称实验室",
+        route: "/trig-identity",
+        usageTip: "直观理解单位圆上余弦函数周期偶性归约到 $[0,\\pi]$ 的过程。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "三角函数图像变换实验室",
+        route: "/trig-transform",
+        usageTip: "体验内层相位 $\\varphi$ 滑动时 $5x+\\varphi$ 窗口在单位圆上的平移。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -129,6 +150,76 @@ export const PROBLEM_2025_QG1_MATH_19: FinaleProblem = {
           "面对任意未知相位 $\\varphi$，直接求最大值会卡在 $\\sin(5x+\\varphi)$ 与 $\\sin x$ 无法同步解方程。回头看第 (1) 问最大值点 $x=\\frac{\\pi}{6}$ 时两项刚好贡献 $\\frac{5\\sqrt{3}}{2}$ 和 $\\frac{\\sqrt{3}}{2}$；于是倒逼我们把 $x$ 锁在 $\\left[-\\frac{\\pi}{6},\\frac{\\pi}{6}\\right]$ 上，既保住 $5\\cos x\\ge\\frac{5\\sqrt{3}}{2}$，又让内层 $5x+\\varphi$ 恰好张开宽度为 $2\\times\\frac{5\\pi}{6}$ 的区间，严丝合缝地调用第 (2) 问！",
         derivation:
           "下面证明：对任意给定的 $\\varphi\\in\\mathbb{R}$，总存在 $x_0\\in\\mathbb{R}$ 使得 $5\\cos x_0-\\cos(5x_0+\\varphi)\\ge 3\\sqrt{3}$。在 (2) 中取 $\\theta=\\frac{5\\pi}{6}\\in(0,\\pi)$，$a=\\varphi$，则存在\n$y_0\\in\\left[\\varphi-\\frac{5\\pi}{6},\\;\\varphi+\\frac{5\\pi}{6}\\right]$\n使得 $\\cos y_0\\le\\cos\\frac{5\\pi}{6}=-\\frac{\\sqrt{3}}{2}$。令 $x_0=\\frac{y_0-\\varphi}{5}$，则 $x_0\\in\\left[-\\frac{\\pi}{6},\\frac{\\pi}{6}\\right]$，于是 $\\cos x_0\\ge\\cos\\frac{\\pi}{6}=\\frac{\\sqrt{3}}{2}$，且 $\\cos(5x_0+\\varphi)=\\cos y_0\\le-\\frac{\\sqrt{3}}{2}$。因此\n$5\\cos x_0-\\cos(5x_0+\\varphi)\\ge 5\\cdot\\frac{\\sqrt{3}}{2}-\\left(-\\frac{\\sqrt{3}}{2}\\right)=3\\sqrt{3}.$\n所以任何满足条件的 $b$ 都必有 $b\\ge 3\\sqrt{3}$。结合前半部分，$b$ 的最小值为 $3\\sqrt{3}$。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-unit-circle-arc",
+        title: "单位圆闭弧覆盖几何直观法（击穿第 2 问）",
+        perspective: "数形结合 · 单位圆弧长",
+        suitableFor: "all",
+        keyIdea:
+          "满足 $\\cos y>\\cos\\theta$ 的点在单位圆上是开弧 $(-\\theta,\\theta)$（长 $2\\theta$），而 $[a-\\theta,a+\\theta]$ 是长为 $2\\theta$ 的闭弧——长 $2\\theta$ 的闭弧绝不可能完全塞进长 $2\\theta$ 的开弧内！",
+        derivation:
+          "将第 (2) 问放到单位圆上考察：\n- 不等式 $\\cos y>\\cos\\theta\\,(\\theta\\in(0,\\pi))$ 的解集在单位圆上恰为以 $(1,0)$ 为中点的**开圆弧** $I_{\\text{开}}=(-\\theta,\\theta)$，其弧长为 $2\\theta$；\n- 自变量范围 $y\\in[a-\\theta,a+\\theta]$ 在单位圆上对应以角 $a$ 为中点的**闭圆弧** $I_{\\text{闭}}$，其弧长恰好也是 $2\\theta$。\n反证：假设对所有 $y\\in[a-\\theta,a+\\theta]$ 都有 $\\cos y>\\cos\\theta$，则意味着闭弧 $I_{\\text{闭}}$ 完全被包含在开弧 $I_{\\text{开}}$ 内部！\n但闭弧总长度 $2\\theta$ 等于开弧长度 $2\\theta$，且两端点为闭、开弧两端点为开，故必存在某个端点或其附近点落出开弧之外（矛盾）！\n因此必存在 $y\\in[a-\\theta,a+\\theta]$ 使得 $\\cos y\\le\\cos\\theta$。",
+        prosAndCons: "用一幅单位圆草图就能 $3$ 秒看透命题本质，并瞬间明白为什么网传 PDF 的“开区间 $(a-\\theta,a+\\theta)$”一定是错印！",
+        visualLinks: [
+          {
+            label: "诱导公式与对称实验室",
+            route: "/trig-identity",
+            usageTip: "在单位圆上对比开弧 $(-\\theta,\\theta)$ 与闭弧 $[a-\\theta,a+\\theta]$ 的包含关系。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "单位圆上的余弦值与横坐标对应",
+              textbookModule: "必修第一册 · 第五章 三角函数",
+              coreIdea: "$\\cos y\\le\\cos\\theta$ 等价于单位圆上终边对应点的横坐标不超过 $\\cos\\theta$。",
+              relatedRoute: "/trig-identity",
+              relatedRouteLabel: "打开诱导公式与对称实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（等长闭弧无法真包含于开弧）：弧长均为 $2\\theta$，一旦 $a$ 偏离 $0$ 就至少一端越界；$a=0$ 时两端点恰好踩在 $\\pm\\theta$ 上取等。",
+          ],
+          disguises: [
+            "考场正式证明仍需配齐主路线的周期偶性代数归约，保证严密满分。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "$\\cos y>\\cos\\theta$（$\\theta\\in(0,\\pi)$）",
+            triggeredModel: "单位圆右半开弧 $(-\\theta,\\theta)$",
+            hiddenTrap: "弧长为 $2\\theta$ 且两端为空心开端点。",
+            firstAction: "在单位圆右侧画出开弧 $(-\\theta,\\theta)$。",
+          },
+          {
+            signal: "$y\\in[a-\\theta,a+\\theta]$",
+            triggeredModel: "同长闭弧 $[a-\\theta,a+\\theta]$",
+            hiddenTrap: "闭弧必至少包含一个不落入开弧 $(-\\theta,\\theta)$ 的点。",
+            firstAction: "用反证法说明等长闭弧无法完全落进开弧内部。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "将不等式与区间分别翻译为单位圆开弧与闭弧",
+            scorePoint: "几何翻译",
+            isDecisiveMove: true,
+            motivation: "把抽象存在性证明转化为单位圆上两段等长圆弧的覆盖问题，一秒看穿命题真谛与开闭端点陷阱！",
+            derivation:
+              "$\\cos y>\\cos\\theta$ 对应单位圆开弧 $(-\\theta,\\theta)$（长 $2\\theta$），而 $y\\in[a-\\theta,a+\\theta]$ 对应闭弧（长 $2\\theta$）。",
+          },
+          {
+            id: "alt-step-2",
+            title: "等长闭弧不可能真包含于开弧得出结论",
+            scorePoint: "逻辑收尾",
+            derivation:
+              "若闭弧全落入开弧，则两端点间距严格小于 $2\\theta$，与闭弧长 $2\\theta$ 矛盾。故必存在 $y\\in[a-\\theta,a+\\theta]$ 使 $\\cos y\\le\\cos\\theta$。",
+          },
+        ],
       },
     ],
     hintCards: [

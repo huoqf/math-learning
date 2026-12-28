@@ -37,6 +37,21 @@ export const PROBLEM_2026_QG2_MATH_18: FinaleProblem = {
   answerAnchorNote:
     "已与正式出版真题册《核心卷》第 2-2 页及 P018–019 核对并独立验算：修正网传 PDF 第 15–16 页的 OCR 笔误与符号偏差（题干“垂足为 $B$”误印为“交 $E$ 于点 $B$”，答案框 $t\\neq\\pm\\sqrt{2}$ 误印为 $x_0\\neq\\sqrt{2}$，且网传 PDF 的参数 $t_0$ 与“中心点”与《核心卷》原文不符，已按原文订正为 $t$ 与“对称中心”）。同时严格保留 $y\\neq 0$ 的挖点边界条件。",
   deconstruction: {
+    primaryMethodLabel: "相关点法反解 (x₀,y₀) 代入椭圆方程",
+    visualLinks: [
+      {
+        label: "专属动画：椭圆交轨曲线实时形变",
+        route: "/gaokao-finale-visual?id=2026-qg2-math-18",
+        usageTip: "调节定点 $G(t,0)$ 与动点 $A$，实时观察轨迹 $M$ 在双曲线、抛物线与椭圆间切换！",
+        isDedicatedAnimation: true,
+      },
+      {
+        label: "轨迹方程与不变量实验室",
+        route: "/conic-locus-invariants",
+        usageTip: "复习相关点法求圆锥曲线轨迹方程的标准步骤。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -120,6 +135,82 @@ export const PROBLEM_2026_QG2_MATH_18: FinaleProblem = {
           "观察到方程中只有 $x^2,x,y^2$ 与常数项，系数 $t^2-2$ 的正负零直接把圆锥曲线切成“抛物线、椭圆、双曲线”三块，配方即可一目了然。",
         derivation:
           "① 当 $t=\\pm\\sqrt{2}$ 时，$t^2-2=0$，方程化为 $y^2=\\mp\\sqrt{2}x+1\\,(y\\neq 0)$，表示抛物线（挖去顶点），**无对称中心**。\n② 当 $t\\neq\\pm\\sqrt{2}$ 且 $t\\neq 0$ 时，对 $x$ 配方得：\n$(t^2-2)\\left(x+\\frac{2t}{t^2-2}\\right)^2+2t^2 y^2=2t^2+\\frac{4t^2}{t^2-2}=\\frac{2t^4}{t^2-2}.$\n故 $M$ 存在唯一对称中心 $\\left(-\\frac{2t}{t^2-2},0\\right)$。平移使中心落在原点 $O$ 后，新曲线 $M'$ 的方程为\n$(t^2-2)X^2+2t^2 Y^2=\\frac{2t^4}{t^2-2}\\quad(Y\\neq 0),$\n即 $\\frac{X^2}{\\frac{2t^4}{(t^2-2)^2}}+\\frac{Y^2}{\\frac{t^2}{t^2-2}}=1\\,(Y\\neq 0)$。\n- 若 $t\\in(-\\infty,-\\sqrt{2})\\cup(\\sqrt{2},+\\infty)$，则 $t^2-2>0$，且 $\\frac{2t^2}{t^2-2}-1=\\frac{t^2+2}{t^2-2}>0$，故 $M'$ 为**焦点在 $x$ 轴上的椭圆（不含左、右顶点）**；\n- 若 $t\\in(-\\sqrt{2},0)\\cup(0,\\sqrt{2})$，则 $t^2-2<0$，即 $\\frac{X^2}{\\frac{2t^4}{(2-t^2)^2}}-\\frac{Y^2}{\\frac{t^2}{2-t^2}}=1\\,(Y\\neq 0)$，故 $M'$ 为**焦点在 $x$ 轴上的双曲线（不含左、右顶点）**。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-trig-subst",
+        title: "三角代换设点正向消元法",
+        perspective: "三角代换 · 正向验证",
+        suitableFor: "all",
+        keyIdea:
+          "将椭圆动点设成 $A(\\sqrt{2}\\cos\\theta,\\sin\\theta)$，直接写出交点 $P$ 坐标并分离出 $\\cos\\theta$ 与 $\\sin\\theta$，利用 $\\cos^2\\theta+\\sin^2\\theta=1$ 一步还原轨迹方程！",
+        derivation:
+          "设 $A(\\sqrt{2}\\cos\\theta,\\sin\\theta)$（$\\sin\\theta\\neq 0$），则 $B(0,\\sin\\theta)$。\n联立直线 $AO:y=\\frac{\\sin\\theta}{\\sqrt{2}\\cos\\theta}x$ 与 $GB:\\frac{x}{t}+\\frac{y}{\\sin\\theta}=1$，解得交点 $P(x,y)$：\n$x=\\frac{\\sqrt{2}t\\cos\\theta}{t+\\sqrt{2}\\cos\\theta},\\qquad y=\\frac{t\\sin\\theta}{t+\\sqrt{2}\\cos\\theta}.$\n由第一式反解出 $\\sqrt{2}\\cos\\theta=\\frac{tx}{t-x}$，再代入第二式得 $\\sin\\theta=\\frac{ty}{t-x}$。\n利用恒等式 $\\cos^2\\theta+\\sin^2\\theta=1$（即 $\\frac{(\\sqrt{2}\\cos\\theta)^2}{2}+\\sin^2\\theta=1$）得：\n$\\frac{t^2x^2}{2(t-x)^2}+\\frac{t^2y^2}{(t-x)^2}=1\\iff (t^2-2)x^2+4tx+2t^2y^2-2t^2=0\\;(y\\neq 0).$",
+        prosAndCons: "尤其方便在计算机绘图或动态实验台（如本题专属动画）中连续追踪交轨点 $P$ 的运动轨迹。",
+        visualLinks: [
+          {
+            label: "专属动画：椭圆交轨曲线实时形变",
+            route: "/gaokao-finale-visual?id=2026-qg2-math-18",
+            usageTip: "滑动“动点角 $\\theta$”直观追踪 $P(\\theta)$ 在轨迹 $M$ 上连续滑行。",
+            isDedicatedAnimation: true,
+          },
+          {
+            label: "圆锥曲线定义实验室",
+            route: "/conic-definition",
+            usageTip: "回顾椭圆、双曲线与抛物线的统一几何特征。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "椭圆三角代换与消元恒等式",
+              textbookModule: "选择性必修第一册 · 第三章 圆锥曲线的方程",
+              coreIdea: "将椭圆 $\\frac{x^2}{2}+y^2=1$ 上的点表示为 $(\\sqrt{2}\\cos\\theta,\\sin\\theta)$，通过 $\\cos^2\\theta+\\sin^2\\theta=1$ 消参。",
+              relatedRoute: "/conic-definition",
+              relatedRouteLabel: "打开圆锥曲线定义实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（三角坐标 → 动态追踪）：直接得到 $P$ 关于 $\\theta$ 的显式表达式。",
+          ],
+          disguises: [
+            "注意排除 $\\sin\\theta=0$ 对应的左、右顶点。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "椭圆方程 $\\frac{x^2}{2}+y^2=1$",
+            triggeredModel: "三角代换设点 $A(\\sqrt{2}\\cos\\theta,\\sin\\theta)$",
+            hiddenTrap: "题干要求 $y_0\\neq 0$，故 $\\sin\\theta\\neq 0$。",
+            firstAction: "联立直线 $AO$ 与 $GB$ 直接解出 $P$ 的横纵坐标。",
+          },
+          {
+            signal: "从 $P(x,y)$ 消去三角变量 $\\theta$",
+            triggeredModel: "反解 $\\cos\\theta,\\sin\\theta$ 用平方和为 $1$",
+            hiddenTrap: "需注意 $x=t$ 不在轨迹上，可安心除以 $t-x$。",
+            firstAction: "得 $\\frac{t^2x^2}{2(t-x)^2}+\\frac{t^2y^2}{(t-x)^2}=1$ 并去分母整理。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "正向联立写出交点 $P$ 关于 $\\theta$ 的表达式",
+            scorePoint: "正向求解",
+            derivation:
+              "解得 $x=\\frac{\\sqrt{2}t\\cos\\theta}{t+\\sqrt{2}\\cos\\theta}$，$y=\\frac{t\\sin\\theta}{t+\\sqrt{2}\\cos\\theta}$（注：动画中 $GB$ 若用 $(t,0)$ 与 $(0,y_0)$ 交于 $AO$，符号由 $G$ 与 $A$ 相对位置决定）。",
+          },
+          {
+            id: "alt-step-2",
+            title: "利用 $\\cos^2\\theta+\\sin^2\\theta=1$ 消元还原轨迹方程",
+            scorePoint: "核心一步",
+            isDecisiveMove: true,
+            motivation: "反解出 $\\sqrt{2}\\cos\\theta=\\frac{tx}{t-x}$ 与 $\\sin\\theta=\\frac{ty}{t-x}$ 后，平方相加直接消去角 $\\theta$。",
+            derivation:
+              "代入 $\\frac{(\\sqrt{2}\\cos\\theta)^2}{2}+\\sin^2\\theta=1$ 并同乘 $2(t-x)^2$ 得 $(t^2-2)x^2+4tx+2t^2y^2-2t^2=0\\,(y\\neq 0)$。",
+          },
+        ],
       },
     ],
     hintCards: [

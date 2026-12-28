@@ -1,6 +1,6 @@
 /**
  * @file src/data/builders/gaokao2026Visuals.ts
- * @description 2026 全国一卷专属数形结合动态实验台右屏 MathPanel 数据构建器。
+ * @description 高考真题专属数形结合动态实验台右屏 MathPanel 数据构建器（覆盖 2026 一卷、2026 二卷、2025 一卷）。
  */
 
 import type { GaokaoVisualLabId } from "@/data/gaokaoFinale/visualLabs";
@@ -10,6 +10,12 @@ import {
   calcQ11Metrics,
   calcQ18Metrics,
   calcQ19Metrics,
+  calc2026Qg2Q11Metrics,
+  calc2026Qg2Q18Metrics,
+  calc2025Qg1Q08Metrics,
+  calc2025Qg1Q10Metrics,
+  QG1_2025_Q08_M_XY,
+  QG1_2025_Q08_M_YZ,
 } from "@/math/gaokao2026Visuals";
 import { MATH_COLORS } from "@/theme";
 import { formatMathNumber } from "@/utils/mathFormat";
@@ -236,6 +242,316 @@ export function buildGaokao2026VisualsPanel(
           title: "计算外角和正切最小值",
           latex: `\\tan\\angle PQR = 4(${formatMathNumber(m.k, 2)}) + \\frac{3}{${formatMathNumber(m.k, 2)}} = ${formatMathNumber(m.tanPQR, 3)}`,
           detail: `不管 $k$ 如何变化，斜率积恒为 $-0.75$；最小值参考线为 $4\\sqrt{3}\\approx ${formatMathNumber(m.minTanRef, 3)}$。`,
+        },
+      ],
+      warnings: [],
+    };
+  }
+
+  if (activeLab === "2026-qg2-math-11") {
+    const k = params.paramK ?? 2.0;
+    const y0 = params.paramY0 ?? 2.0;
+    const m = calc2026Qg2Q11Metrics(k, y0);
+
+    return {
+      quantities: [
+        {
+          label: "判别式 Δ",
+          symbol: "\\Delta",
+          value: formatMathNumber(m.discriminant, 2),
+          color: MATH_COLORS.paramPrimary,
+        },
+        {
+          label: "公共点个数",
+          symbol: "N",
+          value: `${m.intersectCount} 个`,
+          color: MATH_COLORS.function,
+        },
+        {
+          label: "当前高 h",
+          symbol: "h",
+          value: formatMathNumber(m.height, 3),
+          color: MATH_COLORS.paramSecondary,
+        },
+        {
+          label: "等边面积 S",
+          symbol: "S",
+          value: formatMathNumber(m.area, 4),
+          color: MATH_COLORS.paramTertiary,
+          highlight:
+            m.minAreaTheory !== null && Math.abs(m.area - m.minAreaTheory) < 0.005
+              ? "extreme"
+              : undefined,
+        },
+      ],
+      theorems: [
+        {
+          name: "等边三角形面积与高",
+          latex: "S = \\frac{\\sqrt{3}}{3} h^2",
+          condition: "点 $B,C$ 在直线 $l$ 上自由取值，$h$ 为点 $A$ 到 $l$ 的距离",
+          note: "在 $k=2$ 时，设 $A(\\frac{y_0^2}{8},y_0)$，$h=\\frac{|\\frac{1}{4}(y_0-2)^2+1|}{\\sqrt{5}}\\ge\\frac{1}{\\sqrt{5}}$，故 $S_{\\min}=\\frac{\\sqrt{3}}{15}$。",
+          level: "core",
+        },
+      ],
+      gaokaoPoints: [
+        {
+          text: "切点夹角证伪：当 $k=\\sqrt{2}$ 时唯一公共点为 $B(1,2\\sqrt{2})$，直线 $BF$ 与切线 $l$ 夹角正切值为 $\\sqrt{2}\\neq\\sqrt{3}$，故焦点不在 $AB$ 上。",
+          importance: "hard",
+        },
+      ],
+      reasoningSteps: [
+        {
+          step: 1,
+          title: "联立判定公共点",
+          latex: `\\Delta = 64 - 32k^2 = 64 - 32(${formatMathNumber(m.k, 2)})^2 = ${formatMathNumber(m.discriminant, 2)}`,
+          detail:
+            m.intersectCount === 0
+              ? "判别式小于 $0$，直线 $l$ 与抛物线无公共点（对应选项 B）。"
+              : m.intersectCount === 1
+                ? "判别式逼近 $0$，切点 $B(1,2\\sqrt{2})$，夹角正切 $\\tan\\theta=\\sqrt{2}\\neq\\sqrt{3}$（验证选项 C 错误）。"
+                : "判别式大于 $0$，直线 $l$ 与抛物线有两个公共点。",
+        },
+        {
+          step: 2,
+          title: "计算当前等边面积",
+          latex: `S = \\frac{\\sqrt{3}}{3} h^2 = \\frac{\\sqrt{3}}{3}(${formatMathNumber(m.height, 3)})^2 = ${formatMathNumber(m.area, 4)}`,
+          detail:
+            m.minAreaTheory !== null
+              ? `当前斜率下理论最小面积为 $S_{\\min}=${formatMathNumber(m.minAreaTheory, 4)}$（在 $y_0=${formatMathNumber(m.minPointA?.y ?? 0, 2)}$ 处取到）。`
+              : "直线与抛物线相交，动点 $A$ 落在直线上时高与面积可降至 $0$。",
+        },
+      ],
+      warnings:
+        m.intersectCount === 1
+          ? [
+              {
+                level: "warning",
+                text: "当前处于相切临界 $k\\approx\\sqrt{2}$：切线与 $BF$ 夹角正切为 $\\sqrt{2}\\neq\\sqrt{3}$，选项 C 不成立！",
+              },
+            ]
+          : [],
+    };
+  }
+
+  if (activeLab === "2026-qg2-math-18") {
+    const t = params.paramT ?? 2.0;
+    const theta = params.paramTheta ?? 1.05;
+    const m = calc2026Qg2Q18Metrics(t, theta);
+    const kindLabel =
+      m.locusKind === "ellipse"
+        ? "椭圆（挖顶点）"
+        : m.locusKind === "parabola"
+          ? "抛物线（无中心）"
+          : "双曲线（挖顶点）";
+
+    return {
+      quantities: [
+        {
+          label: "当前轨迹类型",
+          symbol: "M",
+          value: kindLabel,
+          color: MATH_COLORS.function,
+          highlight: m.locusKind === "parabola" ? "extreme" : undefined,
+        },
+        {
+          label: "二次项系数 t²-2",
+          symbol: "t^2 - 2",
+          value: formatMathNumber(m.eqCoeffX2, 3),
+          color: MATH_COLORS.paramPrimary,
+        },
+        {
+          label: "对称中心横坐标",
+          symbol: "x_c",
+          value: m.centerX !== null ? formatMathNumber(m.centerX, 3) : "不存在",
+          color: MATH_COLORS.paramSecondary,
+        },
+        {
+          label: "当前交轨点 P",
+          symbol: "P",
+          value: m.pValid && m.P
+            ? `(${formatMathNumber(m.P.x, 2)}, ${formatMathNumber(m.P.y, 2)})`
+            : "趋向无穷",
+          color: MATH_COLORS.paramTertiary,
+        },
+      ],
+      theorems: [
+        {
+          name: "相关点法轨迹方程",
+          latex: "(t^2 - 2)x^2 + 4tx + 2t^2 y^2 - 2t^2 = 0\\quad(y \\neq 0)",
+          condition: "定点 $G(t,0)\\,(t\\neq 0)$，动点 $A$ 在椭圆 $x^2+2y^2=2$ 上且 $y_0\\neq 0$",
+          note: "按 $t^2-2$ 的正负零分类：$>0$ 为椭圆，$=0$ 为抛物线（无对称中心），$<0$ 为双曲线。",
+          level: "core",
+        },
+      ],
+      gaokaoPoints: [
+        {
+          text: "反解代入技巧：由 $G,B,P$ 共线得 $y_0=\\frac{ty}{t-x}$，由 $A,O,P$ 共线得 $x_0=\\frac{tx}{t-x}$，一步代入椭圆方程即可避免繁琐消元。",
+          importance: "gaokao",
+        },
+      ],
+      reasoningSteps: [
+        {
+          step: 1,
+          title: "判定二次项系数符号",
+          latex: `t^2 - 2 = (${formatMathNumber(m.t, 2)})^2 - 2 = ${formatMathNumber(m.eqCoeffX2, 3)}`,
+          detail:
+            m.locusKind === "parabola"
+              ? "二次项 $x^2$ 消失，轨迹退化为抛物线，无对称中心。"
+              : m.locusKind === "ellipse"
+                ? "与 $y^2$ 系数 $2t^2$ 同为正号，配方后为焦点在 $x$ 轴上的椭圆（不含左、右顶点）。"
+                : "与 $y^2$ 系数 $2t^2$ 异号，配方后为焦点在 $x$ 轴上的双曲线（不含左、右顶点）。",
+        },
+        {
+          step: 2,
+          title: "定位对称中心",
+          latex:
+            m.centerX !== null
+              ? `x_c = -\\frac{2t}{t^2-2} = ${formatMathNumber(m.centerX, 3)}`
+              : `y^2 = \\mp\\sqrt{2}x + 1\\;(y\\neq 0)`,
+          detail:
+            m.centerX !== null
+              ? `将曲线平移使 $(${formatMathNumber(m.centerX, 3)},0)$ 移至原点 $O$，即得标准型 $M'$。`
+              : "抛物线无对称中心。",
+        },
+      ],
+      warnings: !m.pValid
+        ? [
+            {
+              level: "warning",
+              text: "当前动点 $A$ 与 $G$ 满足 $t+x_0\\approx 0$，直线 $AO$ 与 $GB$ 近乎平行。",
+            },
+          ]
+        : [],
+    };
+  }
+
+  if (activeLab === "2025-qg1-math-08") {
+    const mVal = params.paramM ?? 5.0;
+    const m = calc2025Qg1Q08Metrics(mVal);
+
+    return {
+      quantities: [
+        {
+          label: "当前排序",
+          symbol: "\\text{序}",
+          value: m.orderText,
+          color: MATH_COLORS.function,
+          highlight: "extreme",
+        },
+        {
+          label: "直线高度 ln x",
+          symbol: "L_x",
+          value: formatMathNumber(m.lnX, 3),
+          color: MATH_COLORS.paramPrimary,
+        },
+        {
+          label: "直线高度 ln y",
+          symbol: "L_y",
+          value: formatMathNumber(m.lnY, 3),
+          color: MATH_COLORS.paramSecondary,
+        },
+        {
+          label: "直线高度 ln z",
+          symbol: "L_z",
+          value: formatMathNumber(m.lnZ, 3),
+          color: MATH_COLORS.paramTertiary,
+        },
+      ],
+      theorems: [
+        {
+          name: "连等式取自然对数化三直线",
+          latex: "L_x=(m-2)\\ln 2,\\; L_y=(m-3)\\ln 3,\\; L_z=(m-5)\\ln 5",
+          condition: "由 $2+\\log_2 x=3+\\log_3 y=5+\\log_5 z=m$ 且 $\\ln$ 单调递增",
+          note: "因 $x,y,z$ 的大小顺序等价于 $\\ln x,\\ln y,\\ln z$ 的高低顺序，三直线的交点顺序直接封死 $x>z>y$。",
+          level: "core",
+        },
+      ],
+      gaokaoPoints: [
+        {
+          text: "交点临界序：$m_{xy}\\approx 4.71 < m_{xz}\\approx 7.27 < m_{yz}\\approx 9.30$。若 $z>y$ 则 $m>9.30>4.71$，必有 $y>x$，故选项 B（$x>z>y$）不可能！",
+          importance: "hard",
+        },
+      ],
+      reasoningSteps: [
+        {
+          step: 1,
+          title: "计算三直线在当前 m 处取值",
+          latex: `L_x=${formatMathNumber(m.lnX, 2)},\\; L_y=${formatMathNumber(m.lnY, 2)},\\; L_z=${formatMathNumber(m.lnZ, 2)}`,
+          detail: `当前排序结果为 **${m.orderText}**。`,
+        },
+        {
+          step: 2,
+          title: "核对交点超越顺序",
+          latex: `m_{xy}\\approx ${formatMathNumber(QG1_2025_Q08_M_XY, 2)} < m_{yz}\\approx ${formatMathNumber(QG1_2025_Q08_M_YZ, 2)}`,
+          detail:
+            "因为 $L_y$ 超过 $L_x$ 早于 $L_z$ 超过 $L_y$，中屏永不会出现红色直线 $L_x$ 位于最上且绿色 $L_z$ 高于黄色 $L_y$ 的区段。",
+        },
+      ],
+      warnings: [],
+    };
+  }
+
+  if (activeLab === "2025-qg1-math-10") {
+    const mVal = params.paramM ?? 0.0;
+    const m = calc2025Qg1Q10Metrics(mVal);
+
+    return {
+      quantities: [
+        {
+          label: "焦点弦长 |AB|",
+          symbol: "|AB|",
+          value: formatMathNumber(m.lenAB, 3),
+          color: MATH_COLORS.paramPrimary,
+          highlight: Math.abs(m.m) < 0.05 ? "extreme" : undefined,
+        },
+        {
+          label: "等距验证 |AD| = |AF|",
+          symbol: "|AD|",
+          value: formatMathNumber(m.lenAD, 3),
+          color: MATH_COLORS.paramSecondary,
+        },
+        {
+          label: "乘积 |AE|·|BE|",
+          symbol: "|AE|\\cdot|BE|",
+          value: formatMathNumber(m.prodAEBE, 3),
+          color: MATH_COLORS.paramTertiary,
+        },
+        {
+          label: "点积 EA·EB (恒垂直)",
+          symbol: "\\overrightarrow{EA}\\cdot\\overrightarrow{EB}",
+          value: formatMathNumber(m.dotEAEB, 4),
+          color: MATH_COLORS.function,
+          isInvariant: true,
+          invariantNote: "∠AEB = 90° 恒成立",
+        },
+      ],
+      theorems: [
+        {
+          name: "抛物线焦点弦与准线直角性质",
+          latex: "|AB| = 2p(1+m^2) = 6(1+m^2) \\ge 6",
+          condition: "焦点 $F(\\frac{3}{2},0)$，准线 $l: x=-\\frac{3}{2}$，$EF\\perp AB$ 交准线于 $E$",
+          note: "在 $y^2=6x$ 中，$|AE|\\cdot|BE|=|AB|\\cdot|EF|=18(1+m^2)^{3/2}\\ge 18$。",
+          level: "core",
+        },
+      ],
+      gaokaoPoints: [
+        {
+          text: "面积法证 D 选项：由 $\\overrightarrow{EA}\\cdot\\overrightarrow{EB}=0$ 知 $\\angle AEB=90^\\circ$，故 $|AE|\\cdot|BE|=2S_{\\triangle AEB}=|AB|\\cdot|EF|\\ge 6\\times 3=18$。",
+          importance: "hard",
+        },
+      ],
+      reasoningSteps: [
+        {
+          step: 1,
+          title: "定义核验与焦点弦长",
+          latex: `|AB| = 6(1+${formatMathNumber(m.m, 2)}^2) = ${formatMathNumber(m.lenAB, 3)} \\ge 6`,
+          detail: `当前 $|AD|=${formatMathNumber(m.lenAD, 3)}$，$|AF|=${formatMathNumber(m.lenAF, 3)}$，严格相等（选项 A、C 正确）。`,
+        },
+        {
+          step: 2,
+          title: "直角面积法计算 |AE|·|BE|",
+          latex: `|AE|\\cdot|BE| = |AB|\\cdot|EF| = ${formatMathNumber(m.lenAB, 2)}\\times ${formatMathNumber(m.lenEF, 2)} = ${formatMathNumber(m.prodAEBE, 3)}`,
+          detail: `当 $m=0$ 时 $|AE|=|BE|=3\\sqrt{2}\\approx 4.24\\neq 6$（选项 B 错误），但乘积恰好等于最小值 $18$（选项 D 正确）。`,
         },
       ],
       warnings: [],

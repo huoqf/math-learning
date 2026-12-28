@@ -37,6 +37,21 @@ export const PROBLEM_2025_QG1_MATH_18: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 14 页的 3 处排版笔误：① 题干 (2)(ii) 中“$OQ$”实为“$OR$”；② 答案框中 $R$ 的分母“$(m+1)^2$”实为“$(n+1)^2$”；③ 解析末行“$y_1=-\\frac{1}{2}$”实为“$y_1=\\frac{1}{2}$”（因为二次函数 $-8\\left(y_1-\\frac{1}{2}\\right)^2+27$ 的顶点在 $y_1=\\frac{1}{2}$）。",
   deconstruction: {
+    primaryMethodLabel: "同向向量比例 + 隐圆轨迹 + 圆心搭桥最值",
+    visualLinks: [
+      {
+        label: "椭圆性质实验室",
+        route: "/conic-properties",
+        usageTip: "巩固椭圆顶点、离心率与三角代换性质。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "圆的方程实验室",
+        route: "/circle-equation",
+        usageTip: "复习点到圆上点距离最大值 $|QN|+r$ 的几何模型。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -137,6 +152,76 @@ export const PROBLEM_2025_QG1_MATH_18: FinaleProblem = {
           "如果直接写 $|PQ|=\\sqrt{(x_1-m)^2+(y_1-n)^2}$，会卡在 4 个变量里动弹不得。但刚算出 $P$ 落在定圆 $N(0,-4)$ 上，固定 $Q$ 时 $P$ 到 $Q$ 的最远距离一定是“$Q$ 到圆心 $N$ 的距离再加半径 $r$”，这样瞬间消去 $(m,n)$，把双动点降维成单动点 $Q$ 的函数最值。",
         derivation:
           "设椭圆上动点 $Q(x_1,y_1)$，则 $x_1^2=9-9y_1^2$，且 $y_1\\in[-1,1]$。由三角形两边之和大于第三边（共线时取等号），有 $|PQ|\\le|QN|+r=|QN|+3\\sqrt{2}$。计算 $|QN|^2$：\n$|QN|^2=x_1^2+(y_1+4)^2=(9-9y_1^2)+(y_1^2+8y_1+16)=-8y_1^2+8y_1+25=-8\\left(y_1-\\frac{1}{2}\\right)^2+27.$\n因为 $y_1=\\frac{1}{2}\\in[-1,1]$，此时 $x_1=\\pm\\frac{3\\sqrt{3}}{2}\\neq 0$，所以 $|QN|_{\\max}=\\sqrt{27}=3\\sqrt{3}$。此时射线 $QN$（由 $Q$ 指向 $N$ 并延长半径 $r=3\\sqrt{2}$）与圆 $N$ 交于点 $P$，且因 $Q$ 不在 $y$ 轴上、$N$ 在 $y$ 轴上，直线 $QN$ 不垂直于 $x$ 轴，故该交点 $P$ 必满足 $m\\neq 0$（可达性成立）。因此 $|PQ|_{\\max}=3\\sqrt{3}+3\\sqrt{2}$。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-trig-ellipse-dist",
+        title: "三角代换设椭圆动点 $Q(3\\cos\\theta,\\sin\\theta)$ 求最值",
+        perspective: "三角最值 · 辅助角/配方",
+        suitableFor: "all",
+        keyIdea:
+          "第 (2)(ii) 问算出圆心 $N(0,-4)$ 与半径 $r=3\\sqrt{2}$ 后，把椭圆动点设成 $Q(3\\cos\\theta,\\sin\\theta)$，直接把 $|QN|^2$ 化成关于 $\\sin\\theta$ 的二次函数！",
+        derivation:
+          "由椭圆方程 $\\frac{x^2}{9}+y^2=1$，设动点 $Q(3\\cos\\theta,\\sin\\theta)$（$\\theta\\in[0,2\\pi)$）。\n计算 $|QN|^2$：\n$|QN|^2=9\\cos^2\\theta+(\\sin\\theta+4)^2=9(1-\\sin^2\\theta)+\\sin^2\\theta+8\\sin\\theta+16=-8\\sin^2\\theta+8\\sin\\theta+25.$\n配方得：\n$|QN|^2=-8\\left(\\sin\\theta-\\frac{1}{2}\\right)^2+27.$\n因 $\\sin\\theta\\in[-1,1]$，当 $\\sin\\theta=\\frac{1}{2}$（此时 $\\cos\\theta=\\pm\\frac{\\sqrt{3}}{2}\\neq 0$，满足可达性）时 $|QN|_{\\max}=\\sqrt{27}=3\\sqrt{3}$。\n故 $|PQ|_{\\max}=|QN|_{\\max}+r=3\\sqrt{3}+3\\sqrt{2}$！",
+        prosAndCons: "三角代换天然锁死 $\\sin\\theta\\in[-1,1]$ 的范围边界，无需担心漏写定义域 $y_1\\in[-1,1]$。",
+        visualLinks: [
+          {
+            label: "椭圆性质实验室",
+            route: "/conic-properties",
+            usageTip: "直观拖动椭圆动点 $Q$ 观察其到圆心 $N(0,-4)$ 距离的变化。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "椭圆三角代换设点法",
+              textbookModule: "选择性必修第一册 · 第三章 圆锥曲线的方程",
+              coreIdea: "椭圆 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$ 上任意一点可设为 $(a\\cos\\theta,b\\sin\\theta)$。",
+              relatedRoute: "/conic-properties",
+              relatedRouteLabel: "打开椭圆性质实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（$\\cos^2\\theta=1-\\sin^2\\theta$ → 单变量二次函数）：直接把距离平方化成关于 $\\sin\\theta$ 的开口向下抛物线。",
+          ],
+          disguises: [
+            "切记取等时还需验证 $\\cos\\theta\\neq 0$，保证连线 $QN$ 交圆于 $m\\neq 0$ 的点 $P$。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "求椭圆 $\\frac{x^2}{9}+y^2=1$ 上点 $Q$ 到 $N(0,-4)$ 的最大距离",
+            triggeredModel: "三角代换 $Q(3\\cos\\theta,\\sin\\theta)$",
+            hiddenTrap: "统一化成 $\\sin\\theta$ 而非 $\\cos\\theta$，因为 $N$ 在 $y$ 轴上。",
+            firstAction: "写出 $|QN|^2=9\\cos^2\\theta+(\\sin\\theta+4)^2$。",
+          },
+          {
+            signal: "配方求二次函数最大值",
+            triggeredModel: "顶点在 $\\sin\\theta=\\frac{1}{2}\\in[-1,1]$",
+            hiddenTrap: "务必检验 $\\sin\\theta=\\frac{1}{2}$ 时 $\\cos\\theta\\neq 0$（可达性）。",
+            firstAction: "算出 $|QN|_{\\max}=3\\sqrt{3}$，加半径 $3\\sqrt{2}$ 收尾。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "用三角代换表达 $|QN|^2$ 并化为 $\\sin\\theta$ 的二次函数",
+            scorePoint: "转化一步",
+            derivation:
+              "$|QN|^2=9(1-\\sin^2\\theta)+\\sin^2\\theta+8\\sin\\theta+16=-8(\\sin\\theta-\\frac{1}{2})^2+27$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "由 $\\sin\\theta=\\frac{1}{2}$ 锁最大值并验可达性",
+            scorePoint: "核心一步",
+            isDecisiveMove: true,
+            motivation: "利用三角函数天然有界性 $\\sin\\theta\\in[-1,1]$，直接取顶点并验证 $\\cos\\theta\\neq 0$ 保证 $P$ 不在 $y$ 轴上。",
+            derivation:
+              "当 $\\sin\\theta=\\frac{1}{2}$ 时 $|QN|_{\\max}=3\\sqrt{3}$，此时 $x_Q=\\pm\\frac{3\\sqrt{3}}{2}\\neq 0$，延长 $QN$ 交圆于 $P$ 必满足 $m\\neq 0$。故 $|PQ|_{\\max}=3\\sqrt{3}+3\\sqrt{2}$。",
+          },
+        ],
       },
     ],
     hintCards: [

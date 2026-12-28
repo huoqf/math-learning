@@ -699,6 +699,42 @@ describe("全库预设参数与定义域数值安全性自动化巡检 (Domain &
         config: { activeLab: "2026-qg1-math-19" },
         description: "2026 一卷 Q19 奇函数正半轴闭端点",
       },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramK: 1.414, paramY0: 2.83 },
+        config: { activeLab: "2026-qg2-math-11" },
+        description: "2026 二卷 Q11 相切临界 k=√2",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramK: 2.0, paramY0: 2.0 },
+        config: { activeLab: "2026-qg2-math-11" },
+        description: "2026 二卷 Q11 最小等边面积 k=2",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramT: 1.414, paramTheta: 1.05 },
+        config: { activeLab: "2026-qg2-math-18" },
+        description: "2026 二卷 Q18 t=√2 抛物线退化",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramT: 1.0, paramTheta: 2.356 },
+        config: { activeLab: "2026-qg2-math-18" },
+        description: "2026 二卷 Q18 t+x0 接近 0 渐近态",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramM: 5.0 },
+        config: { activeLab: "2025-qg1-math-08" },
+        description: "2025 一卷 Q8 三直线特值 m=5",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramM: 0.0 },
+        config: { activeLab: "2025-qg1-math-10" },
+        description: "2025 一卷 Q10 通径垂直临界 m=0",
+      },
     ];
 
     criticalCases.forEach(({ animId, params, config, description }) => {

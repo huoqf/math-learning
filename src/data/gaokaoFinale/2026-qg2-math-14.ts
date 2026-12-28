@@ -28,6 +28,21 @@ export const PROBLEM_2026_QG2_MATH_14: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 5 页 1 处排版笔误：原式 $3=(\\sqrt{3}-\\sqrt{2-r^2})^2$ 漏写 $+r^2$，补齐为 $3=(\\sqrt{3}-\\sqrt{2-r^2})^2+r^2$ 后展开直接得 $2\\sqrt{3}\\sqrt{2-r^2}=2\\implies r^2=\\frac{5}{3}$，结果仍为 $\\frac{5\\sqrt{3}}{4}$。已与正式出版真题册《核心卷》第 2-1 页及 P016 逐字复核确认。",
   deconstruction: {
+    primaryMethodLabel: "轴截面双勾股消元法（2Rh = l²）",
+    visualLinks: [
+      {
+        label: "外接球模型实验室",
+        route: "/solid-ball-models",
+        usageTip: "3D 观察正三棱锥外接球球心位置与底面外接圆半径。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "球体与截面实验室",
+        route: "/solid-ball",
+        usageTip: "理解截面圆半径 $r$、球心距 $d$ 与球半径 $R$ 的勾股关系。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -94,6 +109,76 @@ export const PROBLEM_2026_QG2_MATH_14: FinaleProblem = {
           "若把 $h=\\sqrt{2-r^2}$ 代入再平方，容易漏项算错；直接展开 $(R-h)^2+r^2=R^2$ 并把 $h^2+r^2$ 整体替换为 $DA^2=2$，无需根号一步算出 $h$！",
         derivation:
           "在 $\\mathrm{Rt}\\triangle OO_1A$ 中，由勾股定理得：\n$(R-h)^2+r^2=R^2\\implies R^2-2Rh+(h^2+r^2)=R^2\\implies 2Rh=DA^2.$\n代入 $R=\\sqrt{3},\\,DA^2=2$，得 $2\\sqrt{3}h=2\\implies h=\\frac{1}{\\sqrt{3}}$。\n从而 $r^2=2-h^2=2-\\frac{1}{3}=\\frac{5}{3}$。设等边 $\\triangle ABC$ 边长为 $a$，则 $r=\\frac{\\sqrt{3}}{3}a\\implies a^2=3r^2=5$。故\n$S_{\\triangle ABC}=\\frac{\\sqrt{3}}{4}a^2=\\frac{5\\sqrt{3}}{4}.$",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-diameter-projection",
+        title: "球大圆直径射影定理（免设球心位置）",
+        perspective: "平面几何 · 大圆截影",
+        suitableFor: "objective-fast",
+        keyIdea:
+          "过 $D$ 与球心 $O$ 作球的大圆截面，交球面于另一点 $D'$，则 $\\angle DAD'=90^\\circ$，直接套射影定理两行算出 $h$ 与 $r^2$！",
+        derivation:
+          "在包含 $D,O,A$ 的大圆截面中，$DD'=2R=2\\sqrt{3}$ 为直径，故 $\\angle DAD'=90^\\circ$。\n由 $AO_1\\perp DD'$ 及直角三角形射影定理得：\n$DA^2=DO_1\\cdot DD'\\implies 2=h\\cdot 2\\sqrt{3}\\implies h=\\frac{1}{\\sqrt{3}}.$\n再由 $r^2=O_1A^2=DA^2-DO_1^2=2-\\frac{1}{3}=\\frac{5}{3}$，得等边三角形边长平方 $a^2=3r^2=5$，面积 $S=\\frac{\\sqrt{3}}{4}a^2=\\frac{5\\sqrt{3}}{4}$！",
+        prosAndCons: "彻底免去判断球心在底面内侧还是外侧，直接用直径圆周角 $90^\\circ$ 一步出高。",
+        visualLinks: [
+          {
+            label: "外接球模型实验室",
+            route: "/solid-ball-models",
+            usageTip: "在轴截面大圆内验证 $\\mathrm{Rt}\\triangle DAD'$ 的射影关系。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "直径所对圆周角为直角与射影定理",
+              textbookModule: "必修第二册 · 第八章 外接球轴截面",
+              coreIdea: "直径 $DD'=2R$ 所对直角三角形中，直角边平方等于它在斜边上的射影乘斜边。",
+              relatedRoute: "/solid-ball-models",
+              relatedRouteLabel: "打开外接球模型实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（空间 → 平面大圆）：把正三棱锥外接球压平为 $\\mathrm{Rt}\\triangle DAD'$，免除讨论球心位置。",
+          ],
+          disguises: [
+            "无需先判 $OO_1=R-h$ 还是 $h-R$，射影定理对两者完全通用！",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "正三棱锥内接于半径 $R=\\sqrt{3}$ 的球",
+            triggeredModel: "大圆截面 $\\mathrm{Rt}\\triangle DAD'$",
+            hiddenTrap: "直径是 $2R=2\\sqrt{3}$ 而不是 $R=\\sqrt{3}$。",
+            firstAction: "写出射影定理 $DA^2=DO_1\\cdot 2R$。",
+          },
+          {
+            signal: "求等边 $\\triangle ABC$ 面积",
+            triggeredModel: "正弦定理 $a=2r\\sin 60^\\circ=\\sqrt{3}r$",
+            hiddenTrap: "平方得 $a^2=3r^2$，别漏系数 $3$。",
+            firstAction: "由 $r^2=\\frac{5}{3}$ 得 $a^2=5$，面积 $\\frac{5\\sqrt{3}}{4}$。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "构造大圆直径 $DD'$ 并套射影定理求高 $h$",
+            scorePoint: "核心一步",
+            isDecisiveMove: true,
+            motivation: "利用直径所对圆周角为直角，无需讨论球心落在棱锥内部还是外部，一行得出 $h$。",
+            derivation:
+              "由 $DA^2=DO_1\\cdot 2R$ 得 $2=2\\sqrt{3}h\\implies h=\\frac{1}{\\sqrt{3}}$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "求底面外接圆半径平方并算面积",
+            scorePoint: "收尾计算",
+            derivation:
+              "$r^2=DA^2-h^2=2-\\frac{1}{3}=\\frac{5}{3}$，$a^2=3r^2=5$，故 $S_{\\triangle ABC}=\\frac{\\sqrt{3}}{4}a^2=\\frac{5\\sqrt{3}}{4}$。",
+          },
+        ],
       },
     ],
     hintCards: [

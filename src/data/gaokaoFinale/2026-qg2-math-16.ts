@@ -34,6 +34,27 @@ export const PROBLEM_2026_QG2_MATH_16: FinaleProblem = {
   answerAnchorNote:
     "已与正式出版真题册《核心卷》第 2-2 页及 P017–018 逐字复核：网传 PDF 第 10–12 页将本题误标为第 17 题重号，且第 12 页解析在求得法向量 $\\vec{n}=\\left(\\frac{\\sqrt{6}}{2},-\\sqrt{2},1\\right)$ 后截断缺失了最后代入线面角公式一步。现已纠偏为真实题号第 16 题，答案 $\\frac{\\sqrt{6}}{3}$ 与采分点（5 分 + 10 分）经向量法与等体积法双方法独立验算完全吻合。",
   deconstruction: {
+    primaryMethodLabel: "平移构造三轴建系向量法",
+    visualLinks: [
+      {
+        label: "空间位置关系实验室",
+        route: "/solid-position",
+        usageTip: "3D 观察线面垂直判定与性质的链式传递。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "空间角动态实验室",
+        route: "/solid-angle",
+        usageTip: "验证法向量与直线方向向量夹角计算线面角正弦值。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "空间距离实验室",
+        route: "/solid-distance",
+        usageTip: "辅助理解等体积法求点到平面距离 $h$ 的几何意义。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -110,6 +131,76 @@ export const PROBLEM_2026_QG2_MATH_16: FinaleProblem = {
           "由 (1) 知 $AE\\perp$ 平面 $BCD$，$CD\\perp$ 平面 $ABD$。在平面 $BCD$ 内过点 $E$ 作 $EH\\parallel CD$，则 $EH\\perp$ 平面 $ABD$，从而 $EH,ED,EA$ 两两垂直。\n以 $E$ 为坐标原点，分别以 $\\overrightarrow{EH},\\overrightarrow{ED},\\overrightarrow{EA}$ 的方向为 $x$ 轴、$y$ 轴、$z$ 轴正方向，建立空间直角坐标系 $E-xyz$。\n由 $DE=2,BE=1,AE=\\sqrt{2},CD=2\\sqrt{3}$ 且 $CD\\perp BD$，得各点坐标：\n$E(0,0,0),\\quad B(0,-1,0),\\quad D(0,2,0),\\quad A(0,0,\\sqrt{2}),\\quad C(2\\sqrt{3},2,0).$\n于是 $\\overrightarrow{AD}=(0,2,-\\sqrt{2})$，$\\overrightarrow{AB}=(0,-1,-\\sqrt{2})$，$\\overrightarrow{AC}=(2\\sqrt{3},2,-\\sqrt{2})$。\n设平面 $ABC$ 的法向量为 $\\vec{n}=(x,y,z)$，则\n$\\begin{cases}\\vec{n}\\cdot\\overrightarrow{AB}=-y-\\sqrt{2}z=0,\\\\\\vec{n}\\cdot\\overrightarrow{AC}=2\\sqrt{3}x+2y-\\sqrt{2}z=0.\\end{cases}$\n由第一式得 $y=-\\sqrt{2}z$，代入第二式得 $2\\sqrt{3}x-3\\sqrt{2}z=0$，即 $x=\\frac{\\sqrt{6}}{2}z$。令 $z=2$，取 $\\vec{n}=(\\sqrt{6},-2\\sqrt{2},2)$。\n计算 $|\\vec{n}|=\\sqrt{6+8+4}=3\\sqrt{2}$，$\\left|\\overrightarrow{AD}\\right|=\\sqrt{0+4+2}=\\sqrt{6}$，$\\vec{n}\\cdot\\overrightarrow{AD}=-4\\sqrt{2}-2\\sqrt{2}=-6\\sqrt{2}$。\n设 $AD$ 与平面 $ABC$ 所成角为 $\\theta$，则\n$\\sin\\theta=\\frac{|\\vec{n}\\cdot\\overrightarrow{AD}|}{|\\vec{n}||\\overrightarrow{AD}|}=\\frac{6\\sqrt{2}}{3\\sqrt{2}\\cdot\\sqrt{6}}=\\frac{2}{\\sqrt{6}}=\\frac{\\sqrt{6}}{3}.$",
         extensionNote:
           "几何等体积快速验算：由坐标得 $AB=\\sqrt{3},\\,AC=3\\sqrt{2},\\,BC=\\sqrt{21}$，满足 $AB^2+AC^2=BC^2$，故 $\\triangle ABC$ 是直角三角形且 $S_{\\triangle ABC}=\\frac{3\\sqrt{6}}{2}$。又 $V_{C-ABD}=\\frac{1}{3}S_{\\triangle ABD}\\cdot CD=\\frac{1}{3}\\cdot\\left(\\frac{1}{2}\\cdot 3\\cdot\\sqrt{2}\\right)\\cdot 2\\sqrt{3}=\\sqrt{6}$，由 $V_{D-ABC}=V_{C-ABD}$ 得 $D$ 到平面 $ABC$ 的距离 $h=2$，从而 $\\sin\\theta=\\frac{h}{AD}=\\frac{2}{\\sqrt{6}}=\\frac{\\sqrt{6}}{3}$，完全一致！",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-equal-volume",
+        title: "纯几何等体积法求点面距（免求法向量）",
+        perspective: "综合几何 · 等体积转换",
+        suitableFor: "all",
+        keyIdea:
+          "直接利用 $V_{D-ABC}=V_{C-ABD}$ 求出点 $D$ 到平面 $ABC$ 的距离 $h=2$，再用 $\\sin\\theta=\\frac{h}{AD}$ 一步收尾！",
+        derivation:
+          "由 (1) 知 $AE\\perp$ 平面 $BCD$，$CD\\perp$ 平面 $ABD$。\n1. **算三棱锥体积**：$S_{\\triangle ABD}=\\frac{1}{2}BD\\cdot AE=\\frac{1}{2}(2+1)\\sqrt{2}=\\frac{3\\sqrt{2}}{2}$，故\n$V_{C-ABD}=\\frac{1}{3}S_{\\triangle ABD}\\cdot CD=\\frac{1}{3}\\cdot\\frac{3\\sqrt{2}}{2}\\cdot 2\\sqrt{3}=\\sqrt{6}.$\n2. **算 $\\triangle ABC$ 面积**：由勾股定理得 $AB=\\sqrt{BE^2+AE^2}=\\sqrt{3}$，$AD=\\sqrt{DE^2+AE^2}=\\sqrt{6}$，$AC=\\sqrt{AD^2+CD^2}=\\sqrt{6+12}=3\\sqrt{2}$，$BC=\\sqrt{BD^2+CD^2}=\\sqrt{9+12}=\\sqrt{21}$。\n注意到 $AB^2+AC^2=3+18=21=BC^2$，故 $\\angle BAC=90^\\circ$！从而\n$S_{\\triangle ABC}=\\frac{1}{2}AB\\cdot AC=\\frac{1}{2}\\cdot\\sqrt{3}\\cdot 3\\sqrt{2}=\\frac{3\\sqrt{6}}{2}.$\n3. **等体积求点面距与线面角**：设 $D$ 到平面 $ABC$ 的距离为 $h$，由 $\\frac{1}{3}\\cdot\\frac{3\\sqrt{6}}{2}\\cdot h=\\sqrt{6}$ 得 $h=2$。因此\n$\\sin\\theta=\\frac{h}{AD}=\\frac{2}{\\sqrt{6}}=\\frac{\\sqrt{6}}{3}.$",
+        prosAndCons: "零建系零法向量方程，尤其适合验证向量法结果是否算错！",
+        visualLinks: [
+          {
+            label: "空间距离实验室",
+            route: "/solid-distance",
+            usageTip: "直观理解等体积转换 $V_{D-ABC}=V_{C-ABD}$ 求高 $h$。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "等体积法求点到平面距离",
+              textbookModule: "必修第二册 · 第八章 空间几何体的体积",
+              coreIdea: "同一三棱锥换底求高：$h=\\frac{3V}{S_{\\text{底}}}$，线面角正弦值 $\\sin\\theta=\\frac{h}{l}$。",
+              relatedRoute: "/solid-distance",
+              relatedRouteLabel: "打开空间距离实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（三边勾股逆定理）：$AB^2+AC^2=21=BC^2$ 瞬间免除海伦公式，口算 $S_{\\triangle ABC}$。",
+          ],
+          disguises: [
+            "因为第 (1) 问已证 $CD\\perp AB$，且 $AC$ 也是斜边，注意检查直角顶点是 $A$ 不是 $B$。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "已知 $CD\\perp$ 平面 $ABD$ 且 $AE\\perp BD$",
+            triggeredModel: "换底算体积 $V_{C-ABD}$",
+            hiddenTrap: "底边 $BD=BE+ED=1+2=3$，别漏加 $BE$。",
+            firstAction: "算出 $V_{C-ABD}=\\frac{1}{3}\\cdot\\frac{3\\sqrt{2}}{2}\\cdot 2\\sqrt{3}=\\sqrt{6}$。",
+          },
+          {
+            signal: "计算 $S_{\\triangle ABC}$",
+            triggeredModel: "勾股定理逆定理判直角",
+            hiddenTrap: "先依次算出 $AB=\\sqrt{3},AC=3\\sqrt{2},BC=\\sqrt{21}$。",
+            firstAction: "验证 $3+18=21$，得 $S_{\\triangle ABC}=\\frac{3\\sqrt{6}}{2}$。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "计算三棱锥体积并检验 $\\triangle ABC$ 为直角三角形",
+            scorePoint: "核心发现",
+            isDecisiveMove: true,
+            motivation: "利用第 (1) 问现成的垂线 $CD$ 算出体积 $\\sqrt{6}$，再核验三边平方刚好满足 $AB^2+AC^2=BC^2$，瞬间避开法向量计算。",
+            derivation:
+              "$V_{C-ABD}=\\sqrt{6}$；$AB=\\sqrt{3},AC=3\\sqrt{2},BC=\\sqrt{21}$ 满足 $AB^2+AC^2=BC^2$，故 $S_{\\triangle ABC}=\\frac{3\\sqrt{6}}{2}$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "由等体积求高 $h=2$ 并得 $\\sin\\theta$",
+            scorePoint: "收尾计算",
+            derivation:
+              "$h=\\frac{3V_{C-ABD}}{S_{\\triangle ABC}}=\\frac{3\\sqrt{6}}{3\\sqrt{6}/2}=2$，故 $\\sin\\theta=\\frac{h}{AD}=\\frac{2}{\\sqrt{6}}=\\frac{\\sqrt{6}}{3}$。",
+          },
+        ],
       },
     ],
     hintCards: [

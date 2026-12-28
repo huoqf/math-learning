@@ -33,6 +33,21 @@ export const PROBLEM_2025_QG1_MATH_11: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：反证法严密锁死 $A+B=\\frac{\\pi}{2}$（即 $C=\\frac{\\pi}{2}$），再由面积公式解得 $AB=\\sqrt{2}$、$AC^2+BC^2=2$、$\\sin A+\\sin B=\\frac{\\sqrt{6}}{2}$。",
   deconstruction: {
+    primaryMethodLabel: "二倍角降幂 + 锐角反证锁定直角 C=π/2",
+    visualLinks: [
+      {
+        label: "三角恒等变换实验室",
+        route: "/trig-formulas",
+        usageTip: "巩固二倍角余弦降幂与两角和正弦公式。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "解三角形实验室",
+        route: "/triangle-solve",
+        usageTip: "代入直角三角形三边验证面积与斜边长。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -106,6 +121,76 @@ export const PROBLEM_2025_QG1_MATH_11: FinaleProblem = {
         scorePoint: "收尾计算",
         derivation:
           "因 $C=\\frac{\\pi}{2}$，有 $\\sin C=1$、$\\cos B=\\sin A$、$\\sin B=\\cos A$。代入 $\\cos A\\cos B\\sin C=\\frac{1}{4}$ 得 $\\sin A\\cos A=\\frac{1}{4}$。\n又 $S_{\\triangle ABC}=\\frac{1}{2}AC\\cdot BC=\\frac{1}{2}(c\\cos A)(c\\sin A)=\\frac{1}{2}c^2\\cdot\\frac{1}{4}=\\frac{1}{8}c^2=\\frac{1}{4}$，故 $c^2=2$，即 $AB=c=\\sqrt{2}$，**C 正确**。\n由勾股定理得 $AC^2+BC^2=AB^2=c^2=2\\neq 3$，**B 错误**。\n由 $(\\sin A+\\sin B)^2=(\\sin A+\\cos A)^2=1+2\\sin A\\cos A=1+\\frac{1}{2}=\\frac{3}{2}$ 且 $\\sin A+\\sin B>0$，得 $\\sin A+\\sin B=\\frac{\\sqrt{6}}{2}$，**D 正确**。综上选 ACD。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-special-angle",
+        title: "确定直角后直接求解内角 $A=\\frac{\\pi}{12}$ 验证法",
+        perspective: "显式求角 · 全方位核验",
+        suitableFor: "objective-fast",
+        keyIdea:
+          "由 $\\sin A\\cos A=\\frac{1}{4}$ 立刻得 $\\sin 2A=\\frac{1}{2}$，故锐角 $\\{A,B\\}=\\left\\{\\frac{\\pi}{12},\\frac{5\\pi}{12}\\right\\}$！",
+        derivation:
+          "在锁定 $C=\\frac{\\pi}{2}$ 后，条件 $\\cos A\\cos B\\sin C=\\frac{1}{4}$ 化为 $\\sin A\\cos A=\\frac{1}{4}$，即\n$\\sin 2A=\\frac{1}{2}.$\n因 $A\\in(0,\\frac{\\pi}{2})$，故 $2A=\\frac{\\pi}{6}$ 或 $\\frac{5\\pi}{6}$，即 $A=\\frac{\\pi}{12}$、$B=\\frac{5\\pi}{12}$（或互换）。\n于是直接利用已知特殊角三角值核验：\n- $\\sin\\frac{\\pi}{12}=\\frac{\\sqrt{6}-\\sqrt{2}}{4}$，$\\sin\\frac{5\\pi}{12}=\\frac{\\sqrt{6}+\\sqrt{2}}{4}$；\n- 相加得 $\\sin A+\\sin B=\\frac{2\\sqrt{6}}{4}=\\frac{\\sqrt{6}}{2}$（**D 正确**）；\n- 平方和 $\\sin^2 A+\\sin^2 B=\\frac{8-4\\sqrt{3}+8+4\\sqrt{3}}{16}=1=\\sin C$（**A 正确**）；\n- $S=\\frac{1}{2}c^2\\sin A\\cos A=\\frac{1}{8}c^2=\\frac{1}{4}\\implies c=\\sqrt{2}$（**C 正确**），$AC^2+BC^2=c^2=2$（**B 错**）。选 ACD！",
+        prosAndCons: "显式写出 $15^\\circ$ 与 $75^\\circ$ 直角三角形，给所有选项提供具体的几何实体交叉验证。",
+        visualLinks: [
+          {
+            label: "解三角形实验室",
+            route: "/triangle-solve",
+            usageTip: "直观验证 $15^\\circ\\text{-}75^\\circ\\text{-}90^\\circ$ 斜边 $\\sqrt{2}$ 直角三角形。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "二倍角正弦与 15°/75° 特殊角",
+              textbookModule: "必修第一册 · 第五章 三角恒等变换",
+              coreIdea: "$\\sin 2A=2\\sin A\\cos A$，且 $\\sin 15^\\circ=\\frac{\\sqrt{6}-\\sqrt{2}}{4}$、$\\sin 75^\\circ=\\frac{\\sqrt{6}+\\sqrt{2}}{4}$。",
+              relatedRoute: "/trig-formulas",
+              relatedRouteLabel: "打开三角恒等变换实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（乘积 $\\frac{1}{4}$ → 特殊角）：看到 $\\sin A\\cos A=\\frac{1}{4}$ 立刻反应出 $15^\\circ$ 与 $75^\\circ$。",
+          ],
+          disguises: [
+            "注意验证 $\\sin^2 15^\\circ+\\sin^2 75^\\circ=1$ 与 $\\sin 90^\\circ=1$ 完美自洽。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "已知 $C=\\frac{\\pi}{2}$ 且 $\\sin A\\cos A=\\frac{1}{4}$",
+            triggeredModel: "逆用二倍角 $\\sin 2A=\\frac{1}{2}$",
+            hiddenTrap: "互余锐角 $15^\\circ$ 与 $75^\\circ$ 均可对应。",
+            firstAction: "写出 $A=\\frac{\\pi}{12},\\,B=\\frac{5\\pi}{12}$。",
+          },
+          {
+            signal: "验证选项 D（$\\sin A+\\sin B$）",
+            triggeredModel: "特殊角直接相加",
+            hiddenTrap: "分子 $-\\sqrt{2}$ 与 $+\\sqrt{2}$ 抵消，勿算错分母 $4$。",
+            firstAction: "算出 $\\frac{2\\sqrt{6}}{4}=\\frac{\\sqrt{6}}{2}$，确认 D 对。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "逆用二倍角锁出 $\\{A,B\\}=\\{\\frac{\\pi}{12},\\frac{5\\pi}{12}\\}$",
+            scorePoint: "显式求角",
+            isDecisiveMove: true,
+            motivation: "利用 $\\sin 2A=2\\sin A\\cos A=\\frac{1}{2}$ 直接求出具体角度，让抽象三角关系变成具体的 $15^\\circ\\text{-}75^\\circ\\text{-}90^\\circ$ 三角形！",
+            derivation:
+              "由 $\\sin 2A=\\frac{1}{2}$ 与 $A\\in(0,\\frac{\\pi}{2})$ 得 $\\{A,B\\}=\\{\\frac{\\pi}{12},\\frac{5\\pi}{12}\\}$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "代入 $15^\\circ,75^\\circ$ 精确值逐项验证 ACD",
+            scorePoint: "收尾核验",
+            derivation:
+              "$\\sin A+\\sin B=\\frac{\\sqrt{6}-\\sqrt{2}}{4}+\\frac{\\sqrt{6}+\\sqrt{2}}{4}=\\frac{\\sqrt{6}}{2}$（D 对）；$c=\\sqrt{2}$（C 对），$AC^2+BC^2=2$（B 错），选 ACD。",
+          },
+        ],
       },
     ],
     hintCards: [

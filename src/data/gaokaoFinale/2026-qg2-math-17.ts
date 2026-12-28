@@ -34,6 +34,21 @@ export const PROBLEM_2026_QG2_MATH_17: FinaleProblem = {
   answerAnchorNote:
     "已与网传 PDF 第 13–15 页及正式出版真题册《核心卷》第 2-2 页、P018 逐字复核并独立验算：第 (1) 问 6 分，第 (2) 问 9 分（合计 15 分）；验算得 $b=\\sqrt{2},\\,ac=2,\\,a+c=3$（三边为 $1,\\sqrt{2},2$，满足 $1^2+(\\sqrt{2})^2<2^2$ 且 $\\cos B=\\frac{3}{4}$），周长 $3+\\sqrt{2}$ 无误。",
   deconstruction: {
+    primaryMethodLabel: "诱导展开判钝角 + 正余弦定理整体配和法",
+    visualLinks: [
+      {
+        label: "解三角形实验室",
+        route: "/triangle-solve",
+        usageTip: "输入三边 $a=1,b=\\sqrt{2},c=2$ 验证 $\\cos B=\\frac{3}{4}$ 与面积 $\\frac{\\sqrt{7}}{4}$。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "三角恒等变换实验室",
+        route: "/trig-formulas",
+        usageTip: "巩固两角和余弦与三角形内角互补变换。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -108,6 +123,76 @@ export const PROBLEM_2026_QG2_MATH_17: FinaleProblem = {
           "第 (1) 问送出的 $\\sin A\\sin C=\\frac{7}{16}$ 正好和面积公式算出的 $ac=2$ 组成一对“乘积比例”，利用正弦定理两式相乘一秒求出 $b$，再用余弦定理整体配出 $(a+c)^2$ 直接得周长！",
         derivation:
           "因为 $\\cos B=\\frac{3}{4}$ 且 $B\\in(0,\\pi)$，所以 $\\sin B=\\sqrt{1-\\cos^2 B}=\\frac{\\sqrt{7}}{4}$。\n由面积公式 $S_{\\triangle ABC}=\\frac{1}{2}ac\\sin B=\\frac{\\sqrt{7}}{4}$，得 $\\frac{\\sqrt{7}}{8}ac=\\frac{\\sqrt{7}}{4}$，故 $ac=2$。\n由正弦定理 $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}$，得 $\\frac{b^2}{\\sin^2 B}=\\frac{ac}{\\sin A\\sin C}$，因此\n$b^2=\\frac{ac\\sin^2 B}{\\sin A\\sin C}=\\frac{2\\times\\left(\\frac{\\sqrt{7}}{4}\\right)^2}{\\frac{7}{16}}=2\\implies b=\\sqrt{2}.$\n再由余弦定理得\n$b^2=a^2+c^2-2ac\\cos B=(a+c)^2-2ac(1+\\cos B).$\n代入 $b=\\sqrt{2},\\,ac=2,\\,\\cos B=\\frac{3}{4}$，得 $2=(a+c)^2-4\\times\\frac{7}{4}=(a+c)^2-7$，即 $(a+c)^2=9$。\n因为 $a+c>0$，所以 $a+c=3$。故 $\\triangle ABC$ 的周长为 $a+c+b=3+\\sqrt{2}$。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-cos-a-plus-c",
+        title: "边角互化 + 余弦定理联立方程求边法",
+        perspective: "纯代数 · 直接解三边",
+        suitableFor: "all",
+        keyIdea:
+          "拿到 $b=\\sqrt{2}$ 与 $ac=2$ 后，写出 $a^2+c^2=b^2+2ac\\cos B=5$，直接与 $ac=2$ 联立解出三边 $(1,\\sqrt{2},2)$，再用大边对大角直接验证钝角！",
+        derivation:
+          "由第 (2) 问前两步已得 $ac=2$ 与 $b=\\sqrt{2}$。\n代入余弦定理：$a^2+c^2=b^2+2ac\\cos B=2+4\\times\\frac{3}{4}=5$。\n联立 $\\begin{cases}a^2+c^2=5,\\\\ac=2,\\end{cases}$ 得 $(a+c)^2=a^2+c^2+2ac=5+4=9\\implies a+c=3$（且解得 $\\{a,c\\}=\\{1,2\\}$）。\n于是周长为 $a+c+b=3+\\sqrt{2}$。同时三边平方满足 $1^2+(\\sqrt{2})^2=3<4=2^2$，直观印证最长边对角必为钝角！",
+        prosAndCons: "不仅求得周长，还顺手解出全部三边 $1,\\sqrt{2},2$，方便全方位校验第 (1) 问与面积。",
+        visualLinks: [
+          {
+            label: "解三角形实验室",
+            route: "/triangle-solve",
+            usageTip: "直观绘制三边 $(1,\\sqrt{2},2)$ 验证其为钝角三角形。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "完全平方公式与余弦定理",
+              textbookModule: "必修第二册 · 第六章 解三角形",
+              coreIdea: "已知 $a^2+c^2$ 与 $ac$ 可同时求出 $a+c$ 与具体边长。",
+              relatedRoute: "/triangle-solve",
+              relatedRouteLabel: "打开解三角形实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（三边平方检验）：$a^2+b^2=3<c^2=4$ 一眼确认钝角。",
+          ],
+          disguises: [
+            "注意大题第 (1) 问独立无面积条件，不能倒用第 (2) 问的三边数值来证第 (1) 问。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "已知 $b=\\sqrt{2},\\,ac=2,\\,\\cos B=\\frac{3}{4}$",
+            triggeredModel: "余弦定理求 $a^2+c^2$",
+            hiddenTrap: "移项符号：$a^2+c^2=b^2+2ac\\cos B$ 为加号。",
+            firstAction: "算出 $a^2+c^2=2+3=5$。",
+          },
+          {
+            signal: "已知 $a^2+c^2=5$ 与 $ac=2$",
+            triggeredModel: "配完全平方 $(a+c)^2$ 与 $(a-c)^2$",
+            hiddenTrap: "别漏舍去负根 $a+c=-3$。",
+            firstAction: "得 $(a+c)^2=9$、$(a-c)^2=1$，求出三边 $1,\\sqrt{2},2$ 与周长 $3+\\sqrt{2}$。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "用余弦定理求出 $a^2+c^2=5$",
+            scorePoint: "转化一步",
+            derivation:
+              "$a^2+c^2=b^2+2ac\\cos B=2+2\\times 2\\times\\frac{3}{4}=5$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "联立 $ac=2$ 求出三边并校验钝角",
+            scorePoint: "核心一步",
+            isDecisiveMove: true,
+            motivation: "利用 $a^2+c^2=5, ac=2$ 直接配出 $(a+c)^2=9$ 与 $(a-c)^2=1$，一眼验证三边合法且满足钝角条件。",
+            derivation:
+              "$a+c=3$，$|a-c|=1$，故 $\\{a,c\\}=\\{1,2\\}$，$b=\\sqrt{2}$。满足 $1^2+(\\sqrt{2})^2<2^2$（确为钝角），周长为 $3+\\sqrt{2}$。",
+          },
+        ],
       },
     ],
     hintCards: [

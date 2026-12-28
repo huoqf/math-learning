@@ -36,6 +36,21 @@ export const PROBLEM_2026_QG2_MATH_19: FinaleProblem = {
   answerAnchorNote:
     "已与正式出版真题册《核心卷》第 2-2 页及 P020–021 逐字复核并独立验算：修正网传 PDF 第 18 页的 3 处排版笔误（切线代入漏负号、同构移项符号笔误及特值笔误）；第 (2)(3) 问已升级为更简洁的同构差函数 $h(x)$ 与提公因式 $F(x)$ 证明，全程符合 2019 课标。",
   deconstruction: {
+    primaryMethodLabel: "同构差函数 h(x) + 提公因式端点导数法",
+    visualLinks: [
+      {
+        label: "单变量恒成立实验室",
+        route: "/constant-single",
+        usageTip: "回顾端点效应与单调性判定恒成立参数的典型模型。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "超越函数放缩实验室",
+        route: "/derivative-transcendental",
+        usageTip: "直观观察 $xe^x$ 组合曲线的凹凸趋势与切线放缩。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -122,6 +137,76 @@ export const PROBLEM_2026_QG2_MATH_19: FinaleProblem = {
           "代入 $f(x)=xe^x-3x+1$，一次项与常数项抵消，不等式等价于\n$(x+k)e^{x+k}+(k-x)e^{k-x}>2ke^k.$\n两边同乘 $e^{x-k}>0$ 并移项合并，得\n$x(e^{2x}-1)+k(e^{2x}-2e^x+1)>0\\iff (e^x-1)\\left[x(e^x+1)+k(e^x-1)\\right]>0.$\n因 $x>0$ 时 $e^x-1>0$，设 $F(x)=x(e^x+1)+k(e^x-1)$，问题等价于 $x>0$ 时 $F(x)>0$ 恒成立。\n注意到 $F(0)=0$，求导记 $u(x)=F'(x)=(x+k+1)e^x+1$（有 $u(0)=k+2$），再求导得 $u'(x)=(x+k+2)e^x$。\n① **必要性（否定 $k<-2$）**：此时 $-k-2>0$。当 $x\\in(0,-k-2)$ 时，$x+k+2<0$，故 $u'(x)<0$，从而 $u(x)=F'(x)$ 在 $[0,-k-2)$ 上严格递减，有 $F'(x)<u(0)=k+2<0$。于是 $F(x)$ 在 $[0,-k-2)$ 上严格递减，得 $F(x)<F(0)=0$，矛盾！\n② **充分性（证明 $k\\ge -2$）**：因 $x>0$ 时 $e^x-1>0$，有\n$F(x)=x(e^x+1)+k(e^x-1)\\ge x(e^x+1)-2(e^x-1)=(x-2)e^x+x+2.$\n记 $G(x)=(x-2)e^x+x+2$，则 $G(0)=0$；记 $v(x)=G'(x)=(x-1)e^x+1$，则 $v(0)=0$ 且 $v'(x)=xe^x>0\\,(x>0)$。故 $G'(x)>v(0)=0$，从而 $G(x)>G(0)=0$，即 $F(x)\\ge G(x)>0$ 恒成立。\n综上，$k$ 的最小值为 $-2$。",
         extensionNote:
           "在选填题里可用 $x$ 趋近 $0$ 时的局部展开快速预判 $F(x)\\approx (k+2)x$ 猜出临界值 $k=-2$，大题解答按上面的 $u'(x)$ 与放缩 $G(x)$ 来写，全过程完全处于 2019 课标范围内。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-midpoint-symmetry",
+        title: "直接求导放缩验证第 (3) 问的另一视角",
+        perspective: "等价转化 · 切线放缩",
+        suitableFor: "all",
+        keyIdea:
+          "将第 (3) 问的 $F(x)>0$ 参变分离为 $k>-\\frac{x(e^x+1)}{e^x-1}$，只需证明 $\\eta(x)=x-\\frac{2(e^x-1)}{e^x+1}>0$，求导瞬间出现完全平方 $(e^x-1)^2>0$，一行全局通杀！",
+        derivation:
+          "因 $x>0$ 时 $e^x-1>0$，原式 $F(x)=x(e^x+1)+k(e^x-1)>0$ 等价于 $k>-\\frac{x(e^x+1)}{e^x-1}$ 对任意 $x>0$ 恒成立。\n充分性只需证当 $k=-2$ 时 $\\frac{x(e^x+1)}{e^x-1}>2$，即 $x>\\frac{2(e^x-1)}{e^x+1}$。\n构造函数 $\\eta(x)=x-\\frac{2(e^x-1)}{e^x+1}\\,(x\\ge 0)$，则 $\\eta(0)=0$，求导得：\n$\\eta'(x)=1-2\\cdot\\frac{e^x(e^x+1)-(e^x-1)e^x}{(e^x+1)^2}=1-\\frac{4e^x}{(e^x+1)^2}=\\frac{(e^x-1)^2}{(e^x+1)^2}>0\\quad(x>0).$\n故 $\\eta(x)$ 在 $[0,+\\infty)$ 上严格递增，对一切 $x>0$ 有 $\\eta(x)>\\eta(0)=0$，即 $\\frac{x(e^x+1)}{e^x-1}>2$ 恒成立！",
+        prosAndCons: "比起对 $G(x)=(x-2)e^x+x+2$ 两次求导，参变分离后的 $\\eta'(x)=\\frac{(e^x-1)^2}{(e^x+1)^2}>0$ 全程零分类讨论、一步到底！",
+        visualLinks: [
+          {
+            label: "超越函数放缩实验室",
+            route: "/derivative-transcendental",
+            usageTip: "直观对比 $e^x$ 与各阶多项式逼近曲线的大小关系。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "导数证明经典指数不等式 $e^x>1+x$",
+              textbookModule: "选择性必修第二册 · 第五章 一元函数的导数及其应用",
+              coreIdea: "通过逐层求导比较指数函数与多项式函数的大小，判断乘积符号。",
+              relatedRoute: "/derivative-transcendental",
+              relatedRouteLabel: "打开超越函数放缩实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（分段验证）：对 $x\\ge 2$ 直接由正项相加得 $G(x)>0$；对 $0<x<2$ 改用对数单调性比较。",
+          ],
+          disguises: [
+            "放缩防错：乘以负因子 $(x-2)<0$ 时不等号必须**反向**，千万不可顺手放大！",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "证明 $x>0$ 时 $G(x)=(x-2)e^x+x+2>0$",
+            triggeredModel: "分段讨论（$x\\ge 2$ 与 $0<x<2$）",
+            hiddenTrap: "$x-2$ 在 $x=2$ 处变号，放缩前必须先看系数正负。",
+            firstAction: "先秒证 $x\\ge 2$ 时两非负项与正数相加必正。",
+          },
+          {
+            signal: "处理 $0<x<2$ 区间",
+            triggeredModel: "改写为 $x>2\\cdot\\frac{e^x-1}{e^x+1}$ 求导证明",
+            hiddenTrap: "设 $\\eta(x)=x-2\\frac{e^x-1}{e^x+1}$，求导得 $\\eta'(x)=1-\\frac{4e^x}{(e^x+1)^2}=\\frac{(e^x-1)^2}{(e^x+1)^2}>0$！",
+            firstAction: "由 $\\eta(0)=0$ 且 $\\eta'(x)>0$ 一步全局通杀（涵盖所有 $x>0$）！",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "参变分离改写目标不等式为 $\\frac{x(e^x+1)}{e^x-1}>2$",
+            scorePoint: "对称变形",
+            derivation:
+              "因 $x>0$ 时 $e^x-1>0$，原式 $F(x)=x(e^x+1)+k(e^x-1)>0$ 等价于 $k>-\\frac{x(e^x+1)}{e^x-1}$ 恒成立。",
+          },
+          {
+            id: "alt-step-2",
+            title: "构造完全平方导数 $\\eta'(x)=\\frac{(e^x-1)^2}{(e^x+1)^2}>0$ 秒证",
+            scorePoint: "神级放缩",
+            isDecisiveMove: true,
+            motivation: "将目标移项为 $\\eta(x)=x-\\frac{2(e^x-1)}{e^x+1}>0$，求导后惊现完全平方 $(e^x-1)^2>0$，全程零分类讨论！",
+            derivation:
+              "设 $\\eta(x)=x-\\frac{2(e^x-1)}{e^x+1}\\,(x\\ge 0)$，则 $\\eta(0)=0$，且\n$\\eta'(x)=1-\\frac{4e^x}{(e^x+1)^2}=\\frac{(e^x-1)^2}{(e^x+1)^2}>0\\quad(x>0).$\n故 $\\eta(x)>\\eta(0)=0$，即 $\\frac{x(e^x+1)}{e^x-1}>2$ 恒成立，充分性一行收尾！",
+          },
+        ],
       },
     ],
     hintCards: [

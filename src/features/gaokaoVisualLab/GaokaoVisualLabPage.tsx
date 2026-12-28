@@ -1,6 +1,6 @@
 /**
  * @file src/features/gaokaoVisualLab/GaokaoVisualLabPage.tsx
- * @description 2026 全国一卷数形结合专属动态实验台（Q6 / Q11 / Q18 / Q19），支持与原题拆解双向直达。
+ * @description 高考真题数形结合专属动态实验台（覆盖 2026 一卷 / 2026 二卷 / 2025 一卷共 8 题），支持与原题拆解双向直达。
  */
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -21,8 +21,10 @@ import type { ParamConfig } from "@/components/UI";
 import { SceneLegend, type SceneLegendItem } from "@/components/Math";
 import {
   GAOKAO_VISUAL_LABS,
+  GAOKAO_VISUAL_PAPER_GROUPS,
   isGaokaoVisualLabId,
   type GaokaoVisualLabId,
+  type GaokaoVisualPaperGroup,
 } from "@/data/gaokaoFinale/visualLabs";
 import { buildMathQuantities } from "@/data/mathQuantities";
 import {
@@ -43,6 +45,10 @@ const LAB_VIEW_RANGES: Record<
   "2026-qg1-math-11": { xRange: [-2.8, 2.8], yRange: [-1.6, 3.2] },
   "2026-qg1-math-18": { xRange: [-3.4, 2.6], yRange: [-2.4, 2.4] },
   "2026-qg1-math-19": { xRange: [-3.2, 3.2], yRange: [-1.6, 2.4] },
+  "2026-qg2-math-11": { xRange: [-2.6, 4.4], yRange: [-3.2, 5.2] },
+  "2026-qg2-math-18": { xRange: [-6.0, 5.5], yRange: [-3.6, 3.6] },
+  "2025-qg1-math-08": { xRange: [-1.2, 11.2], yRange: [-10.0, 10.5] },
+  "2025-qg1-math-10": { xRange: [-2.8, 7.2], yRange: [-6.0, 6.2] },
 };
 
 const LAB_FORMULAS: Record<GaokaoVisualLabId, string> = {
@@ -50,6 +56,10 @@ const LAB_FORMULAS: Record<GaokaoVisualLabId, string> = {
   "2026-qg1-math-11": "s_i=2\\sqrt{1-d_i^2},\\quad S_{\\max}=\\frac{2\\sqrt{21}}{3}",
   "2026-qg1-math-18": "\\frac{x^2}{4}+\\frac{y^2}{3}=1,\\quad k\\cdot k_{QR}=-\\frac{3}{4}",
   "2026-qg1-math-19": "D(x_0)=\\{d\\in\\mathbb{R}\\mid f(x_0+d)>f(x_0)\\}",
+  "2026-qg2-math-11": "y^2=8x,\\; y=k(x+1),\\; S_{\\min}=\\frac{\\sqrt{3}}{15}",
+  "2026-qg2-math-18": "(t^2-2)x^2+4tx+2t^2y^2-2t^2=0",
+  "2025-qg1-math-08": "2+\\log_2 x=3+\\log_3 y=5+\\log_5 z=m",
+  "2025-qg1-math-10": "y^2=6x,\\; |AB|\\ge 6,\\; |AE|\\cdot|BE|\\ge 18",
 };
 
 const DEFAULT_SCENARIO_BY_LAB: Record<GaokaoVisualLabId, string> = {
@@ -57,6 +67,10 @@ const DEFAULT_SCENARIO_BY_LAB: Record<GaokaoVisualLabId, string> = {
   "2026-qg1-math-11": "maxSum",
   "2026-qg1-math-18": "minTan",
   "2026-qg1-math-19": "part1",
+  "2026-qg2-math-11": "minArea",
+  "2026-qg2-math-18": "ellipse",
+  "2025-qg1-math-08": "stateC",
+  "2025-qg1-math-10": "latus",
 };
 
 export const GaokaoVisualLabPage: React.FC = () => {
@@ -102,6 +116,32 @@ export const GaokaoVisualLabPage: React.FC = () => {
     xRange: viewRange.xRange,
     yRange: viewRange.yRange,
   });
+
+  const currentPaperGroup: GaokaoVisualPaperGroup = useMemo(() => {
+    return (
+      GAOKAO_VISUAL_LABS.find((lab) => lab.id === activeLab)?.paperGroup ??
+      "2026-qg1"
+    );
+  }, [activeLab]);
+
+  const labsInCurrentGroup = useMemo(
+    () => GAOKAO_VISUAL_LABS.filter((lab) => lab.paperGroup === currentPaperGroup),
+    [currentPaperGroup],
+  );
+
+  const handlePaperGroupChange = useCallback(
+    (groupKey: string) => {
+      const firstLab = GAOKAO_VISUAL_LABS.find(
+        (lab) => lab.paperGroup === groupKey,
+      );
+      if (!firstLab) return;
+      setActiveLab(firstLab.id);
+      setActiveScenario(DEFAULT_SCENARIO_BY_LAB[firstLab.id]);
+      setParams({ ...DEFAULT_VISUAL_PARAMS[firstLab.id] });
+      setSearchParams({ id: firstLab.id });
+    },
+    [setSearchParams],
+  );
 
   const handleLabChange = useCallback(
     (nextId: string) => {
@@ -179,6 +219,34 @@ export const GaokaoVisualLabPage: React.FC = () => {
         { label: "直线 QR / △PFO", color: MATH_COLORS.paramSecondary },
       ];
     }
+    if (activeLab === "2026-qg2-math-11") {
+      return [
+        { label: "抛物线 y²=8x", color: MATH_COLORS.function },
+        { label: "动直线 y=k(x+1)", color: MATH_COLORS.paramPrimary },
+        { label: "等边 △ABC", color: MATH_COLORS.paramTertiary },
+      ];
+    }
+    if (activeLab === "2026-qg2-math-18") {
+      return [
+        { label: "原椭圆 E", color: MATH_COLORS.function },
+        { label: "直线 GB / AO", color: MATH_COLORS.paramPrimary },
+        { label: "交轨曲线 M", color: MATH_COLORS.paramTertiary },
+      ];
+    }
+    if (activeLab === "2025-qg1-math-08") {
+      return [
+        { label: "Lₓ=(m-2)ln2", color: MATH_COLORS.paramPrimary },
+        { label: "Lᵧ=(m-3)ln3", color: MATH_COLORS.paramSecondary },
+        { label: "L_z=(m-5)ln5", color: MATH_COLORS.paramTertiary },
+      ];
+    }
+    if (activeLab === "2025-qg1-math-10") {
+      return [
+        { label: "焦弦 AB", color: MATH_COLORS.paramPrimary },
+        { label: "垂线段 AD", color: MATH_COLORS.paramSecondary },
+        { label: "直角 △AEB", color: MATH_COLORS.paramTertiary },
+      ];
+    }
     return [
       { label: "函数曲线 f(x)", color: MATH_COLORS.function },
       { label: "基准线 y=f(x₀)", color: MATH_COLORS.paramSecondary },
@@ -199,9 +267,22 @@ export const GaokaoVisualLabPage: React.FC = () => {
     <ThreePanel
       left={
         <LeftPanel>
+          <LeftPanelSection title="试卷切换">
+            <TabSwitcher
+              tabs={GAOKAO_VISUAL_PAPER_GROUPS.map((g) => ({
+                key: g.key,
+                label: g.label,
+              }))}
+              value={currentPaperGroup}
+              onChange={handlePaperGroupChange}
+              layout="horizontal"
+              size="compact"
+            />
+          </LeftPanelSection>
+
           <LeftPanelSection title="真题切换">
             <TabSwitcher
-              tabs={GAOKAO_VISUAL_LABS.map((lab) => ({
+              tabs={labsInCurrentGroup.map((lab) => ({
                 key: lab.id,
                 label: lab.tabLabel,
               }))}

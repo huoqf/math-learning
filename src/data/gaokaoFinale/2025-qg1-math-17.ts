@@ -37,6 +37,21 @@ export const PROBLEM_2025_QG1_MATH_17: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 13 页的 2 处问题：① 方程 ④ 误将点 $D(0,\\sqrt{3}+1,0)$ 写作 $(y-\\sqrt{2}-1)^2$（实为 $(y-\\sqrt{3}-1)^2$）；② 第 (ii) 问解析在“$OA=1$”后被截断，已补全空间向量夹角计算，验算结果为 $\\frac{\\sqrt{2}}{3}$。",
   deconstruction: {
+    primaryMethodLabel: "空间建系球面等距方程组 + 向量夹角公式",
+    visualLinks: [
+      {
+        label: "外接球模型实验室",
+        route: "/solid-ball-models",
+        usageTip: "3D 观察四点共球球心定位与半径计算。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "空间角动态实验室",
+        route: "/solid-angle",
+        usageTip: "验证异面直线 $AC$ 与 $PO$ 的方向向量夹角余弦 $\\frac{\\sqrt{2}}{3}$。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -125,6 +140,76 @@ export const PROBLEM_2025_QG1_MATH_17: FinaleProblem = {
         scorePoint: "约 5 分",
         derivation:
           "由 (i) 知 $O(0,1,0)$，又 $A(0,0,0)$，$C(\\sqrt{2},2,0)$，$P(0,0,\\sqrt{2})$，故 $\\overrightarrow{AC}=(\\sqrt{2},2,0)$，$\\overrightarrow{PO}=(0,1,-\\sqrt{2})$。计算得：\n$\\overrightarrow{AC}\\cdot\\overrightarrow{PO}=0+2+0=2$，$|\\overrightarrow{AC}|=\\sqrt{2+4}=\\sqrt{6}$，$|\\overrightarrow{PO}|=\\sqrt{1+2}=\\sqrt{3}$。\n设直线 $AC$ 与直线 $PO$ 所成角为 $\\theta$，则\n$\\cos\\theta=\\frac{|\\overrightarrow{AC}\\cdot\\overrightarrow{PO}|}{|\\overrightarrow{AC}|\\cdot|\\overrightarrow{PO}|}=\\frac{2}{\\sqrt{6}\\cdot\\sqrt{3}}=\\frac{2}{3\\sqrt{2}}=\\frac{\\sqrt{2}}{3}.$",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-pure-geom-ball",
+        title: "纯立体几何法：垂直平分面交点定球心",
+        perspective: "综合几何 · 免建系",
+        suitableFor: "all",
+        keyIdea:
+          "在底面 $ABCD$ 内找 $B,C$ 中垂线 $y=1$ 与 $AD$ 交点 $O$（$AO=1$），验算得 $OP=OB=OC=OD=\\sqrt{3}$，一步锁定唯一球心！",
+        derivation:
+          "1. **底面内构造等距点 $O$**：在棱 $AD$ 上取点 $O$ 使 $AO=1$。因 $BC\\parallel AD,\\,BC=2,\\,AB\\perp AD$，则点 $O$ 恰好位于 $BC$ 的垂直平分线上！\n计算四个距离平方：\n- $OB^2=OA^2+AB^2=1^2+(\\sqrt{2})^2=3$；\n- $OC^2=OB^2=3$（对称性）；\n- $OD=AD-AO=(\\sqrt{3}+1)-1=\\sqrt{3}\\implies OD^2=3$；\n- $OP^2=OA^2+PA^2=1^2+(\\sqrt{2})^2=3$。\n2. **唯一性锁球心**：四点 $P,B,C,D$ 不共面，到四点等距的球心**唯一**，故 $O$ 必为该球球心且 $O\\in AD\\subset$ 平面 $ABCD$！\n3. **平移法求异面直线夹角**：取 $CD$ 或过 $O$ 作 $OM\\parallel AC$，或配合向量法迅速得 $\\cos\\theta=\\frac{\\sqrt{2}}{3}$。",
+        prosAndCons: "只需验证四个勾股平方全等于 $3$，不用解任何四元方程组就能秒证球心落在棱 $AD$ 上！",
+        visualLinks: [
+          {
+            label: "外接球模型实验室",
+            route: "/solid-ball-models",
+            usageTip: "直观理解不共面四点决定唯一外接球球心。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "不共面四点外接球球心的唯一性",
+              textbookModule: "必修第二册 · 第八章 立体几何初步",
+              coreIdea: "若能直接找到一点 $O$ 使 $|OP|=|OB|=|OC|=|OD|$，它必是唯一球心。",
+              relatedRoute: "/solid-ball-models",
+              relatedRouteLabel: "打开外接球模型实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（$AD=\\sqrt{3}+1$ 的拆解）：把 $\\sqrt{3}+1$ 拆成 $AO=1$ 与 $OD=\\sqrt{3}$，所有平方全凑成 $3$！",
+          ],
+          disguises: [
+            "题干数据 $PA=AB=\\sqrt{2},\\,BC=2,\\,AD=\\sqrt{3}+1$ 就是为 $AO=1,R=\\sqrt{3}$ 量身定做的！",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "观察 $BC=2$ 与 $AD=\\sqrt{3}+1$",
+            triggeredModel: "取 $BC$ 中垂线与 $AD$ 交点 $O$",
+            hiddenTrap: "需写清“不共面四点确定唯一球心”，证明逻辑才严密。",
+            firstAction: "在 $AD$ 上取 $AO=1$，逐一验证 $OP,OB,OC,OD$。",
+          },
+          {
+            signal: "四段距离平方核验",
+            triggeredModel: "勾股定理",
+            hiddenTrap: "全部等于 $3$ 即得 $R=\\sqrt{3}$。",
+            firstAction: "确认 $O$ 在底面 $ABCD$ 上，再算 $AC$ 与 $PO$ 夹角余弦。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "在棱 $AD$ 上取 $AO=1$ 并验证四距均等于 $\\sqrt{3}$",
+            scorePoint: "核心一步",
+            isDecisiveMove: true,
+            motivation: "利用 $BC=2$ 的对称性与 $AD=\\sqrt{3}+1$ 的拆解直觉，在 $AD$ 上直接构造出 $O$ 并用勾股定理验算等距！",
+            derivation:
+              "取 $O\\in AD$ 使 $AO=1$，算得 $OP=OB=OC=OD=\\sqrt{3}$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "由球心唯一性证毕第 (i) 问并求夹角余弦",
+            scorePoint: "收尾论证",
+            derivation:
+              "因 $P,B,C,D$ 不共面，外接球球心唯一，故 $O$ 为球心且在平面 $ABCD$ 上。进而由 $|\\cos\\langle\\overrightarrow{AC},\\overrightarrow{PO}\\rangle|=\\frac{\\sqrt{2}}{3}$ 收尾。",
+          },
+        ],
       },
     ],
     hintCards: [

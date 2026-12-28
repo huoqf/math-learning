@@ -248,17 +248,17 @@ describe("socraticCoachEngine 模式 B 教练状态机", () => {
 });
 
 describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => {
-  it("题库包含 63 道跨 2023–2026 四年、全部 7 个知识专题的真题（28 大题 + 24 选填小压轴 + 11 选填基础/中档）", () => {
-    expect(FINALE_PROBLEMS).toHaveLength(63);
+  it("题库包含 88 道跨 2023–2026 四年、全部 7 个知识专题的真题（31 大题 + 24 选填小压轴 + 33 选填基础/中档）", () => {
+    expect(FINALE_PROBLEMS).toHaveLength(88);
     expect(getAvailableYears(FINALE_PROBLEMS)).toEqual([2026, 2025, 2024, 2023]);
     expect(getTopicSummaries(FINALE_PROBLEMS)).toHaveLength(7);
 
     const counts = getCategoryCounts(FINALE_PROBLEMS);
     expect(counts).toEqual({
-      total: 63,
-      freeResponse: 28,
+      total: 88,
+      freeResponse: 31,
       objectiveFinale: 24,
-      objectiveRegular: 11,
+      objectiveRegular: 33,
     });
 
     const formats = new Set(FINALE_PROBLEMS.map((p) => p.questionFormat));
@@ -306,11 +306,11 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     ]);
     const y2026q2 = groups.find((g) => g.title === "2026 全国二卷")!;
     expect(y2026q2.problems.map((p) => p.questionNumber)).toEqual([
-      8, 11, 14, 16, 17, 18, 19,
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
     ]);
     const y2025q1 = groups.find((g) => g.title === "2025 全国一卷")!;
     expect(y2025q1.problems.map((p) => p.questionNumber)).toEqual([
-      8, 11, 14, 17, 18, 19,
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
     ]);
     const y2025q2 = groups.find((g) => g.title === "2025 全国二卷")!;
     expect(y2025q2.problems.map((p) => p.questionNumber)).toEqual([
@@ -375,6 +375,28 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
       "2026-qg1-math-10",
       "2026-qg1-math-12",
       "2026-qg1-math-13",
+      "2026-qg2-math-01",
+      "2026-qg2-math-02",
+      "2026-qg2-math-03",
+      "2026-qg2-math-04",
+      "2026-qg2-math-05",
+      "2026-qg2-math-06",
+      "2026-qg2-math-07",
+      "2026-qg2-math-09",
+      "2026-qg2-math-10",
+      "2026-qg2-math-12",
+      "2026-qg2-math-13",
+      "2025-qg1-math-01",
+      "2025-qg1-math-02",
+      "2025-qg1-math-03",
+      "2025-qg1-math-04",
+      "2025-qg1-math-05",
+      "2025-qg1-math-06",
+      "2025-qg1-math-07",
+      "2025-qg1-math-09",
+      "2025-qg1-math-10",
+      "2025-qg1-math-12",
+      "2025-qg1-math-13",
     ]);
 
     const unmastered = filterFinaleProblems(FINALE_PROBLEMS, {
@@ -583,7 +605,7 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     }
   });
 
-  it("一题多解红线校验拦截超纲工具/重名 id/空字段，且 2026 全国一卷 19 题全覆盖", () => {
+  it("一题多解红线校验拦截超纲工具/重名 id/空字段，且三份全卷（57 题）多路线全覆盖", () => {
     const base = cloneProblem(FINALE_PROBLEMS[0]);
     const badAlt: FinaleProblem = {
       ...base,
@@ -631,20 +653,28 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
       report.errors.some((e) => e.message.includes("prosAndCons")),
     ).toBe(true);
 
-    const qg1_2026 = FINALE_PROBLEMS.filter(
-      (p) => p.year === 2026 && p.paper === "全国一卷",
-    );
-    expect(qg1_2026).toHaveLength(19);
-    for (const p of qg1_2026) {
-      const alts = p.deconstruction.alternativeSolutions ?? [];
-      expect(alts.length, `${p.id} 缺少 alternativeSolutions`).toBeGreaterThanOrEqual(1);
-      for (const alt of alts) {
-        expect(alt.onion?.baseModels.length ?? 0, `${p.id}/${alt.id} 缺少专属 onion`).toBeGreaterThanOrEqual(1);
-        expect(alt.conditionTable?.length ?? 0, `${p.id}/${alt.id} 缺少专属 conditionTable`).toBeGreaterThanOrEqual(2);
-        expect(alt.logicSteps?.length ?? 0, `${p.id}/${alt.id} 缺少专属 logicSteps`).toBeGreaterThanOrEqual(2);
-        const decisive = (alt.logicSteps ?? []).filter((s) => s.isDecisiveMove).length;
-        expect(decisive, `${p.id}/${alt.id} 需标注 1–2 个胜负手`).toBeGreaterThanOrEqual(1);
-        expect(decisive, `${p.id}/${alt.id} 需标注 1–2 个胜负手`).toBeLessThanOrEqual(2);
+    const fullPaperTargets = [
+      { year: 2026, paper: "全国一卷" },
+      { year: 2026, paper: "全国二卷" },
+      { year: 2025, paper: "全国一卷" },
+    ] as const;
+
+    for (const target of fullPaperTargets) {
+      const paperProblems = FINALE_PROBLEMS.filter(
+        (p) => p.year === target.year && p.paper === target.paper,
+      );
+      expect(paperProblems, `${target.year} ${target.paper} 应包含完整 19 题`).toHaveLength(19);
+      for (const p of paperProblems) {
+        const alts = p.deconstruction.alternativeSolutions ?? [];
+        expect(alts.length, `${p.id} 缺少 alternativeSolutions`).toBeGreaterThanOrEqual(1);
+        for (const alt of alts) {
+          expect(alt.onion?.baseModels.length ?? 0, `${p.id}/${alt.id} 缺少专属 onion`).toBeGreaterThanOrEqual(1);
+          expect(alt.conditionTable?.length ?? 0, `${p.id}/${alt.id} 缺少专属 conditionTable`).toBeGreaterThanOrEqual(2);
+          expect(alt.logicSteps?.length ?? 0, `${p.id}/${alt.id} 缺少专属 logicSteps`).toBeGreaterThanOrEqual(2);
+          const decisive = (alt.logicSteps ?? []).filter((s) => s.isDecisiveMove).length;
+          expect(decisive, `${p.id}/${alt.id} 需标注 1–2 个胜负手`).toBeGreaterThanOrEqual(1);
+          expect(decisive, `${p.id}/${alt.id} 需标注 1–2 个胜负手`).toBeLessThanOrEqual(2);
+        }
       }
     }
 
@@ -653,6 +683,10 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
       "2026-qg1-math-11",
       "2026-qg1-math-18",
       "2026-qg1-math-19",
+      "2026-qg2-math-11",
+      "2026-qg2-math-18",
+      "2025-qg1-math-08",
+      "2025-qg1-math-10",
     ]) {
       const prob = FINALE_PROBLEMS.find((p) => p.id === dedicatedId)!;
       expect(
@@ -666,9 +700,9 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
 
   it("卷别区分与二卷/II卷拓展参考素材标注严格一致", () => {
     expect(getPaperSeriesCounts(FINALE_PROBLEMS)).toEqual({
-      total: 63,
-      paper1: 38,
-      paper2: 25,
+      total: 88,
+      paper1: 51,
+      paper2: 37,
     });
 
     const paper1Problems = filterFinaleProblems(FINALE_PROBLEMS, {
@@ -677,8 +711,8 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     const paper2Problems = filterFinaleProblems(FINALE_PROBLEMS, {
       paperFilter: "paper-2",
     });
-    expect(paper1Problems).toHaveLength(38);
-    expect(paper2Problems).toHaveLength(25);
+    expect(paper1Problems).toHaveLength(51);
+    expect(paper2Problems).toHaveLength(37);
 
     for (const p of paper1Problems) {
       expect(p.paperSeries).toBe("paper-1");
@@ -697,6 +731,7 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
       categoryFilter: "free-response",
     });
     expect(comboFiltered.map((p) => p.id)).toEqual([
+      "2026-qg2-math-15",
       "2026-qg2-math-16",
       "2026-qg2-math-17",
       "2026-qg2-math-18",
