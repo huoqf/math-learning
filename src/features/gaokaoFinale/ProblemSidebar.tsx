@@ -131,7 +131,7 @@ export function ProblemSidebar({
       <div className="space-y-3">
         <div className="flex items-baseline justify-between gap-2">
           <h2 className="text-[15px] font-bold tracking-tight text-neutral-800">
-            压轴题库（新课标精校）
+            高考真题库（新课标精校）
           </h2>
           <span className="text-[13px] font-medium text-neutral-500">
             已录 {problems.length} 题 · 已掌握 {masteredCount} 题
@@ -303,6 +303,17 @@ export function ProblemSidebar({
           >
             选填小压轴 ({categoryCounts.objectiveFinale})
           </button>
+          <button
+            type="button"
+            onClick={() => setCategoryFilter("objective-regular")}
+            className={`rounded-md px-2.5 py-1 text-[13px] font-medium transition ${
+              categoryFilter === "objective-regular"
+                ? "bg-sky-600 text-white"
+                : "bg-sky-50 text-sky-800 hover:bg-sky-100"
+            }`}
+          >
+            选填基础/中档 ({categoryCounts.objectiveRegular})
+          </button>
         </div>
 
         {/* 状态快捷筛选 */}
@@ -379,7 +390,10 @@ export function ProblemSidebar({
                       const isMastered = masteredIds.includes(problem.id);
                       const formatMeta = getQuestionFormatMeta(
                         problem.questionFormat,
+                        problem.category,
                       );
+                      const altCount =
+                        problem.deconstruction.alternativeSolutions?.length ?? 0;
 
                       return (
                         <button
@@ -416,6 +430,11 @@ export function ProblemSidebar({
                             <span className="rounded bg-neutral-100 px-2 py-0.5 text-neutral-700">
                               {problem.topicLabel}
                             </span>
+                            {altCount > 0 && (
+                              <span className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700">
+                                多解 ({altCount + 1} 法)
+                              </span>
+                            )}
                             {isExtendedReferenceProblem(problem) && (
                               <span
                                 className={`rounded border px-2 py-0.5 font-medium ${EXTENDED_REFERENCE_BADGE.badgeClass}`}
@@ -465,8 +484,7 @@ export function ProblemSidebar({
         {archiveExpanded && (
           <div className="mt-3 space-y-2.5">
             <p className="rounded-lg border border-neutral-200 bg-white/80 px-3 py-2 text-[13px] leading-relaxed text-neutral-500">
-              选录口径：各卷仅精选压轴子集（19 题制为选填末题与 Q17–19；22
-              题制为 Q11/12/16 与后三/四道大题，按实考难度微调）。
+              选录口径：2026 全国一卷已升级为全卷 19 题 + 一题多解样板；其余各卷目前为压轴精选子集（19 题制为选填末题与 Q17–19；22 题制为 Q11/12/16 与后三/四道大题，按实考难度微调）。
             </p>
             <ul className="space-y-2 text-[13px]">
               {PDF_ARCHIVE_CATALOG.map((item) => (
@@ -492,14 +510,18 @@ export function ProblemSidebar({
                         item.status === "partial"
                           ? "bg-indigo-100 text-indigo-700"
                           : item.status === "complete"
-                            ? "bg-emerald-100 text-emerald-700"
+                            ? item.coverageScope === "full-paper"
+                              ? "bg-emerald-100 text-emerald-800"
+                              : "bg-emerald-100 text-emerald-700"
                             : "bg-neutral-100 text-neutral-600"
                       }`}
                     >
                       {item.status === "partial"
                         ? `已录 ${item.ingestedProblemIds.length} 题`
                         : item.status === "complete"
-                          ? "压轴已录完"
+                          ? item.coverageScope === "full-paper"
+                            ? `全卷 ${item.ingestedProblemIds.length} 题已录完`
+                            : "压轴已录完"
                           : "待录入"}
                     </span>
                   </div>

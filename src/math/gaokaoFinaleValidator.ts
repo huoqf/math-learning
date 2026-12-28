@@ -38,6 +38,7 @@ export interface RedlineValidationReport {
   readonly warnings: readonly string[];
   readonly decisiveMoveCount: number;
   readonly isolatedExtensionCount: number;
+  readonly alternativeSolutionCount: number;
 }
 
 function scanTextField(
@@ -88,36 +89,95 @@ export function validateProblemRedlines(
   const errors: RedlineIssue[] = [];
   const warnings: string[] = [];
 
-  const { onion, conditionTable, logicSteps, hintCards, microVariant } =
-    problem.deconstruction;
+  const {
+    visualLinks: primaryVisualLinks = [],
+    onion,
+    conditionTable,
+    logicSteps,
+    alternativeSolutions = [],
+    hintCards,
+    microVariant,
+  } = problem.deconstruction;
 
-  onion.baseModels.forEach((item, idx) => {
-    scanTextField(
-      `${item.name} ${item.textbookModule} ${item.coreIdea}`,
-      `onion.baseModels[${idx}]`,
-      errors,
-      { checkUniversityTools: true },
-    );
-  });
-  onion.stitchingPoints.forEach((text, idx) => {
-    scanTextField(text, `onion.stitchingPoints[${idx}]`, errors, {
-      checkUniversityTools: true,
+  const scanOnionBlock = (
+    block: typeof onion,
+    prefix: string,
+  ): void => {
+    block.baseModels.forEach((item, idx) => {
+      scanTextField(
+        `${item.name} ${item.textbookModule} ${item.coreIdea}`,
+        `${prefix}.baseModels[${idx}]`,
+        errors,
+        { checkUniversityTools: true },
+      );
     });
-  });
-  onion.disguises.forEach((text, idx) => {
-    scanTextField(text, `onion.disguises[${idx}]`, errors, {
-      checkUniversityTools: true,
+    block.stitchingPoints.forEach((text, idx) => {
+      scanTextField(text, `${prefix}.stitchingPoints[${idx}]`, errors, {
+        checkUniversityTools: true,
+      });
     });
-  });
+    block.disguises.forEach((text, idx) => {
+      scanTextField(text, `${prefix}.disguises[${idx}]`, errors, {
+        checkUniversityTools: true,
+      });
+    });
+  };
 
-  conditionTable.forEach((row, idx) => {
-    scanTextField(
-      `${row.signal} ${row.triggeredModel} ${row.hiddenTrap} ${row.firstAction}`,
-      `conditionTable[${idx}]`,
-      errors,
-      { checkUniversityTools: true },
-    );
-  });
+  const scanConditionRows = (
+    rows: typeof conditionTable,
+    prefix: string,
+  ): void => {
+    rows.forEach((row, idx) => {
+      scanTextField(
+        `${row.signal} ${row.triggeredModel} ${row.hiddenTrap} ${row.firstAction}`,
+        `${prefix}[${idx}]`,
+        errors,
+        { checkUniversityTools: true },
+      );
+    });
+  };
+
+  const scanVisualLinks = (
+    links: typeof primaryVisualLinks,
+    prefix: string,
+  ): void => {
+    links.forEach((link, idx) => {
+      const loc = `${prefix}[${idx}]`;
+      if (!link.route || link.route.trim().length === 0) {
+        errors.push({
+          kind: "structure",
+          location: `${loc}.route`,
+          message: "数形结合动画链接 route 不能为空",
+        });
+      }
+      if (!link.label || link.label.trim().length === 0) {
+        errors.push({
+          kind: "structure",
+          location: `${loc}.label`,
+          message: "数形结合动画链接 label 不能为空",
+        });
+      } else {
+        scanTextField(link.label, `${loc}.label`, errors, {
+          checkUniversityTools: true,
+        });
+      }
+      if (!link.usageTip || link.usageTip.trim().length === 0) {
+        errors.push({
+          kind: "structure",
+          location: `${loc}.usageTip`,
+          message: "数形结合动画链接 usageTip 不能为空",
+        });
+      } else {
+        scanTextField(link.usageTip, `${loc}.usageTip`, errors, {
+          checkUniversityTools: true,
+        });
+      }
+    });
+  };
+
+  scanVisualLinks(primaryVisualLinks, "visualLinks");
+  scanOnionBlock(onion, "onion");
+  scanConditionRows(conditionTable, "conditionTable");
 
   let decisiveMoveCount = 0;
   let isolatedExtensionCount = 0;
@@ -158,6 +218,109 @@ export function validateProblemRedlines(
       `建议每道压轴题标注 1–2 个“破题胜负手”，当前标注了 ${decisiveMoveCount} 个`,
     );
   }
+
+  const seenAltIds = new Set<string>();
+  alternativeSolutions.forEach((alt, idx) => {
+    const loc = `alternativeSolutions[${idx}](${alt.id || "empty"})`;
+    if (!alt.id || alt.id.trim().length === 0) {
+      errors.push({
+        kind: "structure",
+        location: `${loc}.id`,
+        message: "一题多解条目的 id 不能为空",
+      });
+    } else if (seenAltIds.has(alt.id)) {
+      errors.push({
+        kind: "structure",
+        location: `${loc}.id`,
+        message: `一题多解条目 id「${alt.id}」重复`,
+      });
+    } else {
+      seenAltIds.add(alt.id);
+    }
+
+    if (!alt.keyIdea || alt.keyIdea.trim().length === 0) {
+      errors.push({
+        kind: "structure",
+        location: `${loc}.keyIdea`,
+        message: "一题多解条目的核心切入 keyIdea 不能为空",
+      });
+    }
+    if (!alt.derivation || alt.derivation.trim().length === 0) {
+      errors.push({
+        kind: "structure",
+        location: `${loc}.derivation`,
+        message: "一题多解条目的推导过程 derivation 不能为空",
+      });
+    }
+    if (!alt.prosAndCons || alt.prosAndCons.trim().length === 0) {
+      errors.push({
+        kind: "structure",
+        location: `${loc}.prosAndCons`,
+        message: "一题多解条目的优劣边界 prosAndCons 不能为空",
+      });
+    }
+
+    scanTextField(alt.title, `${loc}.title`, errors, {
+      checkUniversityTools: true,
+    });
+    scanTextField(alt.perspective, `${loc}.perspective`, errors, {
+      checkUniversityTools: true,
+    });
+    if (alt.timeSavingNote) {
+      scanTextField(alt.timeSavingNote, `${loc}.timeSavingNote`, errors, {
+        checkUniversityTools: true,
+      });
+    }
+    scanTextField(alt.keyIdea, `${loc}.keyIdea`, errors, {
+      checkUniversityTools: true,
+    });
+    scanTextField(alt.derivation, `${loc}.derivation`, errors, {
+      checkUniversityTools: true,
+    });
+    scanTextField(alt.prosAndCons, `${loc}.prosAndCons`, errors, {
+      checkUniversityTools: true,
+    });
+
+    if (alt.onion) {
+      scanOnionBlock(alt.onion, `${loc}.onion`);
+    }
+    if (alt.conditionTable) {
+      scanConditionRows(alt.conditionTable, `${loc}.conditionTable`);
+    }
+    if (alt.logicSteps) {
+      alt.logicSteps.forEach((step, stepIdx) => {
+        const stepLoc = `${loc}.logicSteps[${stepIdx}](${step.id})`;
+        scanTextField(step.title, `${stepLoc}.title`, errors, {
+          checkUniversityTools: true,
+        });
+        scanTextField(step.derivation, `${stepLoc}.derivation`, errors, {
+          checkUniversityTools: true,
+        });
+        if (step.motivation) {
+          scanTextField(step.motivation, `${stepLoc}.motivation`, errors, {
+            checkUniversityTools: true,
+          });
+        }
+        if (step.isDecisiveMove) {
+          if (!step.motivation || step.motivation.trim().length < 10) {
+            errors.push({
+              kind: "structure",
+              location: `${stepLoc}.motivation`,
+              message: "另解中标为“胜负手”的步骤必须附带具体的思考动机说明",
+            });
+          }
+        }
+        if (step.extensionNote && step.extensionNote.trim().length > 0) {
+          scanTextField(step.extensionNote, `${stepLoc}.extensionNote`, errors, {
+            checkUniversityTools: false,
+          });
+        }
+      });
+    }
+    if (alt.visualLinks) {
+      scanVisualLinks(alt.visualLinks, `${loc}.visualLinks`);
+    }
+  });
 
   if (hintCards.length < 3 || hintCards.length > 4) {
     errors.push({
@@ -201,5 +364,6 @@ export function validateProblemRedlines(
     warnings,
     decisiveMoveCount,
     isolatedExtensionCount,
+    alternativeSolutionCount: alternativeSolutions.length,
   };
 }

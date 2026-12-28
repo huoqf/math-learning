@@ -1,0 +1,362 @@
+/**
+ * @file src/math/gaokao2026Visuals.ts
+ * @description 2026 年全国一卷专属数形结合动态实验台纯数学计算层。
+ * 严禁引入 React / DOM / window / 全局 Store。
+ */
+
+export interface Point2D {
+  readonly x: number;
+  readonly y: number;
+}
+
+// ── Q6：f(x) = (x + 2) / (e^x + a) 最大值与切线放缩 ──
+
+export interface Q6Metrics {
+  readonly a: number;
+  readonly x0: number;
+  readonly fx0: number;
+  readonly fPrimeX0: number;
+  readonly expPlusA: number;
+  readonly lineY: number;
+  readonly verticalGap: number;
+  readonly maxPointX: number;
+  readonly maxVal: number;
+  readonly isTangentCritical: boolean;
+}
+
+export function calcQ6F(x: number, a: number): number {
+  const denom = Math.exp(x) + a;
+  if (denom <= 1e-6) return NaN;
+  return (x + 2) / denom;
+}
+
+export function calcQ6Metrics(a: number, x0: number): Q6Metrics {
+  const safeA = Math.max(0.2, a);
+  const expX0 = Math.exp(x0);
+  const expPlusA = expX0 + safeA;
+  const lineY = x0 + 2;
+  const fx0 = lineY / expPlusA;
+  const fPrimeX0 = (safeA - (x0 + 1) * expX0) / (expPlusA * expPlusA);
+  const verticalGap = expPlusA - lineY;
+
+  // 二分法求 g(x) = (x + 1) e^x = a (a > 0) 在 (-1, +∞) 上的唯一实根 x*
+  let lo = -1;
+  let hi = 4;
+  while ((hi + 1) * Math.exp(hi) < safeA && hi < 20) {
+    hi += 2;
+  }
+  for (let i = 0; i < 60; i += 1) {
+    const mid = (lo + hi) * 0.5;
+    if ((mid + 1) * Math.exp(mid) < safeA) lo = mid;
+    else hi = mid;
+  }
+  const maxPointX = (lo + hi) * 0.5;
+  const maxVal = calcQ6F(maxPointX, safeA);
+
+  return {
+    a: safeA,
+    x0,
+    fx0,
+    fPrimeX0,
+    expPlusA,
+    lineY,
+    verticalGap,
+    maxPointX,
+    maxVal,
+    isTangentCritical: Math.abs(safeA - 1) < 0.02,
+  };
+}
+
+// ── Q11：两两外切三圆 C1(-1,0), C2(1,0), C3(0,√3) 共割线与弦长和最值 ──
+
+export interface Q11CircleChord {
+  readonly id: "C1" | "C2" | "C3";
+  readonly cx: number;
+  readonly cy: number;
+  readonly dist: number;
+  readonly chordLen: number;
+  readonly intersects: boolean;
+  readonly p1: Point2D | null;
+  readonly p2: Point2D | null;
+}
+
+export interface Q11Metrics {
+  readonly k: number;
+  readonly b: number;
+  readonly circles: readonly Q11CircleChord[];
+  readonly allIntersect: boolean;
+  readonly sumChord: number;
+  readonly maxSumRef: number;
+  readonly isEqualChords: boolean;
+}
+
+export const Q11_MAX_SUM_REF = (2 * Math.sqrt(21)) / 3;
+
+export const Q11_CENTERS: readonly { id: "C1" | "C2" | "C3"; cx: number; cy: number }[] = [
+  { id: "C1", cx: -1, cy: 0 },
+  { id: "C2", cx: 1, cy: 0 },
+  { id: "C3", cx: 0, cy: Math.sqrt(3) },
+];
+
+export function calcQ11Metrics(k: number, b: number): Q11Metrics {
+  const denomSq = 1 + k * k;
+  const denom = Math.sqrt(denomSq);
+
+  const circles: Q11CircleChord[] = Q11_CENTERS.map(({ id, cx, cy }) => {
+    const signedDist = (k * cx - cy + b) / denom;
+    const dist = Math.abs(signedDist);
+    const intersects = dist < 1 - 1e-6;
+    if (!intersects) {
+      return {
+        id,
+        cx,
+        cy,
+        dist,
+        chordLen: 0,
+        intersects: false,
+        p1: null,
+        p2: null,
+      };
+    }
+
+    // 圆心到直线的垂足坐标
+    const fx = cx - (k * (k * cx - cy + b)) / denomSq;
+    const fy = cy + (k * cx - cy + b) / denomSq;
+    const half = Math.sqrt(Math.max(0, 1 - dist * dist));
+    const ux = 1 / denom;
+    const uy = k / denom;
+
+    return {
+      id,
+      cx,
+      cy,
+      dist,
+      chordLen: 2 * half,
+      intersects: true,
+      p1: { x: fx - half * ux, y: fy - half * uy },
+      p2: { x: fx + half * ux, y: fy + half * uy },
+    };
+  });
+
+  const allIntersect = circles.every((c) => c.intersects);
+  const sumChord = circles.reduce((acc, c) => acc + c.chordLen, 0);
+  const maxDiff = Math.max(
+    Math.abs(circles[0].chordLen - circles[1].chordLen),
+    Math.abs(circles[1].chordLen - circles[2].chordLen),
+    Math.abs(circles[0].chordLen - circles[2].chordLen),
+  );
+
+  return {
+    k,
+    b,
+    circles,
+    allIntersect,
+    sumChord,
+    maxSumRef: Q11_MAX_SUM_REF,
+    isEqualChords: allIntersect && maxDiff < 0.05,
+  };
+}
+
+// ── Q18：椭圆 x²/4 + y²/3 = 1，F(-1,0)，y = k(x+1) (k > 0) ──
+
+export interface Q18Metrics {
+  readonly k: number;
+  readonly P: Point2D;
+  readonly Q: Point2D;
+  readonly R: Point2D;
+  readonly F: Point2D;
+  readonly B: Point2D;
+  readonly kQR: number;
+  readonly slopeProduct: number;
+  readonly areaPFO: number;
+  readonly areaPQR: number;
+  readonly areaRatio: number;
+  readonly tanPQR: number;
+  readonly angleDeg: number;
+  readonly minTanRef: number;
+}
+
+export const Q18_MIN_TAN_REF = 4 * Math.sqrt(3);
+
+export function calcQ18Metrics(rawK: number): Q18Metrics {
+  const k = Math.max(0.25, rawK);
+  // (3 + 4k²)x² + 8k²x + 4k² - 12 = 0
+  const A = 3 + 4 * k * k;
+  const B = 8 * k * k;
+  const C = 4 * k * k - 12;
+  const disc = Math.max(0, B * B - 4 * A * C);
+  const sqrtDisc = Math.sqrt(disc);
+
+  const xP = (-B + sqrtDisc) / (2 * A);
+  const yP = k * (xP + 1);
+  const xQ = (-B - sqrtDisc) / (2 * A);
+  const yQ = k * (xQ + 1);
+  const R: Point2D = { x: -xP, y: -yP };
+
+  const kQR = -3 / (4 * k);
+  const slopeProduct = k * kQR;
+  // 直线 QR 与 x 轴交点 B(xB, 0): 0 - yQ = kQR * (xB - xQ)
+  const xB = xQ - yQ / kQR;
+
+  const areaPFO = 0.5 * yP;
+  const areaPQR = yP - yQ;
+  const areaRatio = areaPQR / Math.max(1e-6, areaPFO);
+  const tanPQR = 4 * k + 3 / k;
+  const angleDeg = (Math.atan(tanPQR) * 180) / Math.PI;
+
+  return {
+    k,
+    P: { x: xP, y: yP },
+    Q: { x: xQ, y: yQ },
+    R,
+    F: { x: -1, y: 0 },
+    B: { x: xB, y: 0 },
+    kQR,
+    slopeProduct,
+    areaPFO,
+    areaPQR,
+    areaRatio,
+    tanPQR,
+    angleDeg,
+    minTanRef: Q18_MIN_TAN_REF,
+  };
+}
+
+// ── Q19：步长集合 D(x0) = { d | f(x0 + d) > f(x0) } ──
+
+export interface IntervalSpec {
+  readonly left: number | null; // null 表示 -∞
+  readonly right: number | null; // null 表示 +∞
+  readonly leftClosed: boolean;
+  readonly rightClosed: boolean;
+}
+
+export interface Q19Metrics {
+  readonly x0: number;
+  readonly fnMode: 0 | 1; // 0: 第(1)问分段函数; 1: 第(2)问奇函数
+  readonly fx0: number;
+  readonly xIntervals: readonly IntervalSpec[];
+  readonly dIntervals: readonly IntervalSpec[];
+  readonly dFormulaText: string;
+  readonly includesZeroClosed: boolean;
+}
+
+export function evalQ19Fn(x: number, fnMode: 0 | 1): number {
+  if (x < 0) return Math.pow(2, x);
+  if (fnMode === 0) return 1 - x;
+  if (Math.abs(x) < 1e-9) return 0;
+  return -Math.pow(2, -x);
+}
+
+function fmtBound(v: number): string {
+  const rounded = Math.round(v * 100) / 100;
+  if (Number.isInteger(rounded)) return `${rounded}`;
+  return rounded.toFixed(2).replace(/\.?0+$/, "");
+}
+
+export function calcQ19Metrics(rawX0: number, rawMode: number): Q19Metrics {
+  const fnMode: 0 | 1 = rawMode >= 0.5 ? 1 : 0;
+  const x0 = rawX0;
+  const fx0 = evalQ19Fn(x0, fnMode);
+
+  if (fnMode === 0) {
+    if (x0 < 0) {
+      // f(x0) = 2^x0 ∈ (0, 1)
+      const rightX = 1 - fx0;
+      return {
+        x0,
+        fnMode,
+        fx0,
+        xIntervals: [
+          { left: x0, right: rightX, leftClosed: false, rightClosed: false },
+        ],
+        dIntervals: [
+          { left: 0, right: rightX - x0, leftClosed: false, rightClosed: false },
+        ],
+        dFormulaText: `(0, ${fmtBound(rightX - x0)})`,
+        includesZeroClosed: false,
+      };
+    }
+    if (fx0 > 0 && fx0 < 1) {
+      const leftX = Math.log2(fx0);
+      return {
+        x0,
+        fnMode,
+        fx0,
+        xIntervals: [
+          { left: leftX, right: x0, leftClosed: false, rightClosed: false },
+        ],
+        dIntervals: [
+          { left: leftX - x0, right: 0, leftClosed: false, rightClosed: false },
+        ],
+        dFormulaText: `(${fmtBound(leftX - x0)}, 0)`,
+        includesZeroClosed: false,
+      };
+    }
+    // fx0 >= 1 (x0 = 0) 或 fx0 <= 0 (x0 >= 1)
+    if (Math.abs(x0) < 1e-9) {
+      return {
+        x0: 0,
+        fnMode,
+        fx0: 1,
+        xIntervals: [],
+        dIntervals: [],
+        dFormulaText: "\\varnothing",
+        includesZeroClosed: false,
+      };
+    }
+    return {
+      x0,
+      fnMode,
+      fx0,
+      xIntervals: [
+        { left: null, right: x0, leftClosed: false, rightClosed: false },
+      ],
+      dIntervals: [
+        { left: null, right: 0, leftClosed: false, rightClosed: false },
+      ],
+      dFormulaText: "(-\\infty, 0)",
+      includesZeroClosed: false,
+    };
+  }
+
+  // fnMode === 1: 奇函数
+  if (x0 < -1e-6) {
+    return {
+      x0,
+      fnMode,
+      fx0,
+      xIntervals: [{ left: x0, right: 0, leftClosed: false, rightClosed: false }],
+      dIntervals: [{ left: 0, right: -x0, leftClosed: false, rightClosed: false }],
+      dFormulaText: `(0, ${fmtBound(-x0)})`,
+      includesZeroClosed: false,
+    };
+  }
+  if (x0 > 1e-6) {
+    return {
+      x0,
+      fnMode,
+      fx0,
+      xIntervals: [
+        { left: null, right: 0, leftClosed: false, rightClosed: true },
+        { left: x0, right: null, leftClosed: false, rightClosed: false },
+      ],
+      dIntervals: [
+        { left: null, right: -x0, leftClosed: false, rightClosed: true },
+        { left: 0, right: null, leftClosed: false, rightClosed: false },
+      ],
+      dFormulaText: `(-\\infty, ${fmtBound(-x0)}]\\cup(0, +\\infty)`,
+      includesZeroClosed: true,
+    };
+  }
+  // x0 = 0
+  return {
+    x0: 0,
+    fnMode,
+    fx0: 0,
+    xIntervals: [{ left: null, right: 0, leftClosed: false, rightClosed: false }],
+    dIntervals: [{ left: null, right: 0, leftClosed: false, rightClosed: false }],
+    dFormulaText: "(-\\infty, 0)",
+    includesZeroClosed: false,
+  };
+}

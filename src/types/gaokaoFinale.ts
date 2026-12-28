@@ -14,7 +14,10 @@ export type MathTopic =
   | "trigonometry-vector"
   | "new-definition";
 
-export type FinaleQuestionCategory = "free-response" | "objective-finale";
+export type FinaleQuestionCategory =
+  | "free-response"
+  | "objective-finale"
+  | "objective-regular";
 
 export type PaperSeries = "paper-1" | "paper-2";
 
@@ -147,10 +150,46 @@ export interface CoachScript {
   readonly variantQuestion: string;
 }
 
+export type AlternativeSolutionSuitability =
+  | "objective-fast"
+  | "free-response-rigorous"
+  | "all";
+
+export interface VisualLabLink {
+  readonly route: string;
+  readonly label: string;
+  /** 结合本题的数形结合观看与参数调节指引 */
+  readonly usageTip: string;
+  /** true 表示本题专属定制真题动态动画，false/省略表示复用站内通用数学实验台 */
+  readonly isDedicatedAnimation?: boolean;
+}
+
+export interface AlternativeSolution {
+  readonly id: string;
+  readonly title: string;
+  readonly perspective: string;
+  readonly suitableFor: AlternativeSolutionSuitability;
+  readonly timeSavingNote?: string;
+  readonly keyIdea: string;
+  /** 本解法专属的「剥洋葱」拆解 */
+  readonly onion?: OnionDeconstruction;
+  /** 本解法专属的「条件翻译表」 */
+  readonly conditionTable?: readonly ConditionTranslationRow[];
+  /** 本解法专属的分步逻辑骨架与胜负手 */
+  readonly logicSteps?: readonly LogicSkeletonStep[];
+  readonly derivation: string;
+  /** 本解法绑定的数形结合动画/站内实验台链接 */
+  readonly visualLinks?: readonly VisualLabLink[];
+  readonly prosAndCons: string;
+}
+
 export interface FinaleDeconstruction {
+  readonly primaryMethodLabel?: string;
+  readonly visualLinks?: readonly VisualLabLink[];
   readonly onion: OnionDeconstruction;
   readonly conditionTable: readonly ConditionTranslationRow[];
   readonly logicSteps: readonly LogicSkeletonStep[];
+  readonly alternativeSolutions?: readonly AlternativeSolution[];
   readonly hintCards: readonly SocraticHintCard[];
   readonly microVariant: MicroVariantItem;
 }
@@ -188,6 +227,7 @@ export interface PdfArchiveItem {
   readonly paper: string;
   readonly paperSeries: PaperSeries;
   readonly materialRole: FinaleMaterialRole;
+  readonly coverageScope?: "full-paper" | "finale-subset";
   readonly status: "partial" | "pending" | "complete";
   readonly ingestedProblemIds: readonly string[];
   readonly note: string;

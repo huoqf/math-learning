@@ -38,6 +38,25 @@ export const PROBLEM_2026_QG1_MATH_19: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 15–18 页的 3 处排版笔误：① 第 (2) 问 $x_1>0$ 时 $D(x_1)=(-\\infty,-x_1]\\cup(0,+\\infty)$，原 PDF 漏含端点 $-x_1$（因 $f(0)=0>-2^{-x_1}=f(x_1)$）；② 第 (3)(i) 问误写 $D(\\frac{x_0}{2})>D(x_0)$，实为 $f(\\frac{x_0}{2})>f(x_0)$；③ 第 (3)(ii) 问末段误写 $D(-(x_6-x_5))\\subseteq f(x_5)$，实为 $D(-(x_6-x_5))\\subseteq D(x_5)$。已与《参考答案及评分建议》双源交叉复核，第 (2) 问闭端点 $-x_1$ 勘误与采分点（4 分 + 5 分 + 4 分 + 4 分）完全吻合。",
   deconstruction: {
+    primaryMethodLabel: "代数不等式 + 反证桥接通法",
+    visualLinks: [
+      {
+        route: "/gaokao-finale-visual?id=2026-qg1-math-19",
+        label: "Q19 步长集合 D(x0) 动态动画",
+        usageTip: "分别切换「分段函数验证」「奇函数负半轴」「奇函数闭端点」，拖动 $x_0$ 用水平虚线一眼读出 $D(x_0)$ 与闭端点 $(0,0)$！",
+        isDedicatedAnimation: true,
+      },
+      {
+        route: "/function-parity",
+        label: "函数奇偶性实验室",
+        usageTip: "直观复习奇函数由负半轴 $2^x$ 对称延拓出正半轴 $-2^{-x}$ 的图像特征。",
+      },
+      {
+        route: "/transform",
+        label: "函数图像平移变换实验室",
+        usageTip: "理解把 $x$ 集合减去 $x_0$ 平移成步长集合 $D(x_0)$ 的几何含义。",
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -121,6 +140,144 @@ export const PROBLEM_2026_QG1_MATH_19: FinaleProblem = {
           "只要证明了正半轴上所有函数值都满足 $f(x)\\le 0$，对任意 $0<x_5<x_6$，就可以挑负点 $y=-(x_6-x_5)<0$ 作为跳板：因为 $f(x_5)\\le 0<f(y)<1\\le f(0)$，所以跳步 $x_6-x_5\\in D(y)\\subseteq D(x_5)$，一行直接推出 $f(x_6)>f(x_5)$！",
         derivation:
           "**第一步**：证 $\\forall x\\in(0,1),\\,f(x)\\le 0$。假设存在 $x_1\\in(0,1)$ 使 $f(x_1)>0$，则 $0<f(x_1)<f(0)$。因 $x<0$ 时 $2^x$ 值域为 $(0,1)$，存在 $x_2<0$ 使 $f(x_2)=2^{x_2}<f(x_1)$，由 ① 得 $D(x_1)\\subseteq D(x_2)$。又 $f(x_1+(-x_1))=f(0)>f(x_1)$，故 $-x_1\\in D(x_1)\\subseteq D(x_2)$，从而 $f(x_2-x_1)>f(x_2)$。但 $x_2-x_1<x_2<0$ 与 $2^x$ 递增矛盾！\n**第二步**：证 $\\forall x\\in(0,+\\infty),\\,f(x)\\le 0$。假设存在 $x_3\\in[1,+\\infty)$ 使 $f(x_3)>0$。取 $x_4<0$ 使 $0<f(x_4)<f(x_3)$，则 $d=x_3-x_4>1$ 满足 $d\\in D(x_4)$。任取 $t\\in(0,1)$，令 $s=t-d=x_4+(t-x_3)<x_4<0$，故 $f(s)<f(x_4)$，从而 $d\\in D(x_4)\\subseteq D(s)$，即 $f(t)=f(s+d)>f(s)>0$，与第一步矛盾！故 $\\forall x>0,\\,f(x)\\le 0$。\n**第三步**：证单调递增。任取 $0<x_5<x_6$，记 $d=x_6-x_5>0$。取负点 $y=-d<0$，则 $f(x_5)\\le 0<2^{-d}=f(y)<1\\le f(0)$。由 $f(y+d)=f(0)>f(y)$ 得 $d\\in D(y)$；由 $f(x_5)<f(y)$ 及 ① 得 $D(y)\\subseteq D(x_5)$。故 $d\\in D(x_5)$，即 $f(x_6)=f(x_5+d)>f(x_5)$。所以 $f(x)$ 在 $(0,+\\infty)$ 单调递增。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-1",
+        title: "函数图像水平平移直观读解法（针对第 (1)(2) 问）",
+        perspective: "数形结合图像平移",
+        suitableFor: "all",
+        timeSavingNote: "画出分段草图后一眼读出 $D(x_0)$，彻底避免第 (2) 问漏写闭端点 $-x_0$。",
+        keyIdea: "将 $d\\in D(x_0)$ 翻译为：从点 $(x_0,f(x_0))$ 出发沿水平方向移动 $d$ 后，函数图像严格落在该水平线上方。",
+        derivation:
+          "在第 (2) 问中，奇函数草图分为三部分：负半轴严格递增且取值于 $(0,1)$，原点 $(0,0)$，正半轴严格递增且取值于 $(-1,0)$。\n- 当 $x_0<0$ 时，过 $(x_0,f(x_0))$ 作水平线 $y=f(x_0)\\in(0,1)$，图像位于该线上方的横坐标恰为 $(x_0,0)$，减去 $x_0$ 得步长集合 $D(x_0)=(0,-x_0)$；\n- 当 $x_0>0$ 时，水平线 $y=f(x_0)\\in(-1,0)$ 位于 $x$ 轴下方，图像位于该线上方的横坐标恰为 $(-\\infty,0]\\cup(x_0,+\\infty)$（包含原点 $(0,0)$！），减去 $x_0$ 立得 $D(x_0)=(-\\infty,-x_0]\\cup(0,+\\infty)$。\n据此再对比 $x_1,x_2$ 位置关系，集合包含关系一目了然。",
+        prosAndCons:
+          "优势是极大降低新定义符号的理解负荷，能用几何直观自检开闭端点；边界是大题解答仍需写明单调性与端点值比较作为文字依据。",
+        onion: {
+          baseModels: [
+            {
+              name: "水平截线读集合与图像平移",
+              textbookModule: "必修第一册 · 第三章 函数图像与性质",
+              coreIdea: "$f(x_0+d)>f(x_0)$ 几何上就是“横坐标区间位于水平线 $y=f(x_0)$ 上方的部分，再整体左移 $x_0$”。",
+              relatedRoute: "/transform",
+              relatedRouteLabel: "打开函数图像平移实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（新定义不等式 → 水平截线高亮区）：一眼看清哪些点高于水平基准线，连原点 $(0,0)$ 的闭端点都不会漏！",
+          ],
+          disguises: [
+            "抽象符号障眼法：直接写分段不等式很容易把 $x_0>0$ 时的闭端点 $-x_0$ 漏写成开区间。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "求奇函数下的 $D(x_0)$",
+            triggeredModel: "先画分段草图再画水平线 $y=f(x_0)$",
+            hiddenTrap: "当 $x_0>0$ 时水平线在 $x$ 轴下方，原点 $(0,0)$ 严格高于它！",
+            firstAction: "标出高于基准线的横坐标区间，再统一减去 $x_0$。",
+          },
+          {
+            signal: "对比 $D(x_2)\\subseteq D(x_1)$",
+            triggeredModel: "图形包含直观检查",
+            hiddenTrap: "记得将负半轴与正半轴值域分离开分别验证。",
+            firstAction: "核对 $x_1\\le x_2<0$、$0<x_1\\le x_2$、$x_2<0<x_1$ 三幅图。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt1-step-1",
+            title: "画出奇函数草图并用水平线锁定高于基准的 $x$ 集合",
+            scorePoint: "数形结合",
+            isDecisiveMove: true,
+            motivation: "用水平线切曲线的画面瞬间破除 $D(x_0)$ 抽象恐惧，同时把原点闭端点 $(0,0)$ 照得清清楚楚。",
+            derivation:
+              "奇函数在 $(-\\infty,0)$ 上为 $2^x\\in(0,1)$，原点 $(0,0)$，在 $(0,+\\infty)$ 上为 $-2^{-x}\\in(-1,0)$。若 $x_0<0$，高于 $y=f(x_0)$ 的横坐标为 $(x_0,0)$；若 $x_0>0$，高于 $y=f(x_0)$ 的横坐标为 $(-\\infty,0]\\cup(x_0,+\\infty)$。",
+          },
+          {
+            id: "alt1-step-2",
+            title: "整体平移 $-x_0$ 读出步长集合并验证包含关系",
+            scorePoint: "平移收尾",
+            derivation:
+              "各区间端点减去 $x_0$ 得：$x_0<0$ 时 $D(x_0)=(0,-x_0)$；$x_0>0$ 时 $D(x_0)=(-\\infty,-x_0]\\cup(0,+\\infty)$。据此逐一核对三种位置关系均有 $D(x_2)\\subseteq D(x_1)$。",
+          },
+        ],
+        visualLinks: [
+          {
+            route: "/gaokao-finale-visual?id=2026-qg1-math-19",
+            label: "Q19 步长集合 D(x0) 动态动画",
+            usageTip: "切到「奇函数闭端点」，亲眼看原点 $(0,0)$ 严格高于 $y=f(1)=-\\frac{1}{2}$！",
+            isDedicatedAnimation: true,
+          },
+        ],
+      },
+      {
+        id: "alt-2",
+        title: "固定负锚点 $-1$ 桥接证法（针对第 (3)(ii) 问）",
+        perspective: "定锚点构造与单调传递",
+        suitableFor: "free-response-rigorous",
+        keyIdea: "证完正半轴 $f(x)\\le 0$ 后，不依赖 $f(0)\\ge 1$，直接借已知负半轴上的锚点 $-1$ 完成桥接。",
+        derivation:
+          "任取 $0<x<y$，记 $d=y-x>0$。构造负半轴锚点 $t=-d-1<-1<0$。因为 $t<0$，所以 $f(t)=2^t>0\\ge f(x)$，由条件 ① 得 $D(t)\\subseteq D(x)$。\n另一方面，因 $t<-1<0$ 且 $f(x)=2^x$ 在 $(-\\infty,0)$ 上严格递增，故 $f(t+d)=f(-1)=\\frac{1}{2}>f(t)$，即 $d\\in D(t)$。\n因此 $d\\in D(x)$，即 $f(y)=f(x+d)>f(x)$。从而 $f(x)$ 在 $(0,+\\infty)$ 上单调递增。",
+        prosAndCons:
+          "优势是不必使用第 (3)(i) 问的结论 $f(0)\\ge 1$，只靠已知的 $f(-1)=\\frac{1}{2}$ 就独立闭环；边界是两套锚点构造（$y=-d$ 撞 $0$ 与 $t=-d-1$ 撞 $-1$）思路同源，考场任选顺手的一种即可。",
+        onion: {
+          baseModels: [
+            {
+              name: "负半轴已知单调区间 $2^x$ 的定锚点桥接",
+              textbookModule: "必修第一册 · 指数函数与抽象函数推理",
+              coreIdea: "把正半轴上未知高度的步长 $d=y-x$ 搬运到已知递增的负半轴 $[-d-1,-1]$ 上验证。",
+              relatedRoute: "/gaokao-new-definition",
+              relatedRouteLabel: "打开高考新定义压轴实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（固定终点 $-1$ → 起点 $t=-d-1$）：保证 $t<t+d=-1<0$ 全程落在已知解析式 $2^x$ 定义域内！",
+          ],
+          disguises: [
+            "依赖链心理：很多同学以为 (3)(ii) 必须用 (3)(i) 的 $f(0)\\ge 1$，其实只要终点落在任意负常数（如 $-1$）处就能独立收尾！",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "已知正半轴 $f(x)\\le 0$，任取 $0<x<y$",
+            triggeredModel: "设步长 $d=y-x>0$ 并迁往负半轴",
+            hiddenTrap: "必须确保锚点起点 $t$ 与终点 $t+d$ 均严格小于 $0$。",
+            firstAction: "令 $t+d=-1$ 反解出 $t=-d-1<-1<0$。",
+          },
+          {
+            signal: "条件 ①：$f(x)\\le 0<f(t)\\implies D(t)\\subseteq D(x)$",
+            triggeredModel: "步长迁移推出 $f(y)>f(x)$",
+            hiddenTrap: "检查 $f(t)=2^t>0$ 恒正，故严格大于正半轴任意 $f(x)\\le 0$。",
+            firstAction: "先证 $d\\in D(t)$，再迁移得 $d\\in D(x)$。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt2-step-1",
+            title: "构造负半轴定锚点 $t=-d-1$ 建立包含链",
+            scorePoint: "独立锚点",
+            isDecisiveMove: true,
+            motivation: "不借用未知的 $f(0)$，直接让跳步终点落在已知点 $-1$ 处，全程使用 $2^x$ 严格递增完成闭环。",
+            derivation:
+              "任取 $0<x<y$，记 $d=y-x>0$。构造 $t=-d-1<-1<0$。因 $t<0$ 有 $f(t)=2^t>0\\ge f(x)$，由条件 ① 得 $D(t)\\subseteq D(x)$。",
+          },
+          {
+            id: "alt2-step-2",
+            title: "利用 $2^x$ 递增完成步长迁移",
+            scorePoint: "证明收尾",
+            derivation:
+              "因为 $t<-1<0$ 且 $2^x$ 在 $(-\\infty,0)$ 上严格递增，故 $f(t+d)=f(-1)=\\frac{1}{2}>f(t)$，即 $d\\in D(t)$。由 $D(t)\\subseteq D(x)$ 得 $d\\in D(x)$，即 $f(y)=f(x+d)>f(x)$，故 $f(x)$ 在 $(0,+\\infty)$ 递增。",
+          },
+        ],
+        visualLinks: [
+          {
+            route: "/gaokao-new-definition",
+            label: "高考新定义压轴实验室",
+            usageTip: "类比新定义压轴题中“利用已知半轴单调性向未知半轴搬运关系”的通用策略。",
+          },
+        ],
       },
     ],
     hintCards: [

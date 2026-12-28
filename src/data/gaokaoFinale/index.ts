@@ -1,6 +1,6 @@
 /**
  * @file src/data/gaokaoFinale/index.ts
- * @description 已录入高考压轴题注册表（50 道：26 解答大题 + 24 选填小压轴）与 高考真题/ 目录 8 份 PDF 卷库进度索引。
+ * @description 已录入高考真题注册表（63 道：28 解答大题 + 24 选填小压轴 + 11 选填基础/中档）与 高考真题/ 目录 8 份 PDF 卷库进度索引。
  * @note 2026 卷复核页码约定：“第 1-1/1-2、2-1/2-2 页”指《核心卷》试题卷第 1/2 套页标，“P001–P021”指配套答案册页码。
  */
 
@@ -41,9 +41,22 @@ import { PROBLEM_2025_QG2_MATH_14 } from "@/data/gaokaoFinale/2025-qg2-math-14";
 import { PROBLEM_2025_QG2_MATH_17 } from "@/data/gaokaoFinale/2025-qg2-math-17";
 import { PROBLEM_2025_QG2_MATH_18 } from "@/data/gaokaoFinale/2025-qg2-math-18";
 import { PROBLEM_2025_QG2_MATH_19 } from "@/data/gaokaoFinale/2025-qg2-math-19";
+import { PROBLEM_2026_QG1_MATH_01 } from "@/data/gaokaoFinale/2026-qg1-math-01";
+import { PROBLEM_2026_QG1_MATH_02 } from "@/data/gaokaoFinale/2026-qg1-math-02";
+import { PROBLEM_2026_QG1_MATH_03 } from "@/data/gaokaoFinale/2026-qg1-math-03";
+import { PROBLEM_2026_QG1_MATH_04 } from "@/data/gaokaoFinale/2026-qg1-math-04";
+import { PROBLEM_2026_QG1_MATH_05 } from "@/data/gaokaoFinale/2026-qg1-math-05";
+import { PROBLEM_2026_QG1_MATH_06 } from "@/data/gaokaoFinale/2026-qg1-math-06";
+import { PROBLEM_2026_QG1_MATH_07 } from "@/data/gaokaoFinale/2026-qg1-math-07";
 import { PROBLEM_2026_QG1_MATH_08 } from "@/data/gaokaoFinale/2026-qg1-math-08";
+import { PROBLEM_2026_QG1_MATH_09 } from "@/data/gaokaoFinale/2026-qg1-math-09";
+import { PROBLEM_2026_QG1_MATH_10 } from "@/data/gaokaoFinale/2026-qg1-math-10";
 import { PROBLEM_2026_QG1_MATH_11 } from "@/data/gaokaoFinale/2026-qg1-math-11";
+import { PROBLEM_2026_QG1_MATH_12 } from "@/data/gaokaoFinale/2026-qg1-math-12";
+import { PROBLEM_2026_QG1_MATH_13 } from "@/data/gaokaoFinale/2026-qg1-math-13";
 import { PROBLEM_2026_QG1_MATH_14 } from "@/data/gaokaoFinale/2026-qg1-math-14";
+import { PROBLEM_2026_QG1_MATH_15 } from "@/data/gaokaoFinale/2026-qg1-math-15";
+import { PROBLEM_2026_QG1_MATH_16 } from "@/data/gaokaoFinale/2026-qg1-math-16";
 import { PROBLEM_2026_QG1_MATH_17 } from "@/data/gaokaoFinale/2026-qg1-math-17";
 import { PROBLEM_2026_QG1_MATH_18 } from "@/data/gaokaoFinale/2026-qg1-math-18";
 import { PROBLEM_2026_QG1_MATH_19 } from "@/data/gaokaoFinale/2026-qg1-math-19";
@@ -83,9 +96,22 @@ function withArchiveMeta(item: RawPdfArchiveItem): PdfArchiveItem {
 }
 
 export const FINALE_PROBLEMS: readonly FinaleProblem[] = [
+  PROBLEM_2026_QG1_MATH_01,
+  PROBLEM_2026_QG1_MATH_02,
+  PROBLEM_2026_QG1_MATH_03,
+  PROBLEM_2026_QG1_MATH_04,
+  PROBLEM_2026_QG1_MATH_05,
+  PROBLEM_2026_QG1_MATH_06,
+  PROBLEM_2026_QG1_MATH_07,
   PROBLEM_2026_QG1_MATH_08,
+  PROBLEM_2026_QG1_MATH_09,
+  PROBLEM_2026_QG1_MATH_10,
   PROBLEM_2026_QG1_MATH_11,
+  PROBLEM_2026_QG1_MATH_12,
+  PROBLEM_2026_QG1_MATH_13,
   PROBLEM_2026_QG1_MATH_14,
+  PROBLEM_2026_QG1_MATH_15,
+  PROBLEM_2026_QG1_MATH_16,
   PROBLEM_2026_QG1_MATH_17,
   PROBLEM_2026_QG1_MATH_18,
   PROBLEM_2026_QG1_MATH_19,
@@ -145,21 +171,36 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = (
       filename: "2026-全国一卷-数学-真题及答案.pdf",
       year: 2026,
       paper: "全国一卷",
+      coverageScope: "full-paper",
       status: "complete",
       ingestedProblemIds: [
+        "2026-qg1-math-01",
+        "2026-qg1-math-02",
+        "2026-qg1-math-03",
+        "2026-qg1-math-04",
+        "2026-qg1-math-05",
+        "2026-qg1-math-06",
+        "2026-qg1-math-07",
         "2026-qg1-math-08",
+        "2026-qg1-math-09",
+        "2026-qg1-math-10",
         "2026-qg1-math-11",
+        "2026-qg1-math-12",
+        "2026-qg1-math-13",
         "2026-qg1-math-14",
+        "2026-qg1-math-15",
+        "2026-qg1-math-16",
         "2026-qg1-math-17",
         "2026-qg1-math-18",
         "2026-qg1-math-19",
       ],
-      note: "压轴选录完成：选填小压轴 Q8/Q11/Q14 + 解答大题 Q17/Q18/Q19（已与《参考答案及评分建议》及正式出版真题册《核心卷》三源交叉复核，题干、答案与采分点全部吻合）",
+      note: "全卷 19 题已完备录入：选填基础/中档 11 题 + 选填小压轴 3 题 + 解答大题 5 题（已与《参考答案及评分建议》及正式出版真题册《核心卷》三源交叉复核，全卷配齐高中课标内「一题多解」对比）",
     },
     {
       filename: "2026-全国二卷-数学-真题及答案.pdf",
       year: 2026,
       paper: "全国二卷",
+      coverageScope: "finale-subset",
       status: "complete",
       ingestedProblemIds: [
         "2026-qg2-math-08",
@@ -176,6 +217,7 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = (
       filename: "2025-全国一卷-数学-真题及答案.pdf",
       year: 2025,
       paper: "全国一卷",
+      coverageScope: "finale-subset",
       status: "complete",
       ingestedProblemIds: [
         "2025-qg1-math-08",
@@ -191,6 +233,7 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = (
       filename: "2025-全国二卷-数学-真题及答案.pdf",
       year: 2025,
       paper: "全国二卷",
+      coverageScope: "finale-subset",
       status: "complete",
       ingestedProblemIds: [
         "2025-qg2-math-10",
@@ -206,6 +249,7 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = (
       filename: "2024-新课标I卷-数学-真题及答案.pdf",
       year: 2024,
       paper: "新课标I卷",
+      coverageScope: "finale-subset",
       status: "complete",
       ingestedProblemIds: [
         "2024-xkb1-math-08",
@@ -221,6 +265,7 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = (
       filename: "2024-新课标II卷-数学-真题及答案.pdf",
       year: 2024,
       paper: "新课标II卷",
+      coverageScope: "finale-subset",
       status: "complete",
       ingestedProblemIds: [
         "2024-xkb2-math-08",
@@ -236,6 +281,7 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = (
       filename: "2023-新课标I卷-数学-真题及答案.pdf",
       year: 2023,
       paper: "新课标I卷",
+      coverageScope: "finale-subset",
       status: "complete",
       ingestedProblemIds: [
         "2023-xkb1-math-11",
@@ -252,6 +298,7 @@ export const PDF_ARCHIVE_CATALOG: readonly PdfArchiveItem[] = (
       filename: "2023-新课标II卷-数学-真题及答案.pdf",
       year: 2023,
       paper: "新课标II卷",
+      coverageScope: "finale-subset",
       status: "complete",
       ingestedProblemIds: [
         "2023-xkb2-math-11",

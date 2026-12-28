@@ -33,6 +33,30 @@ export const PROBLEM_2026_QG1_MATH_11: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 7 页选项 C 的 1 处排版笔误：原式 $28u^2-24u^2+5=0$ 实为 $28u^2-24u+5=0$（因式分解为 $(2u-1)(14u-5)=0$，解得 $u=\\frac{1}{2}$ 或 $\\frac{5}{14}$）。选项 D 主步骤改为高中课标内的三角换元与辅助角公式证明。已与《参考答案及评分建议》交叉复核确认选 BCD（注：另份重排版《数学一卷》将选项 C 误印为 $s_1+s_2+s_3=1$，由 $s_1+s_2+s_3>2\\sqrt{2\\sqrt{3}-3}>1$ 可证该版为排版笔误，原题为 $3$）。",
   deconstruction: {
+    primaryMethodLabel: "距离公式 + 三角辅助角通法",
+    visualLinks: [
+      {
+        route: "/gaokao-finale-visual?id=2026-qg1-math-11",
+        label: "Q11 三圆共割线与弦长和动态动画",
+        usageTip: "一键切换「内公切线反例」「等边中位线」「弦长和等于三」「弦长和最大值」四个临界预设，四个选项一屏眼见为实！",
+        isDedicatedAnimation: true,
+      },
+      {
+        route: "/circle-circle",
+        label: "圆与圆位置关系实验室",
+        usageTip: "将两圆调到外切临界状态，直观观察内公切线方向不可能同时割开两圆。",
+      },
+      {
+        route: "/line-circle",
+        label: "直线与圆实验室",
+        usageTip: "拖动直线观察垂径定理弦长 $s=2\\sqrt{r^2-d^2}$ 随圆心距 $d$ 的变化。",
+      },
+      {
+        route: "/trig-formulas",
+        label: "三角恒等变换实验室",
+        usageTip: "体验辅助角公式 $A\\sin\\theta+B\\cos\\theta$ 的最大值 $\\sqrt{A^2+B^2}$。",
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -108,6 +132,158 @@ export const PROBLEM_2026_QG1_MATH_11: FinaleProblem = {
           "取 $b=0$，令 $u=\\frac{1}{\\sqrt{1+k^2}}\\in(0,1]$。此时 $d_1=d_2=|k|u=\\sqrt{1-u^2}<1$，$d_3=\\sqrt{3}u<1\\implies 0<u<\\frac{1}{\\sqrt{3}}$。于是\n$s_1=s_2=2\\sqrt{1-d_1^2}=2u,\\qquad s_3=2\\sqrt{1-3u^2},$\n故 $S=s_1+s_2+s_3=4u+2\\sqrt{1-3u^2}$。\n**选项 C**：令 $4u+2\\sqrt{1-3u^2}=3$，移项平方得 $4(1-3u^2)=(3-4u)^2$，整理为 $28u^2-24u+5=0$，即 $(2u-1)(14u-5)=0$，解得 $u=\\frac{1}{2}$ 或 $u=\\frac{5}{14}$。两者均满足 $0<u<\\frac{1}{\\sqrt{3}}\\approx 0.577$ 且 $4u<3$，分别对应 $k=\\pm\\sqrt{3}$ 与 $k=\\pm\\frac{\\sqrt{171}}{5}$，仅 $b=0$ 时就已有 $4>3$ 条直线！故 C 正确。\n**选项 D**：设 $u=\\frac{1}{\\sqrt{3}}\\sin\\theta\\,(\\theta\\in(0,\\frac{\\pi}{2}))$，则 $\\sqrt{1-3u^2}=\\cos\\theta$，于是\n$S=\\frac{4}{\\sqrt{3}}\\sin\\theta+2\\cos\\theta\\le\\sqrt{\\left(\\frac{4}{\\sqrt{3}}\\right)^2+2^2}=\\sqrt{\\frac{28}{3}}=\\frac{2\\sqrt{21}}{3},$\n当且仅当 $\\tan\\theta=\\frac{2}{\\sqrt{3}}$（即 $u=\\frac{2}{\\sqrt{21}}\\in(0,\\frac{1}{\\sqrt{3}})$）时取等号。故 D 正确。综上选 BCD。",
         extensionNote:
           "选填题验证选项 D 最大值时，也可以直接利用柯西不等式：$(4u+2\\sqrt{1-3u^2})^2\\le\\left(\\frac{16}{3}+4\\right)(3u^2+1-3u^2)=\\frac{28}{3}$，立得 $\\frac{2\\sqrt{21}}{3}$。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-1",
+        title: "内公切线与中位线几何直观秒杀 A/B",
+        perspective: "圆的公切线与等边三角形几何",
+        suitableFor: "objective-fast",
+        timeSavingNote: "约 15 秒无代数运算秒判 A 错、B 对，省下联立距离不等式的时间。",
+        keyIdea: "两两外切的三圆，三条内公切线方向不可能有共割线；三圆心等边三角形的等距直线恰好是三条中位线。",
+        derivation:
+          "**判断 A**：三圆心 $(-1,0),(1,0),(0,\\sqrt{3})$ 构成边长为 $2$ 的等边三角形，半径均为 $1$，三圆两两外切。任取其中两圆的一条内公切线（如垂直于 $C_1C_3$ 的直线），其方向垂直于两圆连心线。将此方向直线平移，它在两圆之间的“垂直间距”恒等于两圆心距 $2$（等于两倍半径），故任何与它平行的直线都不可能同时与 $C_1,C_3$ 各有两个交点！因此斜率 $k=-\\frac{1}{\\sqrt{3}}$（以及 $k=\\frac{1}{\\sqrt{3}}$）无解，A 错误。\n**判断 B**：因为三圆半径相同，$s_1=s_2=s_3\\iff$ 直线到三顶点等距。平面内到三角形三个顶点距离相等的直线，只能是把“一顶点在一侧、另两顶点在另一侧”分开的三条中位线（每条中位线到各顶点距离均为高的一半 $\\frac{\\sqrt{3}}{2}<1$，确实与三圆均相交），共 $3$ 条，B 正确。",
+        prosAndCons:
+          "优势是几何图像极其通透、选填抢时间效果显著；边界是涉及具体弦长数值（C/D 项）仍须回归代数距离公式计算。",
+        onion: {
+          baseModels: [
+            {
+              name: "两外切圆内公切线的间距阻隔",
+              textbookModule: "选择性必修第一册 · 第二章 圆与圆的位置关系",
+              coreIdea: "平行于内公切线的任何直线，不可能同时穿过两个外切圆。",
+              relatedRoute: "/circle-circle",
+              relatedRouteLabel: "打开圆与圆实验室",
+            },
+            {
+              name: "等边三角形三顶点等距直线 = 三条中位线",
+              textbookModule: "平面几何对称性",
+              coreIdea: "三个顶点不可能全在直线同侧（否则不共线），只能一二分离，即三条中位线。",
+              relatedRoute: "/line-circle",
+              relatedRouteLabel: "打开直线与圆实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（等半径 → 弦长相等 $\\iff$ 圆心等距）：把几何弦长问题翻译成三角形中位线计数。",
+          ],
+          disguises: [
+            "代数复杂化：若一上来写三个绝对值不等式，A、B 两项会浪费大量时间，其实画图 $15$ 秒即破。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "三圆两两外切，问 $k$ 能否取任意实数",
+            triggeredModel: "内公切线斜率方向反例",
+            hiddenTrap: "三个圆有 $3$ 对外切关系，对应 $3$ 个无解斜率 $k=\\pm\\frac{1}{\\sqrt{3}}$ 与竖直斜率。",
+            firstAction: "取垂直于连心线 $C_1C_3$ 的方向验证无共割线。",
+          },
+          {
+            signal: "半径均为 $1$，问 $s_1=s_2=s_3$ 的条数",
+            triggeredModel: "等边三角形三条中位线",
+            hiddenTrap: "记得确认中位线到各圆心距离为 $\\frac{\\sqrt{3}}{2}<1$。",
+            firstAction: "数出三条中位线确认 B 正确。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt1-step-1",
+            title: "用内公切线平行线阻隔否定选项 A",
+            scorePoint: "几何秒杀 A",
+            isDecisiveMove: true,
+            motivation: "外切两圆夹着一条内公切线，任何与之平行的直线都只能切或离至少一圆。",
+            derivation:
+              "三圆心 $(-1,0),(1,0),(0,\\sqrt{3})$ 构成边长 $2$ 的等边三角形，半径均为 $1$，故两两外切。沿垂直于连心线 $C_1C_3$ 的方向（$k=-\\frac{1}{\\sqrt{3}}$）平移直线，两圆投影区间刚好相接于一点，不存在同时与 $C_1,C_3$ 各交于两点的割线。故 A 错误。",
+          },
+          {
+            id: "alt1-step-2",
+            title: "用三角形中位线对称性确认选项 B",
+            scorePoint: "几何秒杀 B",
+            derivation:
+              "因三圆半径相同，$s_1=s_2=s_3\\iff$ 直线到三顶点等距。将一顶点分在一侧、另两顶点分在另一侧恰得 $3$ 条中位线，每条到三顶点距离均为 $\\frac{\\sqrt{3}}{2}<1$。故 B 正确。",
+          },
+        ],
+        visualLinks: [
+          {
+            route: "/gaokao-finale-visual?id=2026-qg1-math-11",
+            label: "Q11 三圆共割线与弦长和动态动画",
+            usageTip: "点击「内公切线反例」与「等边中位线」，亲眼验证 A 错 B 对。",
+            isDedicatedAnimation: true,
+          },
+        ],
+      },
+      {
+        id: "alt-2",
+        title: "根式换元 $t=\\sqrt{k^2-2}$ 与导数通法（攻破 C/D）",
+        perspective: "代数换元与导数求最值",
+        suitableFor: "all",
+        timeSavingNote: "无需想到三角换元技巧，完全按常规导数单调性流程稳妥求解。",
+        keyIdea: "在 $b=0$ 时直接用 $d_3<1$ 得 $k^2>2$，设 $t=\\sqrt{k^2-2}>0$ 化去分子根号。",
+        derivation:
+          "当 $b=0$ 时，$d_1=d_2=\\frac{|k|}{\\sqrt{k^2+1}},\\,d_3=\\frac{\\sqrt{3}}{\\sqrt{k^2+1}}$。由 $d_3<1$ 得 $k^2>2$，此时\n$S=s_1+s_2+s_3=\\frac{4+2\\sqrt{k^2-2}}{\\sqrt{k^2+1}}.$\n令 $t=\\sqrt{k^2-2}>0$，则 $k^2=t^2+2$，代入得\n$S=\\frac{4+2t}{\\sqrt{t^2+3}}=2\\sqrt{\\frac{t^2+4t+4}{t^2+3}}=2\\sqrt{1+\\frac{4t+1}{t^2+3}}.$\n- **验证 D**：设 $f(t)=\\frac{4t+1}{t^2+3}\\,(t>0)$，求导得 $f'(t)=\\frac{-2(2t^2+t-6)}{(t^2+3)^2}=\\frac{-2(2t-3)(t+2)}{(t^2+3)^2}$。故 $f(t)$ 在 $\\left(0,\\frac{3}{2}\\right)$ 递增、在 $\\left(\\frac{3}{2},+\\infty\\right)$ 递减，最大值为 $f\\left(\\frac{3}{2}\\right)=\\frac{4}{3}$。从而 $S_{\\max}=2\\sqrt{1+\\frac{4}{3}}=\\frac{2\\sqrt{21}}{3}$，D 正确。\n- **验证 C**：令 $\\frac{4+2t}{\\sqrt{t^2+3}}=3$，平方化简得 $5t^2-16t+11=(5t-11)(t-1)=0$，解得 $t=1$ 或 $t=\\frac{11}{5}$（均正），分别对应 $k=\\pm\\sqrt{3}$ 与 $k=\\pm\\frac{\\sqrt{171}}{5}$ 共 $4>3$ 条直线，C 正确。",
+        prosAndCons:
+          "优势是思维门槛低、严格给出单调区间（解答题也完全规范）；边界是计算耗时比三角辅助角公式略多 1–2 分钟。",
+        onion: {
+          baseModels: [
+            {
+              name: "根式代换消根号 + 导数求最值",
+              textbookModule: "选择性必修第二册 · 第五章 导数应用",
+              coreIdea: "令 $t=\\sqrt{k^2-2}>0$ 把带根号分子变成线性式，再放入根号内对有理分式求导。",
+              relatedRoute: "/derivative-monotonicity",
+              relatedRouteLabel: "打开导数单调性实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（$S=2\\sqrt{1+f(t)}$ → 仅研究 $f(t)=\\frac{4t+1}{t^2+3}$）：剥离外层单调开根号，极大简化求导。",
+          ],
+          disguises: [
+            "双重根号恐惧：如果不把分子分母都平方合并进一个根号里，直接对 $\\frac{4+2t}{\\sqrt{t^2+3}}$ 求导会略显繁琐。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "$b=0$ 下 $d_3=\\frac{\\sqrt{3}}{\\sqrt{k^2+1}}<1$",
+            triggeredModel: "先定 $k^2>2$ 再设 $t=\\sqrt{k^2-2}>0$",
+            hiddenTrap: "解出每个正值 $t$ 后，别忘它对应正负两个斜率 $k=\\pm\\sqrt{t^2+2}$。",
+            firstAction: "将 $S$ 改写为 $\\frac{4+2t}{\\sqrt{t^2+3}}$。",
+          },
+          {
+            signal: "同时验证选项 C（$S=3$）与 D（$S_{\\max}$）",
+            triggeredModel: "解二次方程 + 导数判增减",
+            hiddenTrap: "展开 $f'(t)$ 时注意因式分解为 $-2(2t-3)(t+2)$，仅取正根 $t=\\frac{3}{2}$。",
+            firstAction: "平方解 $5t^2-16t+11=0$；再对 $f(t)=\\frac{4t+1}{t^2+3}$ 求导。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt2-step-1",
+            title: "换元 $t=\\sqrt{k^2-2}$ 并验证选项 C 有 4 条直线",
+            scorePoint: "换元破 C",
+            derivation:
+              "由 $b=0$ 与 $d_3<1$ 得 $k^2>2$，令 $t=\\sqrt{k^2-2}>0$，则 $S=\\frac{4+2t}{\\sqrt{t^2+3}}$。令 $S=3$ 平方整理得 $5t^2-16t+11=(5t-11)(t-1)=0$，得 $t=1$ 或 $t=\\frac{11}{5}$（均 $>0$），各对应 $\\pm k$ 共 $4>3$ 条直线，C 正确。",
+          },
+          {
+            id: "alt2-step-2",
+            title: "对有理分式 $f(t)=\\frac{4t+1}{t^2+3}$ 求导锁定选项 D",
+            scorePoint: "导数破 D",
+            isDecisiveMove: true,
+            motivation: "平方化归到 $2\\sqrt{1+f(t)}$ 后，不需要灵巧的三角换元，按最稳的导数通法即可算出最大值。",
+            derivation:
+              "$S=2\\sqrt{1+\\frac{4t+1}{t^2+3}}$。记 $f(t)=\\frac{4t+1}{t^2+3}\\,(t>0)$，则 $f'(t)=\\frac{-2(2t-3)(t+2)}{(t^2+3)^2}$。故 $f(t)$ 在 $\\left(0,\\frac{3}{2}\\right)$ 递增、在 $\\left(\\frac{3}{2},+\\infty\\right)$ 递减，$f_{\\max}=f\\left(\\frac{3}{2}\\right)=\\frac{4}{3}$。从而 $S_{\\max}=2\\sqrt{1+\\frac{4}{3}}=\\frac{2\\sqrt{21}}{3}$，D 正确。",
+          },
+        ],
+        visualLinks: [
+          {
+            route: "/gaokao-finale-visual?id=2026-qg1-math-11",
+            label: "Q11 三圆共割线与弦长和动态动画",
+            usageTip: "拖动斜率 $k$ 在 $b=0$ 下滑过 $\\sqrt{3}$ 与 $2.06$，对照 $S=3$ 与最大值 $3.055$。",
+            isDedicatedAnimation: true,
+          },
+          {
+            route: "/derivative-monotonicity",
+            label: "导数单调性实验室",
+            usageTip: "复习利用导数零点划分增减区间求最值的标准流程。",
+          },
+        ],
       },
     ],
     hintCards: [

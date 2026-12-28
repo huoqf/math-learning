@@ -37,6 +37,24 @@ export const PROBLEM_2026_QG1_MATH_17: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：第 (1) 问概率总和 $\\frac{9+6+4+8}{27}=\\frac{27}{27}=1$，且 $X=4$ 包含“前 $3$ 次未中、第 $4$ 次无论中与否”两类情况。已与《参考答案及评分建议》双源交叉复核，答案与采分点（6 分 + 3 分 + 6 分）完全吻合。",
   deconstruction: {
+    primaryMethodLabel: "尾事件直接翻译法",
+    visualLinks: [
+      {
+        route: "/probability-distribution",
+        label: "离散型分布与期望实验室",
+        usageTip: "核对有限截尾停止规则下所有取值概率之和恒等于 $1$。",
+      },
+      {
+        route: "/probability-bayes",
+        label: "条件概率实验室",
+        usageTip: "直观理解事件包含 $\\{X>k+m\\}\\subseteq\\{X>k\\}$ 时的条件概率化简。",
+      },
+      {
+        route: "/sequence-geometric",
+        label: "等比数列求和实验室",
+        usageTip: "对照另解中用等比尾和复核 $P(X>k)=(1-p)^k$ 的代数推导。",
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -109,6 +127,75 @@ export const PROBLEM_2026_QG1_MATH_17: FinaleProblem = {
           "若从分布列逐项累加求 $P(X>k)$，要写等比求和还要单独处理最后一项 $P(X=N)$；其实从实际含义看，$X>k$ 就是“前 $k$ 次一次都没中”，一行直接出答案。",
         derivation:
           "(i) 当 $k\\le N-1$ 时，事件 $\\{X>k\\}$ 表示练习在第 $k$ 次结束时仍未停止，这等价于“前 $k$ 次均未投中”。（特别地，当 $k=0$ 时 $P(X>0)=1=(1-p)^0$。）由各次投篮相互独立，得\n$P(X>k)=(1-p)^k.$\n(ii) 当 $k+m\\le N-1$ 时，因为 $m\\ge 0$，所以 $\\{X>k+m\\}\\subseteq\\{X>k\\}$，从而 $\\{X>k+m\\}\\cap\\{X>k\\}=\\{X>k+m\\}$。又因 $0<p<1$，$P(X>k)=(1-p)^k>0$。由条件概率公式及 (i) 得：\n$P(X>k+m\\mid X>k)=\\frac{P[(X>k+m)\\cap(X>k)]}{P(X>k)}=\\frac{P(X>k+m)}{P(X>k)}=\\frac{(1-p)^{k+m}}{(1-p)^k}=(1-p)^m=P(X>m).$\n（因 $m\\le k+m\\le N-1$，最后一步直接适用 (i)。）证毕。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-1",
+        title: "分布列等比求和验证法（针对第 (2)(i) 问）",
+        perspective: "数列求和与分布列定义",
+        suitableFor: "free-response-rigorous",
+        keyIdea: "先写出一般参数 $N,p$ 下的分布列，再对 $j=k+1,\\dots,N$ 累加尾概率，与事件直接翻译法互证。",
+        derivation:
+          "由题意得一般分布列：$P(X=j)=(1-p)^{j-1}p\\,(1\\le j\\le N-1)$，且 $P(X=N)=(1-p)^{N-1}$。当 $0\\le k\\le N-1$ 时，\n$P(X>k)=\\sum_{j=k+1}^{N-1}(1-p)^{j-1}p+(1-p)^{N-1}.$\n前 $N-1-k$ 项构成首项为 $(1-p)^k p$、公比为 $1-p$ 的等比数列（当 $k=N-1$ 时该和为空，值为 $0$），求和得\n$p\\cdot\\frac{(1-p)^k[1-(1-p)^{N-1-k}]}{1-(1-p)}+(1-p)^{N-1}=(1-p)^k-(1-p)^{N-1}+(1-p)^{N-1}=(1-p)^k.$\n与事件直接翻译法完全一致。",
+        prosAndCons:
+          "优势是纯代数化、能同时练习含参分布列与等比求和防错（可用来复核第 (1) 问和第 (2)(i) 问）；边界是步骤明显长于“前 $k$ 次均未中”的事件翻译法，考场首选主解法。",
+        onion: {
+          baseModels: [
+            {
+              name: "含参分布列与等比数列前 n 项和",
+              textbookModule: "选择性必修二 & 选择性必修三",
+              coreIdea: "将事件 $X>k$ 拆解为互斥基本事件 $X=k+1,\\dots,N$ 并做等比求和。",
+              relatedRoute: "/sequence-geometric",
+              relatedRouteLabel: "打开等比数列实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（等比尾和 + 边界合并项）：前 $N-1-k$ 项等比求和后产生的负尾项 $-(1-p)^{N-1}$ 正好与边界项 $+(1-p)^{N-1}$ 抵消！",
+          ],
+          disguises: [
+            "漏算最后一项 $P(X=N)$：若把最后一项也误乘 $p$，求和就无法消出干净的 $(1-p)^k$。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "求一般 $k\\le N-1$ 时的 $P(X>k)$",
+            triggeredModel: "分布列尾项累加",
+            hiddenTrap: "当 $k=N-1$ 时求和部分为空，仅剩最后一项 $P(X=N)=(1-p)^{N-1}$。",
+            firstAction: "先写清 $1\\le j\\le N-1$ 与 $j=N$ 两段通式。",
+          },
+          {
+            signal: "等比项公比为 $1-p$，首项为 $(1-p)^k p$",
+            triggeredModel: "等比求和公式",
+            hiddenTrap: "分母是 $1-(1-p)=p$，恰好与首项因子 $p$ 约掉。",
+            firstAction: "合并求和项与 $(1-p)^{N-1}$ 消去尾项。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt1-step-1",
+            title: "写出一般参数 $N,p$ 下的分布列",
+            scorePoint: "分布列通式",
+            derivation:
+              "对 $1\\le j\\le N-1$，有 $P(X=j)=(1-p)^{j-1}p$；对边界 $j=N$，表示前 $N-1$ 次均未投中，故 $P(X=N)=(1-p)^{N-1}$。",
+          },
+          {
+            id: "alt1-step-2",
+            title: "等比尾和相消得到 $P(X>k)=(1-p)^k$",
+            scorePoint: "求和互证",
+            isDecisiveMove: true,
+            motivation: "代数尾和与尾事件含义翻译得出完全一致的结论，是考场检查分布列是否写错的绝佳手段。",
+            derivation:
+              "$P(X>k)=\\sum_{j=k+1}^{N-1}(1-p)^{j-1}p+(1-p)^{N-1}=p\\cdot\\frac{(1-p)^k[1-(1-p)^{N-1-k}]}{p}+(1-p)^{N-1}=(1-p)^k$。",
+          },
+        ],
+        visualLinks: [
+          {
+            route: "/sequence-geometric",
+            label: "等比数列求和实验室",
+            usageTip: "拖动公比 $q=1-p\\in(0,1)$ 观察尾项衰减与首项相消结构。",
+          },
+        ],
       },
     ],
     hintCards: [

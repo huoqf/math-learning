@@ -4,6 +4,7 @@
  */
 
 import type {
+  AlternativeSolutionSuitability,
   FinaleMaterialRole,
   FinaleProblem,
   FinaleQuestionCategory,
@@ -113,16 +114,69 @@ export const QUESTION_FORMAT_META: Readonly<
   },
 };
 
+export const REGULAR_OBJECTIVE_FORMAT_META: Readonly<
+  Record<Exclude<FinaleQuestionFormat, "free-response">, QuestionFormatMeta>
+> = {
+  "single-choice": {
+    label: "单选题",
+    shortLabel: "单选",
+    badgeClass: "border-sky-200 bg-sky-50 text-sky-800",
+  },
+  "multi-choice": {
+    label: "多选题",
+    shortLabel: "多选",
+    badgeClass: "border-violet-200 bg-violet-50 text-violet-800",
+  },
+  "fill-blank": {
+    label: "填空题",
+    shortLabel: "填空",
+    badgeClass: "border-cyan-200 bg-cyan-50 text-cyan-800",
+  },
+};
+
 export function getQuestionFormatMeta(
   format: FinaleQuestionFormat,
+  category?: FinaleQuestionCategory,
 ): QuestionFormatMeta {
+  if (category === "objective-regular" && format !== "free-response") {
+    return REGULAR_OBJECTIVE_FORMAT_META[format];
+  }
   return QUESTION_FORMAT_META[format];
+}
+
+export interface AlternativeSolutionMeta {
+  readonly label: string;
+  readonly badgeClass: string;
+}
+
+export const ALTERNATIVE_SOLUTION_SUITABILITY_META: Readonly<
+  Record<AlternativeSolutionSuitability, AlternativeSolutionMeta>
+> = {
+  "objective-fast": {
+    label: "选填省时速解",
+    badgeClass: "border-emerald-300 bg-emerald-50 text-emerald-800",
+  },
+  "free-response-rigorous": {
+    label: "解答严谨通法",
+    badgeClass: "border-indigo-300 bg-indigo-50 text-indigo-800",
+  },
+  all: {
+    label: "选填 / 解答通用",
+    badgeClass: "border-sky-300 bg-sky-50 text-sky-800",
+  },
+};
+
+export function getAlternativeSolutionMeta(
+  suitableFor: AlternativeSolutionSuitability,
+): AlternativeSolutionMeta {
+  return ALTERNATIVE_SOLUTION_SUITABILITY_META[suitableFor];
 }
 
 export interface CategoryCounts {
   readonly total: number;
   readonly freeResponse: number;
   readonly objectiveFinale: number;
+  readonly objectiveRegular: number;
 }
 
 export function getCategoryCounts(
@@ -130,14 +184,17 @@ export function getCategoryCounts(
 ): CategoryCounts {
   let freeResponse = 0;
   let objectiveFinale = 0;
+  let objectiveRegular = 0;
   for (const p of problems) {
     if (p.category === "free-response") freeResponse += 1;
+    else if (p.category === "objective-regular") objectiveRegular += 1;
     else objectiveFinale += 1;
   }
   return {
     total: problems.length,
     freeResponse,
     objectiveFinale,
+    objectiveRegular,
   };
 }
 

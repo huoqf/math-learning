@@ -3,7 +3,8 @@
  * @description 新高考压轴题双向拆解（模式 A）与苏格拉底教练（模式 B，需接入大模型）独立专题主页面。
  */
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { FINALE_PROBLEMS, getFinaleProblemById } from "@/data/gaokaoFinale";
 import { DeconstructionView } from "@/features/gaokaoFinale/DeconstructionView";
 import { ProblemSidebar } from "@/features/gaokaoFinale/ProblemSidebar";
@@ -15,6 +16,9 @@ import { FINALE_FONT_SCALE_OPTIONS } from "@/theme";
 const MAIN_SCROLL_CLASS = "flex-1 overflow-y-auto";
 
 export default function GaokaoFinalePage() {
+  const [searchParams] = useSearchParams();
+  const queryProblemId = searchParams.get("id");
+
   const {
     selectedProblemId,
     activeMode,
@@ -43,6 +47,16 @@ export default function GaokaoFinalePage() {
     () => getFinaleProblemById(selectedProblemId) ?? FINALE_PROBLEMS[0],
     [selectedProblemId],
   );
+
+  useEffect(() => {
+    if (
+      queryProblemId &&
+      queryProblemId !== selectedProblemId &&
+      getFinaleProblemById(queryProblemId)
+    ) {
+      selectProblem(queryProblemId);
+    }
+  }, [queryProblemId, selectedProblemId, selectProblem]);
 
   const unlockedLevel = unlockedHintLevels[currentProblem.id] ?? 0;
   const isBookmarked = bookmarkedIds.includes(currentProblem.id);

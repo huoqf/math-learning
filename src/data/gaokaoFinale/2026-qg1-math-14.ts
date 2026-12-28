@@ -28,6 +28,19 @@ export const PROBLEM_2026_QG1_MATH_14: FinaleProblem = {
   answerAnchorNote:
     "已与本地《数学一卷》及《参考答案及评分建议》双源交叉复核并独立验算：此前从网传 PDF 第 8 页漏印反推修正的 $a_1+a_2+\\dots+a_{3n}=n^2+n$ 已在《数学一卷》原文逐字印证，答案 $\\sqrt[3]{\\frac{3}{2}}$ 完全吻合。",
   deconstruction: {
+    primaryMethodLabel: "分块求和 + 模 3 分类排除法",
+    visualLinks: [
+      {
+        route: "/sequence-arithmetic",
+        label: "等差数列前 n 项和实验室",
+        usageTip: "观察 $S_{3n}=n^2+n$ 对应的三项块和 $B_m=2m$ 呈公差为 $2$ 的等差增长。",
+      },
+      {
+        route: "/sequence-geometric",
+        label: "等比数列实验室",
+        usageTip: "复习等比数列连续等长子段和依然成等比（公比为 $q^3$）的规律。",
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -93,6 +106,76 @@ export const PROBLEM_2026_QG1_MATH_14: FinaleProblem = {
           "排除了 $k\\equiv 1\\pmod 3$ 后，窗口起点至少从 $k=2$（或 $3$）开始，这意味着最早被完整包进去的一对三项块是 $B_2=4$ 和 $B_3=6$，而不是 $B_1=2$ 和 $B_2=4$！",
         derivation:
           "当 $k=3m-1$ 或 $k=3m\\,(m\\ge 1)$ 时，连续 $9$ 项窗口内恰好完整包含相邻的两块 $B_{m+1}$ 与 $B_{m+2}$（因 $k\\le 3m<3m+1$ 且 $k+8\\ge 3m+7>3m+6$）。从而\n$q^3=\\frac{B_{m+2}}{B_{m+1}}=\\frac{2(m+2)}{2(m+1)}=1+\\frac{1}{m+1}.$\n因为 $m\\ge 1$，所以 $q^3\\le 1+\\frac{1}{2}=\\frac{3}{2}$，即 $q\\le\\sqrt[3]{\\frac{3}{2}}$。\n**可达性构造**：取 $m=1,\\,k=2,\\,q=\\sqrt[3]{\\frac{3}{2}}$。令 $a_4=\\frac{4}{1+q+q^2}$，并在 $2\\le j\\le 10$ 上定义 $a_j=a_4 q^{j-4}$，则 $a_2\\sim a_{10}$ 为公比 $q$ 的等比数列，且 $B_2=a_4(1+q+q^2)=4$，$B_3=q^3 B_2=6$。再取 $a_1=2-a_2-a_3$ 使 $B_1=2$，取 $a_{11}=8-a_{10},\\,a_{12}=0$ 使 $B_4=8$，其余 $m\\ge 5$ 任取满足 $B_m=2m$ 即可。故 $q$ 的最大值为 $\\sqrt[3]{\\frac{3}{2}}$。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-1",
+        title: "标尺滑动占位模型（20 秒定位最值）",
+        perspective: "分块模型直观定位",
+        suitableFor: "objective-fast",
+        timeSavingNote: "约 20 秒锁定答案 $\\sqrt[3]{\\frac{3}{2}}$，防粗心误填 $\\sqrt[3]{2}$。",
+        keyIdea: "把数列画成每 $3$ 项一格的火车车厢，用长度为 $9$ 的标尺在车厢上向右滑动。",
+        derivation:
+          "将数列划为固定三项格：$[B_1=2]\\,[B_2=4]\\,[B_3=6]\\,[B_4=8]\\,\\dots$。用长度为 $9$ 的窗口从左往右滑：\n- 第 $1$ 格对齐（$a_1\\sim a_9$）时，窗口刚好吞满 $[B_1][B_2][B_3]$ 三整格，但 $2,4,6$ 不成等比，直接划掉！\n- 标尺右移 $1$ 格（$a_2\\sim a_{10}$）或 $2$ 格（$a_3\\sim a_{11}$）时，窗口恰好完整包住相邻两格 $[B_2][B_3]$，此时比值为 $q^3=\\frac{B_3}{B_2}=\\frac{6}{4}=\\frac{3}{2}$；\n- 继续往右滑，相邻两格比值 $\\frac{8}{6},\\frac{10}{8},\\dots$ 严格变小（分子分母同时加 $2$ 的真/假分数规律）。\n又因 $a_1$ 不在窗口内可自由补足 $B_1=2$，故最大值即 $\\sqrt[3]{\\frac{3}{2}}$。",
+        prosAndCons:
+          "优势是极其直观、彻底避免了“只算 $\\frac{B_2}{B_1}=2$ 却漏查窗口吞入 $B_3$”的致命陷阱；边界是填空题可直接口算锁定，解答题仍需补写严格的分情况证明与显式构造。",
+        onion: {
+          baseModels: [
+            {
+              name: "数列分块滑动窗口占位模型",
+              textbookModule: "选择性必修第二册 · 第四章 数列",
+              coreIdea: "把每 $3$ 项画成一格车厢，长度 $9$ 的标尺滑动时必然吞入 $3$ 整格或 $2$ 整格。",
+              relatedRoute: "/sequence-geometric",
+              relatedRouteLabel: "打开等比数列实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（窗口长度 $9$ vs 块长 $3$）：对齐时必吞 $3$ 格（等差不等比，出局），错位时恰含相邻 $2$ 格。",
+          ],
+          disguises: [
+            "首项诱饵：看到 $B_1=2,B_2=4$ 最容易冲动填 $\\sqrt[3]{2}$，滑动标尺一眼发现 $B_1,B_2$ 放进去必连带把 $B_3=6$ 也吞进去！",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "前 $3n$ 项和 $S_{3n}=n^2+n$",
+            triggeredModel: "每 $3$ 项打包成车厢 $B_m=2m$",
+            hiddenTrap: "只确定每节车厢的总重，未固定车厢内部单个数字。",
+            firstAction: "写出车厢序列 $2,4,6,8,\\dots$。",
+          },
+          {
+            signal: "长度 $9$ 的连续等比窗口",
+            triggeredModel: "标尺向右滑动找最早合法位置",
+            hiddenTrap: "从 $a_1$ 开始会同时罩住 $2,4,6$（不满足 $4^2=2\\times 6$）。",
+            firstAction: "右移 $1$ 格从 $a_2$ 开始罩住 $B_2=4$ 与 $B_3=6$，得 $q^3=\\frac{3}{2}$。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt1-step-1",
+            title: "画出车厢序列并排除对齐位置 $a_1\\sim a_9$",
+            scorePoint: "防坑排查",
+            isDecisiveMove: true,
+            motivation: "用可视化标尺滑动替代枯燥的模 $3$ 讨论，一眼看穿 $B_1,B_2$ 不可能单独共存。",
+            derivation:
+              "将数列按 $3$ 项分格得 $[B_1=2]\\,[B_2=4]\\,[B_3=6]\\,[B_4=8]\\dots$。若标尺对齐放进 $a_1\\sim a_9$，则同时包含 $[B_1][B_2][B_3]$，因 $4^2\\neq 2\\times 6$ 矛盾。",
+          },
+          {
+            id: "alt1-step-2",
+            title: "右移标尺锁定最大相邻格比 $\\frac{B_3}{B_2}=\\frac{3}{2}$",
+            scorePoint: "秒杀收尾",
+            derivation:
+              "将标尺右移 $1$ 格至 $a_2\\sim a_{10}$，恰好完整包住 $[B_2=4]$ 与 $[B_3=6]$，此时 $q^3=\\frac{6}{4}=\\frac{3}{2}$；继续右移比值 $\\frac{8}{6},\\frac{10}{8},\\dots$ 递减。又因 $a_1$ 在窗口外可自由补足 $B_1=2$，故 $q_{\\max}=\\sqrt[3]{\\frac{3}{2}}$。",
+          },
+        ],
+        visualLinks: [
+          {
+            route: "/sequence-arithmetic",
+            label: "等差数列前 n 项和实验室",
+            usageTip: "验证二次型前 $n$ 项和 $n^2+n$ 对应一次型通项 $2m$。",
+          },
+        ],
       },
     ],
     hintCards: [

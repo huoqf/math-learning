@@ -546,6 +546,28 @@ describe("全库预设参数与定义域数值安全性自动化巡检 (Domain &
       animId: "anim-probability-classical",
       params: { targetSum: 7 },
     },
+
+    // 10. 2026 全国一卷数形结合专属实验台（覆盖全部 4 个 activeLab 分支）
+    {
+      animId: "anim-gaokao-2026-visuals",
+      params: { paramA: 1.0, paramX0: 0.0 },
+      config: { activeLab: "2026-qg1-math-06" },
+    },
+    {
+      animId: "anim-gaokao-2026-visuals",
+      params: { paramK: 2.06, paramB: 0.0 },
+      config: { activeLab: "2026-qg1-math-11" },
+    },
+    {
+      animId: "anim-gaokao-2026-visuals",
+      params: { paramK: 0.87 },
+      config: { activeLab: "2026-qg1-math-18" },
+    },
+    {
+      animId: "anim-gaokao-2026-visuals",
+      params: { paramX0: -1.0, fnMode: 0 },
+      config: { activeLab: "2026-qg1-math-19" },
+    },
   ];
 
   safetyCases.forEach(({ animId, params, config }) => {
@@ -658,6 +680,24 @@ describe("全库预设参数与定义域数值安全性自动化巡检 (Domain &
         params: { a: 2, b: 2, c: 2 },
         config: { modelType: "corner" },
         description: "外接球正方体墙角退化 a=b=c",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramK: -0.58, paramB: 0.58 },
+        config: { activeLab: "2026-qg1-math-11" },
+        description: "2026 一卷 Q11 内公切线未全相交反例",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramX0: 0, fnMode: 1 },
+        config: { activeLab: "2026-qg1-math-19" },
+        description: "2026 一卷 Q19 奇函数原点间断 x0=0",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramX0: 1.0, fnMode: 1 },
+        config: { activeLab: "2026-qg1-math-19" },
+        description: "2026 一卷 Q19 奇函数正半轴闭端点",
       },
     ];
 

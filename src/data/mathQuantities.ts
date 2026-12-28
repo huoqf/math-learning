@@ -90,6 +90,7 @@ import { buildLineParamTPanel } from "./builders/lineParamT";
 import { buildVectorPolarizationApolloniusPanel } from "./builders/vectorPolarizationApollonius";
 import { buildConicHomogenizationPanel } from "./builders/conicHomogenization";
 import { buildConicLocusInvariantsPanel } from "./builders/conicLocusInvariants";
+import { buildGaokao2026VisualsPanel } from "./builders/gaokao2026Visuals";
 
 export type { MathPanelData } from "./types";
 
@@ -106,6 +107,8 @@ export function buildMathQuantities(
   config?: Record<string, unknown>,
 ): MathPanelData {
   switch (animId) {
+    case "anim-gaokao-2026-visuals":
+      return buildGaokao2026VisualsPanel(params, config);
     case "anim-derivative-endpoint":
     case "anim-derivative-endpoint-taylor":
       return buildDerivativeEndpointTaylorPanel(params, config);

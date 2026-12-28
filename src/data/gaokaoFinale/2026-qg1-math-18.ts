@@ -37,6 +37,25 @@ export const PROBLEM_2026_QG1_MATH_18: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 14 页 1 处排版笔误：第 (2)(i) 问面积比式分母误印为 $S_{\\triangle PFQ}$（实为 $S_{\\triangle PFO}$）；同时补充验证了 $\\angle PQR$ 恒为锐角（$1+k\\cdot k_{QR}=\\frac{1}{4}>0$ 且 $x_P>x_Q,\\,x_R>x_Q$），确保去掉绝对值号严密无误。已与《参考答案及评分建议》双源交叉复核，原勘误 $S_{\\triangle PFO}$、直线方程 $\\sqrt{5}x-2y+\\sqrt{5}=0$、最小值 $4\\sqrt{3}$ 及采分点（3 分 + 7 分 + 7 分）完全吻合。",
   deconstruction: {
+    primaryMethodLabel: "斜截式联立韦达 + 夹角正切通法",
+    visualLinks: [
+      {
+        route: "/gaokao-finale-visual?id=2026-qg1-math-18",
+        label: "Q18 椭圆焦弦面积与正切最值动画",
+        usageTip: "拖动焦弦斜率 $k$，实时盯着面积比何时等于 $3$、斜率积 $k\\cdot k_{QR}$ 为何死锁 $-0.75$、以及 $\\tan\\angle PQR$ 的最小值 $4\\sqrt{3}$！",
+        isDedicatedAnimation: true,
+      },
+      {
+        route: "/conic-locus-invariants",
+        label: "第三定义与定值定点实验室",
+        usageTip: "动态验证椭圆中心对称弦斜率积恒为 $-\\frac{b^2}{a^2}$。",
+      },
+      {
+        route: "/conic-line",
+        label: "直线与圆锥曲线实验室",
+        usageTip: "对比斜截式 $y=k(x+1)$ 与横截式 $x=my-1$ 联立的方程复杂度。",
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -137,6 +156,166 @@ export const PROBLEM_2026_QG1_MATH_18: FinaleProblem = {
           "因为 $k>0$ 且 $k_{QR}=-\\frac{3}{4k}<0$，同时 $1+k\\cdot k_{QR}=1-\\frac{3}{4}=\\frac{1}{4}>0$，所以向量 $\\overrightarrow{QP}$ 与 $\\overrightarrow{QR}$ 的数量积满足\n$\\overrightarrow{QP}\\cdot\\overrightarrow{QR}=(x_P-x_Q)(x_R-x_Q)(1+k\\cdot k_{QR})>0$\n（因 $x_Q<x_P$ 且 $x_R-x_Q=-x_P-x_Q=\\frac{8k^2}{3+4k^2}>0$）。故 $\\angle PQR$ 恒为锐角。\n从而由两直线夹角正切公式及基本不等式得：\n$\\tan\\angle PQR=\\frac{k-k_{QR}}{1+k\\cdot k_{QR}}=\\frac{k+\\frac{3}{4k}}{\\frac{1}{4}}=4k+\\frac{3}{k}\\ge 2\\sqrt{4k\\cdot\\frac{3}{k}}=4\\sqrt{3}.$\n当且仅当 $4k=\\frac{3}{k}$，即 $k=\\frac{\\sqrt{3}}{2}>0$ 时取等号。因此 $\\tan\\angle PQR$ 的最小值为 $4\\sqrt{3}$。",
         extensionNote:
           "几何外角视角：设直线 $QR$ 交 $x$ 轴于点 $B$，利用外角 $\\angle PQR=\\angle FBQ+\\angle BFQ$ 与两角和正切公式 $\\tan(\\angle FBQ+\\angle BFQ)=\\frac{\\frac{3}{4k}+k}{1-\\frac{3}{4}}=4k+\\frac{3}{k}$，可直接得出正切表达式并避开绝对值符号。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-1",
+        title: "横截式 $x=my-1$ + 铅锤法面积速解（针对第 (2)(i) 问）",
+        perspective: "反设横截式与铅锤面积",
+        suitableFor: "free-response-rigorous",
+        timeSavingNote: "比斜截式减少一半代数运算量，免去二次展开通分。",
+        keyIdea: "直线过 $x$ 轴上定点 $F(-1,0)$ 时优先反设 $x=my-1$；面积比用铅锤法直接化为纵坐标比 $y_P=-2y_Q$。",
+        derivation:
+          "设 $P(x_P,y_P),\\,Q(x_Q,y_Q)$，因 $k>0$ 且 $Q$ 在第三象限，有 $y_P>0,\\,y_Q<0$。由 $O$ 为 $PR$ 中点得\n$S_{\\triangle PFO}=\\frac{1}{2}|OF|\\cdot y_P=\\frac{1}{2}y_P,\\qquad S_{\\triangle PQR}=2S_{\\triangle PQO}=2\\cdot\\frac{1}{2}|OF|\\cdot(y_P-y_Q)=y_P-y_Q.$\n由 $S_{\\triangle PQR}=3S_{\\triangle PFO}$ 得 $y_P-y_Q=\\frac{3}{2}y_P\\implies y_P=-2y_Q$。\n记 $m=\\frac{1}{k}>0$，设 $l:x=my-1$，联立椭圆 $\\frac{x^2}{4}+\\frac{y^2}{3}=1$ 得 $(3m^2+4)y^2-6my-9=0$。由韦达定理与 $y_P=-2y_Q$ 得\n$-y_Q=\\frac{6m}{3m^2+4},\\qquad -2y_Q^2=\\frac{-9}{3m^2+4}\\implies y_Q^2=\\frac{9}{2(3m^2+4)}.$\n将 $y_Q=-\\frac{6m}{3m^2+4}$ 代入消去 $y_Q$ 得 $\\frac{36m^2}{(3m^2+4)^2}=\\frac{9}{2(3m^2+4)}\\implies 8m^2=3m^2+4\\implies m^2=\\frac{4}{5}$。因 $m>0$ 得 $m=\\frac{2\\sqrt{5}}{5}$，故 $k=\\frac{1}{m}=\\frac{\\sqrt{5}}{2}$，$l:y=\\frac{\\sqrt{5}}{2}(x+1)$。",
+        prosAndCons:
+          "优势是解析几何“过 $x$ 轴定点反设横截式”的教科书级范例，计算清爽极不易出错；边界是须提前说明 $k>0$ 保证 $m=\\frac{1}{k}>0$ 有定义。",
+        onion: {
+          baseModels: [
+            {
+              name: "过 x 轴定点直线的横截式反设 $x=my+t$",
+              textbookModule: "选择性必修第一册 · 直线与圆锥曲线",
+              coreIdea: "把 $x$ 用 $y$ 线性表示，联立后直接得到关于 $y$ 的一元二次方程，一次项系数更简单。",
+              relatedRoute: "/conic-line",
+              relatedRouteLabel: "打开直线与圆锥曲线实验室",
+            },
+            {
+              name: "铅锤法算焦点三角形面积",
+              textbookModule: "解析几何高频面积转化",
+              coreIdea: "以 $x$ 轴上的线段 $|OF|=1$ 为底，纵坐标差直接作为高。",
+              relatedRoute: "/conic-asymmetric-vieta",
+              relatedRouteLabel: "打开解析几何韦达消元实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（铅锤面积 → 纵坐标比 $y_P=-2y_Q$）：配合关于 $y$ 的韦达定理，不用再做 $x$ 到 $y$ 的二次转换！",
+          ],
+          disguises: [
+            "斜率惯性：题目说了“斜率大于 $0$”，很多同学就死守 $y=k(x+1)$；其实反设 $x=my-1\\,(m>0)$ 照样完全等价且计算量减半。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "动直线过 $x$ 轴定点 $F(-1,0)$ 且 $k>0$",
+            triggeredModel: "反设横截式 $x=my-1\\,(m>0)$",
+            hiddenTrap: "解出 $m=\\frac{2\\sqrt{5}}{5}$ 后记得取倒数还原斜率 $k=\\frac{\\sqrt{5}}{2}$。",
+            firstAction: "将 $x=my-1$ 代入椭圆方程消去 $x$。",
+          },
+          {
+            signal: "$S_{\\triangle PQR}=3S_{\\triangle PFO}$，$O$ 为 $PR$ 中点",
+            triggeredModel: "铅锤法得 $y_P=-2y_Q$",
+            hiddenTrap: "核对 $y_P>0,\\,y_Q<0$ 保证高度 $y_P-y_Q>0$。",
+            firstAction: "联立 $y_P+y_Q$、$y_Py_Q$ 与 $y_P=-2y_Q$ 消元求 $m$。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt1-step-1",
+            title: "用铅锤法把面积比秒转为 $y_P=-2y_Q$",
+            scorePoint: "面积转化",
+            derivation:
+              "因 $k>0$ 且 $Q$ 在第三象限，有 $y_P>0,\\,y_Q<0$。$S_{\\triangle PFO}=\\frac{1}{2}|OF|y_P=\\frac{1}{2}y_P$，$S_{\\triangle PQR}=2S_{\\triangle PQO}=|OF|(y_P-y_Q)=y_P-y_Q$。由面积比 $3$ 得 $y_P-y_Q=\\frac{3}{2}y_P\\implies y_P=-2y_Q$。",
+          },
+          {
+            id: "alt1-step-2",
+            title: "反设横截式 $x=my-1$ 韦达消元两行出解",
+            scorePoint: "高效消元",
+            isDecisiveMove: true,
+            motivation: "横截式直接吐出 $y$ 的韦达定理，与 $y_P=-2y_Q$ 无缝对接，避免斜截式的繁琐分式通分。",
+            derivation:
+              "设 $l:x=my-1\\,(m>0)$ 联立椭圆得 $(3m^2+4)y^2-6my-9=0$。将 $y_P=-2y_Q$ 代入韦达和与积得 $y_Q=-\\frac{6m}{3m^2+4}$ 且 $y_Q^2=\\frac{9}{2(3m^2+4)}$。消去 $y_Q$ 得 $8m^2=3m^2+4\\implies m=\\frac{2\\sqrt{5}}{5}$，故 $k=\\frac{\\sqrt{5}}{2}$。",
+          },
+        ],
+        visualLinks: [
+          {
+            route: "/gaokao-finale-visual?id=2026-qg1-math-18",
+            label: "Q18 椭圆焦弦面积与正切最值动画",
+            usageTip: "点击「面积三倍临界」预设，对照高亮的 $\\triangle PQR$ 与 $\\triangle PFO$ 纵坐标高度。",
+            isDedicatedAnimation: true,
+          },
+        ],
+      },
+      {
+        id: "alt-2",
+        title: "点差法证斜率积 + 三角形外角和正切公式（针对第 (2)(ii) 问）",
+        perspective: "点差法与平面几何外角",
+        suitableFor: "free-response-rigorous",
+        timeSavingNote: "免联立韦达定理，两行直出斜率积 $-\\frac{3}{4}$，且自然绕开正切绝对值符号。",
+        keyIdea: "把 $P,Q$ 代入椭圆方程作差直得 $k_{PQ}\\cdot k_{QR}=-\\frac{3}{4}$；再用外角和与两角和正切公式一步写出 $4k+\\frac{3}{k}$。",
+        derivation:
+          "因为 $P(x_P,y_P),\\,Q(x_Q,y_Q)$ 均在椭圆 $\\frac{x^2}{4}+\\frac{y^2}{3}=1$ 上，故 $y_P^2=3-\\frac{3}{4}x_P^2,\\,y_Q^2=3-\\frac{3}{4}x_Q^2$。两式相减得 $y_Q^2-y_P^2=-\\frac{3}{4}(x_Q^2-x_P^2)$。又因 $R(-x_P,-y_P)$，有\n$k_{PQ}\\cdot k_{QR}=\\frac{y_Q-y_P}{x_Q-x_P}\\cdot\\frac{y_Q+y_P}{x_Q+x_P}=\\frac{y_Q^2-y_P^2}{x_Q^2-x_P^2}=-\\frac{3}{4}.$\n因 $k_{PQ}=k>0$，故 $k_{QR}=-\\frac{3}{4k}<0$。设直线 $QR$ 交 $x$ 轴于点 $B$，因 $k_{QR}<0$ 且 $Q$ 在第三象限，点 $B$ 在 $F$ 左侧。由外角定理得 $\\angle PQR=\\angle FBQ+\\angle BFQ$，其中 $\\tan\\angle FBQ=-k_{QR}=\\frac{3}{4k}$， $\\tan\\angle BFQ=k$。因两锐角正切乘积 $\\frac{3}{4k}\\cdot k=\\frac{3}{4}<1$，其和必为锐角，故\n$\\tan\\angle PQR=\\frac{\\frac{3}{4k}+k}{1-\\frac{3}{4}}=4k+\\frac{3}{k}\\ge 2\\sqrt{4k\\cdot\\frac{3}{k}}=4\\sqrt{3},$\n当且仅当 $k=\\frac{\\sqrt{3}}{2}$ 时取等号。",
+        prosAndCons:
+          "优势是解析几何与平面几何结合极美，几乎零计算量；边界是书写外角定理时需先交代直线 $QR$ 与 $x$ 轴交点 $B$ 位于 $F$ 左侧（确保 $\\angle FBQ,\\angle BFQ$ 均为锐角）。",
+        onion: {
+          baseModels: [
+            {
+              name: "椭圆点差法与第三定义斜率积定值",
+              textbookModule: "选择性必修第一册 · 第三章 椭圆的对称性",
+              coreIdea: "中心对称点 $P,R$ 与椭圆上任一动点 $Q$ 满足 $k_{QP}\\cdot k_{QR}=-\\frac{b^2}{a^2}$。",
+              relatedRoute: "/conic-locus-invariants",
+              relatedRouteLabel: "打开第三定义与定值定点实验室",
+            },
+            {
+              name: "三角形外角与两角和正切公式",
+              textbookModule: "必修第一册 · 第五章 三角恒等变换",
+              coreIdea: "把 $\\angle PQR$ 拆成两锐角之和 $\\angle FBQ+\\angle BFQ$，免去绝对值符号讨论。",
+              relatedRoute: "/trig-formulas",
+              relatedRouteLabel: "打开三角恒等变换实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（作差平方差 → 斜率积定值）：两行免联立得到 $k_{QR}=-\\frac{3}{4k}$。",
+            "接口 2（直线 $QR$ 交 $x$ 轴于 $B$ → 锐角外角和）：两角正切乘积 $\\frac{3}{4}<1$ 直接保证和为锐角！",
+          ],
+          disguises: [
+            "过度计算：很多同学用联立韦达定理推了半页才得出斜率积 $-\\frac{3}{4}$，其实把 $P,Q$ 代入椭圆方程直接相减只需两行。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "$P,R$ 关于原点对称，$Q$ 在椭圆上",
+            triggeredModel: "点差法直出 $k_{PQ}\\cdot k_{QR}=-\\frac{b^2}{a^2}$",
+            hiddenTrap: "使用前需先交代 $P,Q$ 在椭圆上并写明平方差因式分解步骤。",
+            firstAction: "两式相减写 $y_Q^2-y_P^2=-\\frac{3}{4}(x_Q^2-x_P^2)$。",
+          },
+          {
+            signal: "求 $\\tan\\angle PQR$ 且 $k_{PQ}>0,\\,k_{QR}<0$",
+            triggeredModel: "外角定理 $\\angle PQR=\\angle FBQ+\\angle BFQ$",
+            hiddenTrap: "验证 $\\tan\\angle FBQ\\cdot\\tan\\angle BFQ=\\frac{3}{4}<1$ 确保和为锐角。",
+            firstAction: "套用 $\\tan(\\alpha+\\beta)$ 得 $4k+\\frac{3}{k}$ 再用基本不等式。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt2-step-1",
+            title: "点差法两行免联立得出 $k_{QR}=-\\frac{3}{4k}$",
+            scorePoint: "第三定义",
+            isDecisiveMove: true,
+            motivation: "利用 $R(-x_P,-y_P)$ 凑出平方差结构，彻底免去一元二次方程求根和韦达代入。",
+            derivation:
+              "将 $P,Q$ 代入椭圆方程相减得 $y_Q^2-y_P^2=-\\frac{3}{4}(x_Q^2-x_P^2)$。因 $R(-x_P,-y_P)$，故 $k_{PQ}\\cdot k_{QR}=\\frac{y_Q-y_P}{x_Q-x_P}\\cdot\\frac{y_Q+y_P}{x_Q+x_P}=-\\frac{3}{4}$，从而 $k_{QR}=-\\frac{3}{4k}$。",
+          },
+          {
+            id: "alt2-step-2",
+            title: "外角两角和正切公式一步求最小值 $4\\sqrt{3}$",
+            scorePoint: "几何收尾",
+            derivation:
+              "设直线 $QR$ 交 $x$ 轴于点 $B$（在 $F$ 左侧）。由外角定理 $\\angle PQR=\\angle FBQ+\\angle BFQ$，且两锐角正切为 $\\frac{3}{4k}$ 与 $k$（乘积 $\\frac{3}{4}<1$ 故和为锐角）。于是 $\\tan\\angle PQR=\\frac{\\frac{3}{4k}+k}{1-\\frac{3}{4}}=4k+\\frac{3}{k}\\ge 4\\sqrt{3}$（$k=\\frac{\\sqrt{3}}{2}$ 时取等）。",
+          },
+        ],
+        visualLinks: [
+          {
+            route: "/gaokao-finale-visual?id=2026-qg1-math-18",
+            label: "Q18 椭圆焦弦面积与正切最值动画",
+            usageTip: "切到「正切角最小值」，观察点 $B$ 位置以及 $\\angle PQR=\\angle FBQ+\\angle BFQ$ 的外角几何图景。",
+            isDedicatedAnimation: true,
+          },
+          {
+            route: "/conic-locus-invariants",
+            label: "第三定义与定值定点实验室",
+            usageTip: "验证任意椭圆关于原点对称的两点与第三点连线斜率积恒为 $-\\frac{b^2}{a^2}$。",
+          },
+        ],
       },
     ],
     hintCards: [

@@ -54,12 +54,18 @@ const GaokaoFinalePage = lazy(
   () => import("./features/gaokaoFinale/GaokaoFinalePage"),
 );
 
+const GaokaoVisualLabPage = lazy(
+  () => import("./features/gaokaoVisualLab/GaokaoVisualLabPage"),
+);
+
 function Header() {
   const location = useLocation();
   const currentLabel =
     location.pathname === "/gaokao-finale"
       ? "高考压轴教练"
-      : PATH_TO_LABEL[location.pathname];
+      : location.pathname === "/gaokao-finale-visual"
+        ? "真题数形结合实验室"
+        : PATH_TO_LABEL[location.pathname];
 
   return (
     <header className="h-14 shrink-0 bg-white border-b border-neutral-200 flex items-center justify-between px-6 shadow-sm z-10">
@@ -127,6 +133,10 @@ export default function App() {
             <Routes>
               <Route path="/" element={<KnowledgeTreeHome />} />
               <Route path="/gaokao-finale" element={<GaokaoFinalePage />} />
+              <Route
+                path="/gaokao-finale-visual"
+                element={<GaokaoVisualLabPage />}
+              />
               {/* 旧路由重定向。
                   注意：此处路径不得与 routeEntries 的现行 route 重名——<Routes> 取首个匹配项，
                   重名会把正典路由静默劫持掉（历史事故：/set 曾被重定向到 /set-logic，
