@@ -36,6 +36,29 @@ export const PROBLEM_2025_QG2_MATH_19: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 12–13 页的 3 处排版错误：① 原 PDF 将解答题顺排误标为“第 16 题”（实际为全国二卷压轴第 19 题，17 分）；② 第 (3) 问左半解析误写“$p<q$，由条件 $q=1-p<\\frac{1}{2}<q$”，实为化简得 $(q-p)C_{2m}^{m+1}p^m q^m<0$（因 $p>\\frac{1}{2}>q$）；③ 第 (3) 问右半解析多处漏写下标 $2$（如 $a_{m+1}$ 实为 $a_{2m+1}$）。",
   deconstruction: {
+    primaryMethodLabel: "奇偶临界一步转移 + 组合恒等式分组法",
+    visualLinks: [
+      {
+        label: "离散型分布与期望实验室",
+        route: "/probability-distribution",
+        usageTip:
+          "回顾二项分布 $a_n(r)=C_n^r p^r q^{n-r}$ 的概率质量分布与对称性。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "排列组合模型实验室",
+        route: "/probability-counting",
+        usageTip:
+          "直观验证组合对称性 $C_{2m}^{m-1}=C_{2m}^{m+1}$ 与帕斯卡恒等式。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "独立事件实验室",
+        route: "/probability-independence",
+        usageTip: "理解最后两球独立结果 $(W,W)/(L,L)$ 如何决定状态进出。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -77,26 +100,34 @@ export const PROBLEM_2025_QG2_MATH_19: FinaleProblem = {
       {
         signal: "甲比乙至少多得 $2$ 分（$k=3,4$）",
         triggeredModel: "二项分布精确计数（列举胜球数 $r$）",
-        hiddenTrap: "打 $3$ 球时甲胜 $2$ 球只领先 $1$ 分（$2-1=1<2$），只有全胜 $3$ 球才满足。",
-        firstAction: "先写不等式 $r-(k-r)\\ge 2\\iff r\\ge\\frac{k+2}{2}$，得到 $k=3$ 时 $r=3$，$k=4$ 时 $r\\in\\{3,4\\}$。",
+        hiddenTrap:
+          "打 $3$ 球时甲胜 $2$ 球只领先 $1$ 分（$2-1=1<2$），只有全胜 $3$ 球才满足。",
+        firstAction:
+          "先写不等式 $r-(k-r)\\ge 2\\iff r\\ge\\frac{k+2}{2}$，得到 $k=3$ 时 $r=3$，$k=4$ 时 $r\\in\\{3,4\\}$。",
       },
       {
         signal: "$\\frac{p_4-p_3}{q_4-q_3}=4$ 且 $\\frac{1}{2}<p<1$",
         triggeredModel: "对称性 $q_k(p)=p_k(q)$ + 分式化简",
-        hiddenTrap: "别把 $p_4-p_3$ 直接展开成四次多项式，先提公因式 $p^3$ 并代入 $1-p=q$。",
-        firstAction: "写出 $p_4-p_3=3p^3q$ 与 $q_4-q_3=3q^3p$，约掉 $3pq$ 得 $\\frac{p^2}{q^2}=4$。",
+        hiddenTrap:
+          "别把 $p_4-p_3$ 直接展开成四次多项式，先提公因式 $p^3$ 并代入 $1-p=q$。",
+        firstAction:
+          "写出 $p_4-p_3=3p^3q$ 与 $q_4-q_3=3q^3p$，约掉 $3pq$ 得 $\\frac{p^2}{q^2}=4$。",
       },
       {
         signal: "证明 $p_{2m+1}-q_{2m+1}<p_{2m}-q_{2m}$",
         triggeredModel: "临界状态一步转移（只看第 $2m+1$ 球）",
-        hiddenTrap: "在 $2m$ 球后甲与乙的分差一定是**偶数**！所以不可能出现领先 $1$ 分，只会有“领先 $2$ 分输球掉出”。",
-        firstAction: "记 $a_n(r)=C_n^r p^r q^{n-r}$，写下 $p_{2m+1}=p_{2m}-q\\,a_{2m}(m+1)$。",
+        hiddenTrap:
+          "在 $2m$ 球后甲与乙的分差一定是**偶数**！所以不可能出现领先 $1$ 分，只会有“领先 $2$ 分输球掉出”。",
+        firstAction:
+          "记 $a_n(r)=C_n^r p^r q^{n-r}$，写下 $p_{2m+1}=p_{2m}-q\\,a_{2m}(m+1)$。",
       },
       {
         signal: "证明 $p_{2m}-q_{2m}<p_{2m+2}-q_{2m+2}$",
         triggeredModel: "从 $2m+1$ 再走一步到 $2m+2$ + 组合恒等式",
-        hiddenTrap: "在 $2m+1$ 球后分差一定是**奇数**，故此时是“领先 $1$ 分赢球进入”，且与上一步组合合并需用 $C_{2m+1}^{m+1}=C_{2m}^{m+1}+C_{2m}^m$。",
-        firstAction: "写下 $p_{2m+2}=p_{2m+1}+p\\,a_{2m+1}(m+1)$，代入上一步结论并按 $p-q$ 分组。",
+        hiddenTrap:
+          "在 $2m+1$ 球后分差一定是**奇数**，故此时是“领先 $1$ 分赢球进入”，且与上一步组合合并需用 $C_{2m+1}^{m+1}=C_{2m}^{m+1}+C_{2m}^m$。",
+        firstAction:
+          "写下 $p_{2m+2}=p_{2m+1}+p\\,a_{2m+1}(m+1)$，代入上一步结论并按 $p-q$ 分组。",
       },
     ],
     logicSteps: [
@@ -126,6 +157,84 @@ export const PROBLEM_2025_QG2_MATH_19: FinaleProblem = {
           "继续盯住第 $2m+1$ 球到第 $2m+2$ 球：此时分差必为奇数，所以只会发生“刚好领先 $1$ 分且赢下下一球”而**新进入**达标区；把两步转移拼在一起后，$p^2-q^2=(p-q)(p+q)=p-q$ 自动提取公因式 $p-q$，再用帕斯卡（组合数）加法拆开即可。",
         derivation:
           "前 $2m+1$ 球后甲乙分差为奇数，要使第 $2m+2$ 球后甲至少领先 $2$ 分，除了保持原有达标状态，还新增“$2m+1$ 球后甲恰好领先 $1$ 分（即甲胜 $m+1$ 球）且第 $2m+2$ 球甲胜”。故\n$p_{2m+2}=p_{2m+1}+p\\,a_{2m+1}(m+1)=p_{2m}+p\\,a_{2m+1}(m+1)-q\\,a_{2m}(m+1).$\n同理，乙在 $2m+1$ 球后恰好领先 $1$ 分等价于甲胜 $m$ 球，故\n$q_{2m+2}=q_{2m}+q\\,a_{2m+1}(m)-p\\,a_{2m}(m-1).$\n注意到 $C_{2m+1}^m=C_{2m+1}^{m+1}$ 且 $C_{2m}^{m-1}=C_{2m}^{m+1}$，两式相减整理：\n$(p_{2m+2}-q_{2m+2})-(p_{2m}-q_{2m})=p^m q^m\\left[(p^2-q^2)C_{2m+1}^{m+1}-(p-q)C_{2m}^{m+1}\\right].$\n因为 $p+q=1$，所以 $p^2-q^2=p-q$，上式化简为\n$p^m q^m(p-q)\\left(C_{2m+1}^{m+1}-C_{2m}^{m+1}\\right)=p^m q^m(p-q)C_{2m}^m>0.$\n故 $p_{2m}-q_{2m}<p_{2m+2}-q_{2m+2}$，原双边不等式证毕。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-two-step-transition",
+        title: "双球两步转移直推 $p_{2m+2}-q_{2m+2}$ 法（零组合拆分！）",
+        perspective: "状态转移 · 极简消项",
+        suitableFor: "all",
+        keyIdea:
+          "证右半不等式时跳过第 $2m+1$ 球，直接看第 $2m+1,2m+2$ 两球！只有平局连赢两球才会**新进入**达标区，只有领先 $2$ 分连输两球才会**掉出**；两式相减后 $C_{2m}^{m+1}$ 项竟然奇迹般全部归零！",
+        derivation:
+          "从第 $2m$ 球直接跃迁到第 $2m+2$ 球，考察甲的“至少领先 $2$ 分”事件变化（$2m$ 球后分差必为偶数）：\n- **新进入**：$2m$ 球后平分（甲胜 $m$ 球），且后两球全胜（概率 $p^2$）；\n- **掉出**：$2m$ 球后恰好领先 $2$ 分（甲胜 $m+1$ 球），且后两球全负（概率 $q^2$）。\n（其他任何分差与后两球组合均不会跨越 $2$ 分线！）故直接写出：\n$p_{2m+2}=p_{2m}+p^2 a_{2m}(m)-q^2 a_{2m}(m+1).$\n由对称性把 $p,q$ 互换并利用 $a_{2m}$ 中甲胜 $m-1$ 球等价于乙胜 $m+1$ 球：\n$q_{2m+2}=q_{2m}+q^2 a_{2m}(m)-p^2 a_{2m}(m-1).$\n两式相减并代入 $C_{2m}^{m-1}=C_{2m}^{m+1}$：\n$(p_{2m+2}-q_{2m+2})-(p_{2m}-q_{2m})=(p^2-q^2)C_{2m}^m p^m q^m+\\left[p^2 C_{2m}^{m-1}p^{m-1}q^{m+1}-q^2 C_{2m}^{m+1}p^{m+1}q^{m-1}\\right].$\n方括号内两项系数完全相等且符号相反，**瞬间抵消为零**！再由 $p+q=1$ 得：\n$(p_{2m+2}-q_{2m+2})-(p_{2m}-q_{2m})=(p-q)C_{2m}^m p^m q^m>0.$\n故 $p_{2m}-q_{2m}<p_{2m+2}-q_{2m+2}$，全题核心论证缩至三行！",
+        prosAndCons:
+          "不需要使用 $C_{2m+1}^{m+1}=C_{2m}^{m+1}+C_{2m}^m$ 拆项，直接两步转移后对称项全部归零，堪比满分神技！",
+        visualLinks: [
+          {
+            label: "独立事件实验室",
+            route: "/probability-independence",
+            usageTip:
+              "核对后两球全胜概率 $p^2$ 与全负概率 $q^2$ 的独立乘积计算。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "两步（双球）状态跨越转移",
+              textbookModule:
+                "必修第二册 · 独立事件 + 选择性必修第三册 · 二项分布",
+              coreIdea:
+                "一次观察两球可将分差变化限定在 $\\{-2,0,+2\\}$，直接锁定跨越 $2$ 分线的两种情形。",
+              relatedRoute: "/probability-independence",
+              relatedRouteLabel: "打开独立事件实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（跳过 $2m+1$ 球直接看 $2m\\to 2m+2$）：掉出项 $p^{m+1}q^{m+1}C_{2m}^{m+1}$ 正负完全对消！",
+          ],
+          disguises: [
+            "注意核查 $2m$ 球后甲领先 $4$ 分或落后 $2$ 分时，打两球后是否会跨越“至少领先 $2$ 分”边界（都不会！）。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "从 $2m$ 球直跳 $2m+2$ 球（分差变化 $\\in\\{-2,0,+2\\}$）",
+            triggeredModel: "边界进出法",
+            hiddenTrap:
+              "切勿漏检查分差为 $0$ 连赢两球（进入）与分差为 $+2$ 连输两球（掉出）。",
+            firstAction: "写 $p_{2m+2}-p_{2m}=p^2 a_{2m}(m)-q^2 a_{2m}(m+1)$。",
+          },
+          {
+            signal: "对称相减 $p_{2m+2}-q_{2m+2}$",
+            triggeredModel: "对称抵消 + $p+q=1$",
+            hiddenTrap:
+              "注意 $p^2\\cdot p^{m-1}q^{m+1}=p^{m+1}q^{m+1}=q^2\\cdot p^{m+1}q^{m-1}$。",
+            firstAction:
+              "消掉 $C_{2m}^{m+1}$ 项，余下 $(p-q)C_{2m}^m p^m q^m>0$。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "写出 $2m\\to 2m+2$ 的两步状态转移式",
+            scorePoint: "两步跨越",
+            isDecisiveMove: true,
+            motivation:
+              "一次性看两球使分差保持偶数，只剩平分连赢进入和领先 $2$ 分连输掉出两种跨越路径。",
+            derivation:
+              "$p_{2m+2}=p_{2m}+p^2 a_{2m}(m)-q^2 a_{2m}(m+1)$，$q_{2m+2}=q_{2m}+q^2 a_{2m}(m)-p^2 a_{2m}(m-1)$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "两式相减完成零拆分抵消证毕",
+            scorePoint: "神技收尾",
+            derivation:
+              "相减后 $C_{2m}^{m+1}$ 项完全归零，由 $p+q=1$ 得 $(p_{2m+2}-q_{2m+2})-(p_{2m}-q_{2m})=(p-q)C_{2m}^m p^m q^m>0$。",
+          },
+        ],
       },
     ],
     hintCards: [
@@ -174,7 +283,8 @@ export const PROBLEM_2025_QG2_MATH_19: FinaleProblem = {
         prompt:
           "请写出 $p_3$ 和 $p_4$（用 $p$ 表示），再结合对称性算出 $\\frac{p_4-p_3}{q_4-q_3}=4$ 时 $p$ 的值。",
         expectedKeywords: ["p^3", "4p^3", "2/3", "3p^3q"],
-        successFeedback: "完全正确！$p_4-p_3=3p^3q$，对称得 $q_4-q_3=3q^3p$，比值 $\\frac{p^2}{q^2}=4$ 立得 $p=\\frac{2}{3}$。",
+        successFeedback:
+          "完全正确！$p_4-p_3=3p^3q$，对称得 $q_4-q_3=3q^3p$，比值 $\\frac{p^2}{q^2}=4$ 立得 $p=\\frac{2}{3}$。",
         diagnostics: {
           missed_condition:
             "注意是“甲比乙至少多 $2$ 分”，$k=3$ 时甲赢 $2$ 球输 $1$ 球只多 $1$ 分，不算达标。",
@@ -192,7 +302,8 @@ export const PROBLEM_2025_QG2_MATH_19: FinaleProblem = {
         prompt:
           "设 $a_n(r)=C_n^r p^r q^{n-r}$。从第 $2m$ 球到第 $2m+1$ 球，为什么 $p_{2m+1}$ 比 $p_{2m}$ 小？差额恰好是哪一项？",
         expectedKeywords: ["q", "m+1", "a_{2m}", "偶数", "掉出", "输"],
-        successFeedback: "非常透彻！偶数分差不可能一步增加到 $\\ge 2$，只可能由领先 $2$ 分输球掉出：$p_{2m+1}=p_{2m}-q\\,a_{2m}(m+1)$。",
+        successFeedback:
+          "非常透彻！偶数分差不可能一步增加到 $\\ge 2$，只可能由领先 $2$ 分输球掉出：$p_{2m+1}=p_{2m}-q\\,a_{2m}(m+1)$。",
         diagnostics: {
           missed_condition:
             "算一算 $2m$ 个球打完后甲乙得分差的奇偶性：若甲赢 $r$ 球，分差是 $2r-2m$，一定是偶数！",
@@ -210,7 +321,8 @@ export const PROBLEM_2025_QG2_MATH_19: FinaleProblem = {
         prompt:
           "用对称性写出 $q_{2m+1}$ 后做差，左边出现 $(q-p)$ 为什么小于 $0$？右边合并时用哪条组合恒等式收尾？",
         expectedKeywords: ["q-p", "p-q", "C_{2m}^{m}", "p+q=1", "组合", "正"],
-        successFeedback: "完美收官！$p>\\frac{1}{2}>q$ 让左半为负；右半借助 $p^2-q^2=p-q$ 和 $C_{2m+1}^{m+1}-C_{2m}^{m+1}=C_{2m}^m$ 立得为正。",
+        successFeedback:
+          "完美收官！$p>\\frac{1}{2}>q$ 让左半为负；右半借助 $p^2-q^2=p-q$ 和 $C_{2m+1}^{m+1}-C_{2m}^{m+1}=C_{2m}^m$ 立得为正。",
         diagnostics: {
           missed_condition:
             "回头看题干括号里的范围：$\\frac{1}{2}<p<1$，所以 $q=1-p<\\frac{1}{2}<p$，$q-p<0$！",

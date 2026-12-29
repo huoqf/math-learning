@@ -5,6 +5,13 @@ import {
   QG1_2025_Q08_M_XY,
   QG1_2025_Q08_M_XZ,
   QG1_2025_Q08_M_YZ,
+  QG2_2025_Q11_SLOPE_REF,
+  QG2_2025_Q16_AREA_MAX,
+  QG2_2025_Q16_CHORD_REF,
+  QG2_2025_Q16_K_PEAK,
+  QG2_2025_Q16_K_TANGENT,
+  XKB1_2024_Q11_PEAK_X,
+  XKB1_2024_Q11_PEAK_Y,
   calcQ6Metrics,
   calcQ11Metrics,
   calcQ18Metrics,
@@ -13,6 +20,10 @@ import {
   calc2026Qg2Q18Metrics,
   calc2025Qg1Q08Metrics,
   calc2025Qg1Q10Metrics,
+  calc2025Qg2Q11Metrics,
+  calc2025Qg2Q16Metrics,
+  calc2024Xkb1Q07Metrics,
+  calc2024Xkb1Q11Metrics,
 } from "@/math/gaokao2026Visuals";
 
 describe("gaokao2026Visuals 纯数学计算核验", () => {
@@ -131,5 +142,68 @@ describe("gaokao2026Visuals 纯数学计算核验", () => {
     expect(tilted.dotEAEB).toBeCloseTo(0, 6);
     expect(tilted.lenAB).toBeGreaterThan(6);
     expect(tilted.prodAEBE).toBeGreaterThan(18);
+  });
+
+  it("2025 二卷 Q11：a=√2, b/a=2√3 时 ∠A₁MA₂=30°、e=√13、|MA₁|/|MA₂|=2/√3≠2、S=8√3", () => {
+    const m = calc2025Qg2Q11Metrics(Math.SQRT2, QG2_2025_Q11_SLOPE_REF);
+    expect(m.angleA1MA2Deg).toBeCloseTo(30, 5);
+    expect(m.angleNA1MDeg).toBeCloseTo(150, 5);
+    expect(m.e).toBeCloseTo(Math.sqrt(13), 6);
+    expect(m.ratioMA1ToMA2).toBeCloseTo(2 / Math.sqrt(3), 5);
+    expect(m.area).toBeCloseTo(8 * Math.sqrt(3), 5);
+    expect(m.isExamAngle).toBe(true);
+    expect(m.isExamArea).toBe(true);
+  });
+
+  it("2025 二卷 Q16：k=√6/2 取最大面积 √2 且 |AB|=√5；容差收紧后 0.70/0.707/0.715 严格区分", () => {
+    const peak = calc2025Qg2Q16Metrics(QG2_2025_Q16_K_PEAK);
+    expect(peak.state).toBe("secant");
+    expect(peak.intersectCount).toBe(2);
+    expect(peak.area).toBeCloseTo(QG2_2025_Q16_AREA_MAX, 6);
+    expect(peak.chordLen).toBeCloseTo(QG2_2025_Q16_CHORD_REF, 6);
+    expect(peak.isPeakArea).toBe(true);
+
+    const tan = calc2025Qg2Q16Metrics(QG2_2025_Q16_K_TANGENT);
+    expect(tan.state).toBe("tangent");
+    expect(tan.intersectCount).toBe(1);
+
+    expect(calc2025Qg2Q16Metrics(0.7).state).toBe("disjoint");
+    expect(calc2025Qg2Q16Metrics(0.715).state).toBe("secant");
+  });
+
+  it("2024 一卷 Q7：精确 6 个交点且均满足方程，全区间扫描计数为 6", () => {
+    const full = calc2024Xkb1Q07Metrics(2 * Math.PI);
+    expect(full.roots).toHaveLength(6);
+    expect(full.crossedCount).toBe(6);
+    for (const r of full.roots) {
+      expect(
+        Math.abs(2 * Math.sin(3 * r.x - Math.PI / 6) - Math.sin(r.x)),
+      ).toBeLessThan(1e-6);
+    }
+
+    const start = calc2024Xkb1Q07Metrics(0);
+    expect(start.crossedCount).toBe(0);
+  });
+
+  it("2024 一卷 Q11：距离积恒为 4，x=1.5 冲破 y=1，(2,1) 与 (2√2,0) 精确落曲线上", () => {
+    const counter = calc2024Xkb1Q11Metrics(1.5);
+    expect(counter.product).toBeCloseTo(4, 6);
+    expect(counter.y0).toBeCloseTo(Math.sqrt(207) / 14, 6);
+    expect(counter.exceedsOne).toBe(true);
+    expect(counter.y0).toBeLessThanOrEqual(counter.envelopeY + 1e-9);
+
+    expect(XKB1_2024_Q11_PEAK_X).toBeGreaterThan(1.5);
+    expect(XKB1_2024_Q11_PEAK_X).toBeLessThan(2);
+    expect(XKB1_2024_Q11_PEAK_Y).toBeGreaterThan(counter.y0);
+
+    const at2 = calc2024Xkb1Q11Metrics(2.0);
+    expect(at2.product).toBeCloseTo(4, 6);
+    expect(at2.y0).toBeCloseTo(1, 6);
+    expect(at2.isAt2One).toBe(true);
+
+    const right = calc2024Xkb1Q11Metrics(2 * Math.SQRT2);
+    expect(right.product).toBeCloseTo(4, 6);
+    expect(right.y0).toBeCloseTo(0, 6);
+    expect(right.isAtRightVertex).toBe(true);
   });
 });

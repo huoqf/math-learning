@@ -1,6 +1,6 @@
 /**
  * @file src/math/gaokao2026Visuals.ts
- * @description 高考真题专属数形结合动态实验台纯数学计算层（覆盖 2026 全国一卷、2026 全国二卷、2025 全国一卷）。
+ * @description 高考真题专属数形结合动态实验台纯数学计算层（覆盖 2026 一/二卷、2025 一/二卷、2024 新课标 I 卷）。
  * 严禁引入 React / DOM / window / 全局 Store。
  */
 
@@ -92,7 +92,11 @@ export interface Q11Metrics {
 
 export const Q11_MAX_SUM_REF = (2 * Math.sqrt(21)) / 3;
 
-export const Q11_CENTERS: readonly { id: "C1" | "C2" | "C3"; cx: number; cy: number }[] = [
+export const Q11_CENTERS: readonly {
+  id: "C1" | "C2" | "C3";
+  cx: number;
+  cy: number;
+}[] = [
   { id: "C1", cx: -1, cy: 0 },
   { id: "C2", cx: 1, cy: 0 },
   { id: "C3", cx: 0, cy: Math.sqrt(3) },
@@ -271,7 +275,12 @@ export function calcQ19Metrics(rawX0: number, rawMode: number): Q19Metrics {
           { left: x0, right: rightX, leftClosed: false, rightClosed: false },
         ],
         dIntervals: [
-          { left: 0, right: rightX - x0, leftClosed: false, rightClosed: false },
+          {
+            left: 0,
+            right: rightX - x0,
+            leftClosed: false,
+            rightClosed: false,
+          },
         ],
         dFormulaText: `(0, ${fmtBound(rightX - x0)})`,
         includesZeroClosed: false,
@@ -326,8 +335,12 @@ export function calcQ19Metrics(rawX0: number, rawMode: number): Q19Metrics {
       x0,
       fnMode,
       fx0,
-      xIntervals: [{ left: x0, right: 0, leftClosed: false, rightClosed: false }],
-      dIntervals: [{ left: 0, right: -x0, leftClosed: false, rightClosed: false }],
+      xIntervals: [
+        { left: x0, right: 0, leftClosed: false, rightClosed: false },
+      ],
+      dIntervals: [
+        { left: 0, right: -x0, leftClosed: false, rightClosed: false },
+      ],
       dFormulaText: `(0, ${fmtBound(-x0)})`,
       includesZeroClosed: false,
     };
@@ -354,8 +367,12 @@ export function calcQ19Metrics(rawX0: number, rawMode: number): Q19Metrics {
     x0: 0,
     fnMode,
     fx0: 0,
-    xIntervals: [{ left: null, right: 0, leftClosed: false, rightClosed: false }],
-    dIntervals: [{ left: null, right: 0, leftClosed: false, rightClosed: false }],
+    xIntervals: [
+      { left: null, right: 0, leftClosed: false, rightClosed: false },
+    ],
+    dIntervals: [
+      { left: null, right: 0, leftClosed: false, rightClosed: false },
+    ],
     dFormulaText: "(-\\infty, 0)",
     includesZeroClosed: false,
   };
@@ -382,7 +399,10 @@ export interface Qg2Q11Metrics {
   readonly minPointA: Point2D | null;
 }
 
-export function calc2026Qg2Q11Metrics(rawK: number, rawY0: number): Qg2Q11Metrics {
+export function calc2026Qg2Q11Metrics(
+  rawK: number,
+  rawY0: number,
+): Qg2Q11Metrics {
   const k = Math.max(0.4, rawK);
   const y0 = rawY0;
   const discriminant = 64 - 32 * k * k;
@@ -483,7 +503,10 @@ export interface Qg2Q18Metrics {
   readonly eqConst: number;
 }
 
-export function calc2026Qg2Q18Metrics(rawT: number, rawTheta: number): Qg2Q18Metrics {
+export function calc2026Qg2Q18Metrics(
+  rawT: number,
+  rawTheta: number,
+): Qg2Q18Metrics {
   const t = Math.max(0.5, rawT);
   const theta = Math.min(2.95, Math.max(0.2, rawTheta));
   const x0 = Math.SQRT2 * Math.cos(theta);
@@ -541,7 +564,11 @@ export function calc2026Qg2Q18Metrics(rawT: number, rawTheta: number): Qg2Q18Met
   };
 }
 
-export function sample2026Qg2Q18Parabola(t: number, yMax = 2.6, steps = 80): readonly Point2D[] {
+export function sample2026Qg2Q18Parabola(
+  t: number,
+  yMax = 2.6,
+  steps = 80,
+): readonly Point2D[] {
   const safeT = Math.max(0.5, t);
   const pts: Point2D[] = [];
   for (let i = 0; i <= steps; i += 1) {
@@ -681,5 +708,312 @@ export function calc2025Qg1Q10Metrics(rawM: number): Qg125Q10Metrics {
     lenBE,
     prodAEBE,
     dotEAEB,
+  };
+}
+
+// ── 2025 全国二卷 Q11：双曲线渐近线交焦点圆与平行四边形 NA₁MA₂ ──
+
+export const QG2_2025_Q11_SLOPE_REF = 2 * Math.sqrt(3);
+
+export interface Qg225Q11Metrics {
+  readonly a: number;
+  readonly b: number;
+  readonly c: number;
+  readonly slopeRatio: number;
+  readonly e: number;
+  readonly A1: Point2D;
+  readonly A2: Point2D;
+  readonly F1: Point2D;
+  readonly F2: Point2D;
+  readonly M: Point2D;
+  readonly N: Point2D;
+  readonly angleA1MA2Rad: number;
+  readonly angleA1MA2Deg: number;
+  readonly angleNA1MDeg: number;
+  readonly lenMA1: number;
+  readonly lenMA2: number;
+  readonly ratioMA1ToMA2: number;
+  readonly area: number;
+  readonly isExamAngle: boolean;
+  readonly isExamArea: boolean;
+}
+
+export function calc2025Qg2Q11Metrics(
+  rawA: number,
+  rawSlopeRatio: number,
+): Qg225Q11Metrics {
+  const a = Math.max(0.5, rawA);
+  const slopeRatio = Math.max(0.4, rawSlopeRatio);
+  const b = a * slopeRatio;
+  const c = Math.hypot(a, b);
+  const e = c / a;
+
+  const A1: Point2D = { x: -a, y: 0 };
+  const A2: Point2D = { x: a, y: 0 };
+  const F1: Point2D = { x: -c, y: 0 };
+  const F2: Point2D = { x: c, y: 0 };
+  const M: Point2D = { x: a, y: b };
+  const N: Point2D = { x: -a, y: -b };
+
+  const angleA1MA2Rad = Math.atan((2 * a) / b);
+  const angleA1MA2Deg = (angleA1MA2Rad * 180) / Math.PI;
+  const angleNA1MDeg = 180 - angleA1MA2Deg;
+  const lenMA1 = Math.hypot(2 * a, b);
+  const lenMA2 = b;
+  const ratioMA1ToMA2 = lenMA1 / lenMA2;
+  const area = 2 * a * b;
+
+  const isExamAngle = Math.abs(angleA1MA2Deg - 30) < 0.5;
+  const isExamArea = isExamAngle && Math.abs(a - Math.SQRT2) < 0.02;
+
+  return {
+    a,
+    b,
+    c,
+    slopeRatio,
+    e,
+    A1,
+    A2,
+    F1,
+    F2,
+    M,
+    N,
+    angleA1MA2Rad,
+    angleA1MA2Deg,
+    angleNA1MDeg,
+    lenMA1,
+    lenMA2,
+    ratioMA1ToMA2,
+    area,
+    isExamAngle,
+    isExamArea,
+  };
+}
+
+// ── 2025 全国二卷 Q16：椭圆 x²/4 + y²/2 = 1 过定点 (0,-2) 动直线与最大面积临界 ──
+
+export const QG2_2025_Q16_K_TANGENT = Math.SQRT1_2;
+export const QG2_2025_Q16_K_PEAK = Math.sqrt(1.5);
+export const QG2_2025_Q16_AREA_MAX = Math.SQRT2;
+export const QG2_2025_Q16_CHORD_REF = Math.sqrt(5);
+
+export type Qg225Q16State = "disjoint" | "tangent" | "secant";
+
+export interface Qg225Q16Metrics {
+  readonly k: number;
+  readonly P: Point2D;
+  readonly state: Qg225Q16State;
+  readonly intersectCount: 0 | 1 | 2;
+  readonly discriminant: number;
+  readonly A: Point2D | null;
+  readonly B: Point2D | null;
+  readonly H: Point2D;
+  readonly distOrigin: number;
+  readonly dx: number;
+  readonly area: number;
+  readonly chordLen: number;
+  readonly isPeakArea: boolean;
+}
+
+export function calc2025Qg2Q16Metrics(rawK: number): Qg225Q16Metrics {
+  const k = rawK;
+  const P: Point2D = { x: 0, y: -2 };
+  const denom = 1 + 2 * k * k;
+  const discriminant = 16 * (2 * k * k - 1);
+  const distOrigin = 2 / Math.sqrt(1 + k * k);
+  const H: Point2D = {
+    x: (2 * k) / (1 + k * k),
+    y: -2 / (1 + k * k),
+  };
+
+  if (Math.abs(k - QG2_2025_Q16_K_TANGENT) < 0.005) {
+    const xT = (4 * k) / denom;
+    const yT = k * xT - 2;
+    return {
+      k,
+      P,
+      state: "tangent",
+      intersectCount: 1,
+      discriminant: 0,
+      A: { x: xT, y: yT },
+      B: null,
+      H,
+      distOrigin,
+      dx: 0,
+      area: 0,
+      chordLen: 0,
+      isPeakArea: false,
+    };
+  }
+
+  if (k < QG2_2025_Q16_K_TANGENT - 0.005) {
+    return {
+      k,
+      P,
+      state: "disjoint",
+      intersectCount: 0,
+      discriminant,
+      A: null,
+      B: null,
+      H,
+      distOrigin,
+      dx: 0,
+      area: 0,
+      chordLen: 0,
+      isPeakArea: false,
+    };
+  }
+
+  const root = Math.sqrt(Math.max(0, 2 * k * k - 1));
+  const x1 = (4 * k - 2 * root) / denom;
+  const x2 = (4 * k + 2 * root) / denom;
+  const A: Point2D = { x: x1, y: k * x1 - 2 };
+  const B: Point2D = { x: x2, y: k * x2 - 2 };
+  const dx = (4 * root) / denom;
+  const area = dx;
+  const chordLen = Math.sqrt(1 + k * k) * dx;
+  const isPeakArea = Math.abs(k - QG2_2025_Q16_K_PEAK) < 0.008;
+
+  return {
+    k,
+    P,
+    state: "secant",
+    intersectCount: 2,
+    discriminant,
+    A,
+    B,
+    H,
+    distOrigin,
+    dx,
+    area,
+    chordLen,
+    isPeakArea,
+  };
+}
+
+// ── 2024 新课标 I 卷 Q7：y = sin(x) 与 y = 2sin(3x - π/6) 在 [0, 2π] 的 6 个交点 ──
+
+export interface Xkb124Q07Metrics {
+  readonly x0: number;
+  readonly y1: number;
+  readonly y2: number;
+  readonly diff: number;
+  readonly roots: readonly Point2D[];
+  readonly crossedCount: number;
+  readonly totalCount: number;
+  readonly nearRoot: boolean;
+}
+
+function evalXkb124Q07Diff(x: number): number {
+  return 2 * Math.sin(3 * x - Math.PI / 6) - Math.sin(x);
+}
+
+const XKB1_2024_Q07_BRACKETS: readonly [number, number][] = [
+  [0, (2 * Math.PI) / 9],
+  [(2 * Math.PI) / 9, (5 * Math.PI) / 9],
+  [(5 * Math.PI) / 9, (8 * Math.PI) / 9],
+  [(8 * Math.PI) / 9, (11 * Math.PI) / 9],
+  [(11 * Math.PI) / 9, (14 * Math.PI) / 9],
+  [(14 * Math.PI) / 9, (17 * Math.PI) / 9],
+];
+
+export const XKB1_2024_Q07_ROOTS: readonly Point2D[] =
+  XKB1_2024_Q07_BRACKETS.map(([a, b]) => {
+    let lo = a;
+    let hi = b;
+    const fLo = evalXkb124Q07Diff(lo);
+    for (let i = 0; i < 50; i += 1) {
+      const mid = (lo + hi) * 0.5;
+      const fMid = evalXkb124Q07Diff(mid);
+      if (fLo * fMid <= 0) hi = mid;
+      else lo = mid;
+    }
+    const rx = (lo + hi) * 0.5;
+    return { x: rx, y: Math.sin(rx) };
+  });
+
+export function calc2024Xkb1Q07Metrics(rawX0: number): Xkb124Q07Metrics {
+  const x0 = Math.min(2 * Math.PI, Math.max(0, rawX0));
+  const y1 = Math.sin(x0);
+  const y2 = 2 * Math.sin(3 * x0 - Math.PI / 6);
+  const diff = y2 - y1;
+  const crossedCount = XKB1_2024_Q07_ROOTS.filter(
+    (r) => r.x <= x0 + 1e-3,
+  ).length;
+  const nearRoot = XKB1_2024_Q07_ROOTS.some((r) => Math.abs(r.x - x0) < 0.04);
+
+  return {
+    x0,
+    y1,
+    y2,
+    diff,
+    roots: XKB1_2024_Q07_ROOTS,
+    crossedCount,
+    totalCount: XKB1_2024_Q07_ROOTS.length,
+    nearRoot,
+  };
+}
+
+// ── 2024 新课标 I 卷 Q11：丝带曲线 (x+2)√((x-2)²+y²) = 4 ──
+
+function solveXkb124Q11PeakX(): number {
+  let lo = 1.0;
+  let hi = 2.0;
+  for (let i = 0; i < 50; i += 1) {
+    const mid = (lo + hi) * 0.5;
+    const val = mid * mid * mid + 4 * mid * mid - 16;
+    if (val < 0) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) * 0.5;
+}
+
+export function evalXkb124Q11UpperY(x: number): number {
+  if (x <= -2 || x * x > 8 + 1e-9) return NaN;
+  return (Math.abs(x) * Math.sqrt(Math.max(0, 8 - x * x))) / (x + 2);
+}
+
+export const XKB1_2024_Q11_PEAK_X = solveXkb124Q11PeakX();
+export const XKB1_2024_Q11_PEAK_Y = evalXkb124Q11UpperY(XKB1_2024_Q11_PEAK_X);
+
+export interface Xkb124Q11Metrics {
+  readonly x0: number;
+  readonly y0: number;
+  readonly P: Point2D;
+  readonly D: Point2D;
+  readonly F: Point2D;
+  readonly distPF: number;
+  readonly distPD: number;
+  readonly product: number;
+  readonly envelopeY: number;
+  readonly exceedsOne: boolean;
+  readonly isAt2One: boolean;
+  readonly isAtRightVertex: boolean;
+}
+
+export function calc2024Xkb1Q11Metrics(rawX0: number): Xkb124Q11Metrics {
+  const x0 = Math.min(2 * Math.SQRT2, Math.max(-1.2, rawX0));
+  const y0 = evalXkb124Q11UpperY(x0);
+  const P: Point2D = { x: x0, y: y0 };
+  const D: Point2D = { x: -2, y: y0 };
+  const F: Point2D = { x: 2, y: 0 };
+  const distPF = Math.hypot(x0 - 2, y0);
+  const distPD = x0 + 2;
+  const product = distPF * distPD;
+  const envelopeY = 4 / (x0 + 2);
+
+  return {
+    x0,
+    y0,
+    P,
+    D,
+    F,
+    distPF,
+    distPD,
+    product,
+    envelopeY,
+    exceedsOne: x0 > 0 && y0 > 1 + 1e-4,
+    isAt2One: Math.abs(x0 - 2) < 0.015,
+    isAtRightVertex: Math.abs(x0 - 2 * Math.SQRT2) < 0.015,
   };
 }

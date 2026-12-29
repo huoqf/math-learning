@@ -1,10 +1,11 @@
 /**
  * @file src/data/gaokaoFinale/visualLabs.ts
  * @description 高考真题专属「数形结合」动态实验台注册表与路由校验纯函数（SSOT）。
- * 覆盖 2026 全国一卷（Q6/Q11/Q18/Q19）、2026 全国二卷（Q11/Q18）、2025 全国一卷（Q8/Q10）。
+ * 覆盖 2026 全国一/二卷、2025 全国一/二卷、2024 新课标 I 卷（共 12 题）。
  */
 
-export type GaokaoVisualPaperGroup = "2026-qg1" | "2026-qg2" | "2025-qg1";
+export type GaokaoVisualPaperGroup =
+  "2026-qg1" | "2026-qg2" | "2025-qg1" | "2025-qg2" | "2024-xkb1";
 
 export type GaokaoVisualLabId =
   | "2026-qg1-math-06"
@@ -14,18 +15,25 @@ export type GaokaoVisualLabId =
   | "2026-qg2-math-11"
   | "2026-qg2-math-18"
   | "2025-qg1-math-08"
-  | "2025-qg1-math-10";
+  | "2025-qg1-math-10"
+  | "2025-qg2-math-11"
+  | "2025-qg2-math-16"
+  | "2024-xkb1-math-07"
+  | "2024-xkb1-math-11";
 
 export interface GaokaoVisualPaperGroupEntry {
   readonly key: GaokaoVisualPaperGroup;
   readonly label: string;
 }
 
-export const GAOKAO_VISUAL_PAPER_GROUPS: readonly GaokaoVisualPaperGroupEntry[] = [
-  { key: "2026-qg1", label: "2026 一卷" },
-  { key: "2026-qg2", label: "2026 二卷" },
-  { key: "2025-qg1", label: "2025 一卷" },
-];
+export const GAOKAO_VISUAL_PAPER_GROUPS: readonly GaokaoVisualPaperGroupEntry[] =
+  [
+    { key: "2026-qg1", label: "2026 一卷" },
+    { key: "2026-qg2", label: "2026 二卷" },
+    { key: "2025-qg1", label: "2025 一卷" },
+    { key: "2025-qg2", label: "2025 二卷" },
+    { key: "2024-xkb1", label: "2024 一卷" },
+  ];
 
 export interface GaokaoVisualLabEntry {
   readonly id: GaokaoVisualLabId;
@@ -128,6 +136,50 @@ export const GAOKAO_VISUAL_LABS: readonly GaokaoVisualLabEntry[] = [
     route: "/gaokao-finale-visual?id=2025-qg1-math-10",
     summary:
       "转动过焦点 $F(\\frac{3}{2},0)$ 的弦 $AB$，动态验证 $|AD|=|AF|$、$|AB|\\ge 6$、$\\angle AEB=90^\\circ$ 与 $|AE|\\cdot|BE|\\ge 18$。",
+  },
+  {
+    id: "2025-qg2-math-11",
+    problemId: "2025-qg2-math-11",
+    paperGroup: "2025-qg2",
+    paperLabel: "2025 二卷",
+    tabLabel: "Q11 双曲线圆",
+    title: "双曲线渐近线交焦点圆与平行四边形面积",
+    route: "/gaokao-finale-visual?id=2025-qg2-math-11",
+    summary:
+      "调节实半轴 $a$ 与渐近线斜率 $b/a$，直观验证交点 $M(a,b)$、平行四边形 $NA_1MA_2$、离心率 $\\sqrt{13}$ 与面积 $8\\sqrt{3}$。",
+  },
+  {
+    id: "2025-qg2-math-16",
+    problemId: "2025-qg2-math-16",
+    paperGroup: "2025-qg2",
+    paperLabel: "2025 二卷",
+    tabLabel: "Q16 椭圆面积",
+    title: "椭圆过定点动直线割弦与最大面积临界",
+    route: "/gaokao-finale-visual?id=2025-qg2-math-16",
+    summary:
+      "滑动斜率 $k$ 跨过相切临界 $\\frac{\\sqrt{2}}{2}$ 与面积峰值 $\\frac{\\sqrt{6}}{2}$，动态验证 $S_{\\max}=\\sqrt{2}$ 与 $|AB|=\\sqrt{5}$。",
+  },
+  {
+    id: "2024-xkb1-math-07",
+    problemId: "2024-xkb1-math-07",
+    paperGroup: "2024-xkb1",
+    paperLabel: "2024 一卷",
+    tabLabel: "Q7 双弦交点",
+    title: "快慢正弦曲线穿越带与 [0,2π] 六交点扫描",
+    route: "/gaokao-finale-visual?id=2024-xkb1-math-07",
+    summary:
+      "拖动扫描线 $x_0$ 实时统计 $y=\\sin x$ 与 $y=2\\sin(3x-\\frac{\\pi}{6})$ 在 $[-1,1]$ 穿越带内的 $6$ 个精确交点。",
+  },
+  {
+    id: "2024-xkb1-math-11",
+    problemId: "2024-xkb1-math-11",
+    paperGroup: "2024-xkb1",
+    paperLabel: "2024 一卷",
+    tabLabel: "Q11 丝带曲线",
+    title: "距离之积定值丝带曲线与冲破 y=1 反例",
+    route: "/gaokao-finale-visual?id=2024-xkb1-math-11",
+    summary:
+      "拖动横坐标 $x_0$ 实时验证 $|PF|\\cdot|PD|=4$、上包络 $y=\\frac{4}{x+2}$ 与第一象限 $y>1$ 的反例峰值。",
   },
 ];
 

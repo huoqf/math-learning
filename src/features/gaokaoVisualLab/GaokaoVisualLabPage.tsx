@@ -1,6 +1,6 @@
 /**
  * @file src/features/gaokaoVisualLab/GaokaoVisualLabPage.tsx
- * @description 高考真题数形结合专属动态实验台（覆盖 2026 一卷 / 2026 二卷 / 2025 一卷共 8 题），支持与原题拆解双向直达。
+ * @description 高考真题数形结合专属动态实验台（覆盖 2026 一/二卷、2025 一/二卷、2024 一卷共 12 题），支持与原题拆解双向直达。
  */
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -49,17 +49,29 @@ const LAB_VIEW_RANGES: Record<
   "2026-qg2-math-18": { xRange: [-6.0, 5.5], yRange: [-3.6, 3.6] },
   "2025-qg1-math-08": { xRange: [-1.2, 11.2], yRange: [-10.0, 10.5] },
   "2025-qg1-math-10": { xRange: [-2.8, 7.2], yRange: [-6.0, 6.2] },
+  "2025-qg2-math-11": { xRange: [-6.5, 6.5], yRange: [-6.0, 6.0] },
+  "2025-qg2-math-16": { xRange: [-3.2, 3.2], yRange: [-2.6, 2.2] },
+  "2024-xkb1-math-07": { xRange: [-0.4, 6.8], yRange: [-2.6, 2.6] },
+  "2024-xkb1-math-11": { xRange: [-2.6, 3.6], yRange: [-2.8, 2.8] },
 };
 
 const LAB_FORMULAS: Record<GaokaoVisualLabId, string> = {
   "2026-qg1-math-06": "f(x)=\\frac{x+2}{e^x+a},\\quad e^x+1\\ge x+2",
-  "2026-qg1-math-11": "s_i=2\\sqrt{1-d_i^2},\\quad S_{\\max}=\\frac{2\\sqrt{21}}{3}",
-  "2026-qg1-math-18": "\\frac{x^2}{4}+\\frac{y^2}{3}=1,\\quad k\\cdot k_{QR}=-\\frac{3}{4}",
+  "2026-qg1-math-11":
+    "s_i=2\\sqrt{1-d_i^2},\\quad S_{\\max}=\\frac{2\\sqrt{21}}{3}",
+  "2026-qg1-math-18":
+    "\\frac{x^2}{4}+\\frac{y^2}{3}=1,\\quad k\\cdot k_{QR}=-\\frac{3}{4}",
   "2026-qg1-math-19": "D(x_0)=\\{d\\in\\mathbb{R}\\mid f(x_0+d)>f(x_0)\\}",
   "2026-qg2-math-11": "y^2=8x,\\; y=k(x+1),\\; S_{\\min}=\\frac{\\sqrt{3}}{15}",
   "2026-qg2-math-18": "(t^2-2)x^2+4tx+2t^2y^2-2t^2=0",
   "2025-qg1-math-08": "2+\\log_2 x=3+\\log_3 y=5+\\log_5 z=m",
   "2025-qg1-math-10": "y^2=6x,\\; |AB|\\ge 6,\\; |AE|\\cdot|BE|\\ge 18",
+  "2025-qg2-math-11":
+    "\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1,\\; M(a,b),\\; e=\\sqrt{13}",
+  "2025-qg2-math-16":
+    "\\frac{x^2}{4}+\\frac{y^2}{2}=1,\\; S_{\\max}=\\sqrt{2},\\; |AB|=\\sqrt{5}",
+  "2024-xkb1-math-07": "y=\\sin x,\\quad y=2\\sin(3x-\\frac{\\pi}{6}),\\; N=6",
+  "2024-xkb1-math-11": "(x+2)\\sqrt{(x-2)^2+y^2}=4,\\; y_0\\le\\frac{4}{x_0+2}",
 };
 
 const DEFAULT_SCENARIO_BY_LAB: Record<GaokaoVisualLabId, string> = {
@@ -71,6 +83,10 @@ const DEFAULT_SCENARIO_BY_LAB: Record<GaokaoVisualLabId, string> = {
   "2026-qg2-math-18": "ellipse",
   "2025-qg1-math-08": "stateC",
   "2025-qg1-math-10": "latus",
+  "2025-qg2-math-11": "examCrit",
+  "2025-qg2-math-16": "peakArea",
+  "2024-xkb1-math-07": "fullScan",
+  "2024-xkb1-math-11": "counterC",
 };
 
 export const GaokaoVisualLabPage: React.FC = () => {
@@ -125,7 +141,8 @@ export const GaokaoVisualLabPage: React.FC = () => {
   }, [activeLab]);
 
   const labsInCurrentGroup = useMemo(
-    () => GAOKAO_VISUAL_LABS.filter((lab) => lab.paperGroup === currentPaperGroup),
+    () =>
+      GAOKAO_VISUAL_LABS.filter((lab) => lab.paperGroup === currentPaperGroup),
     [currentPaperGroup],
   );
 
@@ -175,7 +192,9 @@ export const GaokaoVisualLabPage: React.FC = () => {
   const paramConfigs: ParamConfig[] = useMemo(() => {
     const meta = VISUAL_PARAM_META[activeLab];
     return Object.entries(meta)
-      .filter(([key]) => !(activeLab === "2026-qg1-math-19" && key === "fnMode"))
+      .filter(
+        ([key]) => !(activeLab === "2026-qg1-math-19" && key === "fnMode"),
+      )
       .map(([key, item]) => ({
         key,
         label: item!.label,
@@ -245,6 +264,34 @@ export const GaokaoVisualLabPage: React.FC = () => {
         { label: "焦弦 AB", color: MATH_COLORS.paramPrimary },
         { label: "垂线段 AD", color: MATH_COLORS.paramSecondary },
         { label: "直角 △AEB", color: MATH_COLORS.paramTertiary },
+      ];
+    }
+    if (activeLab === "2025-qg2-math-11") {
+      return [
+        { label: "双曲线与渐近线", color: MATH_COLORS.function },
+        { label: "焦点圆 x²+y²=c²", color: MATH_COLORS.paramSecondary },
+        { label: "平行四边形 NA₁MA₂", color: MATH_COLORS.paramTertiary },
+      ];
+    }
+    if (activeLab === "2025-qg2-math-16") {
+      return [
+        { label: "椭圆 x²/4+y²/2=1", color: MATH_COLORS.function },
+        { label: "动直线 y=kx-2", color: MATH_COLORS.paramPrimary },
+        { label: "△OAB 面积", color: MATH_COLORS.paramTertiary },
+      ];
+    }
+    if (activeLab === "2024-xkb1-math-07") {
+      return [
+        { label: "慢波 y=sin x", color: MATH_COLORS.function },
+        { label: "快波 y=2sin(3x-π/6)", color: MATH_COLORS.paramSecondary },
+        { label: "交点与扫描线", color: MATH_COLORS.paramPrimary },
+      ];
+    }
+    if (activeLab === "2024-xkb1-math-11") {
+      return [
+        { label: "丝带曲线 C", color: MATH_COLORS.function },
+        { label: "动点 P 与焦距 PF", color: MATH_COLORS.paramPrimary },
+        { label: "上包络 y=4/(x+2)", color: MATH_COLORS.paramSecondary },
       ];
     }
     return [

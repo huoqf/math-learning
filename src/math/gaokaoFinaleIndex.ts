@@ -28,7 +28,11 @@ export const EXTENDED_REFERENCE_BADGE = {
 } as const;
 
 export function getPaperSeries(paper: string): PaperSeries {
-  if (paper.includes("全国二卷") || paper.includes("新课标II卷")) {
+  if (
+    paper.includes("二卷") ||
+    paper.includes("II卷") ||
+    paper.includes("Ⅱ卷")
+  ) {
     return "paper-2";
   }
   return "paper-1";

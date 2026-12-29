@@ -18,7 +18,7 @@ test.describe("Visual & Geometry Verification for Sequence Pages", () => {
   }) => {
     await page.goto("/#/");
     await expect(
-      page.locator("text=数列递推与新定义探索").first(),
+      page.locator("text=高中数学 知识地图实验室").first(),
     ).toBeVisible({ timeout: 10000 });
 
     await page.screenshot({
@@ -100,7 +100,9 @@ test.describe("Visual & Geometry Verification for Sequence Pages", () => {
       fullPage: false,
     });
 
-    const expRadio = page.getByRole("radio", { name: /通项与指数模型/ }).first();
+    const expRadio = page
+      .getByRole("radio", { name: /通项与指数模型/ })
+      .first();
     await expect(expRadio).toBeVisible();
     await expRadio.click();
     await expect(
@@ -134,11 +136,19 @@ test.describe("Visual & Geometry Verification for Sequence Pages", () => {
     // 右屏与中屏统一禁止 .0000 机器尾零，断轴顶端 a8 与 S8 文本垂直间距 >= 14px
     const bodyText = (await page.locator("main").textContent()) ?? "";
     expect(bodyText).not.toMatch(/\b384\.0000\b/);
-    const anBox = await page.locator("svg text", { hasText: "a₈ = 384" }).first().boundingBox();
-    const snBox = await page.locator("svg text", { hasText: "S₈ = 765" }).first().boundingBox();
+    const anBox = await page
+      .locator("svg text", { hasText: "a₈ = 384" })
+      .first()
+      .boundingBox();
+    const snBox = await page
+      .locator("svg text", { hasText: "S₈ = 765" })
+      .first()
+      .boundingBox();
     expect(anBox).not.toBeNull();
     expect(snBox).not.toBeNull();
-    expect(Math.abs((snBox?.y ?? 0) - (anBox?.y ?? 0))).toBeGreaterThanOrEqual(12);
+    expect(Math.abs((snBox?.y ?? 0) - (anBox?.y ?? 0))).toBeGreaterThanOrEqual(
+      12,
+    );
 
     await page.screenshot({
       path: path.join(ARTIFACT_DIR, "06_sequence_geometric_exponential_q2.png"),
@@ -151,16 +161,16 @@ test.describe("Visual & Geometry Verification for Sequence Pages", () => {
   }) => {
     await page.goto("/#/sequence-models");
     await expect(page.locator("text=高考求和模型看板").first()).toBeVisible();
-    await expect(
-      page.locator("text=高考标准解答分步走").first(),
-    ).toBeVisible();
+    await expect(page.locator("text=高考标准解答分步走").first()).toBeVisible();
 
     await page.getByRole("slider", { name: "首项 a₁滑块" }).fill("1");
     await page.getByRole("slider", { name: "公差 d滑块" }).fill("1");
     await page.getByRole("slider", { name: "公比 q滑块" }).fill("2");
     await page.getByRole("slider", { name: "展示项数 N滑块" }).fill("8");
 
-    const bars = page.locator('g.sequence-scene-arith-geo [data-seq-bar="true"]');
+    const bars = page.locator(
+      'g.sequence-scene-arith-geo [data-seq-bar="true"]',
+    );
     await expect(bars).toHaveCount(8);
 
     const h1 = Number(await bars.nth(0).getAttribute("height"));
@@ -179,7 +189,9 @@ test.describe("Visual & Geometry Verification for Sequence Pages", () => {
     expect(Math.abs(zeroAxisDesignY - (y8 + h8))).toBeLessThan(1);
 
     await expect(
-      page.locator('g.sequence-scene-arith-geo [data-bar-truncated="true"]').first(),
+      page
+        .locator('g.sequence-scene-arith-geo [data-bar-truncated="true"]')
+        .first(),
     ).toBeVisible();
 
     await page.screenshot({

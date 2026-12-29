@@ -393,7 +393,8 @@ export function ProblemSidebar({
                         problem.category,
                       );
                       const altCount =
-                        problem.deconstruction.alternativeSolutions?.length ?? 0;
+                        problem.deconstruction.alternativeSolutions?.length ??
+                        0;
 
                       return (
                         <button
@@ -473,7 +474,7 @@ export function ProblemSidebar({
         >
           <span className="inline-flex items-center gap-1.5">
             <FileText className="h-4 w-4 text-neutral-500" />
-            本地真题 PDF 卷库（{PDF_ARCHIVE_CATALOG.length} 份）
+            本地真题卷库（{PDF_ARCHIVE_CATALOG.length} 份）
           </span>
           {archiveExpanded ? (
             <ChevronUp className="h-4 w-4 text-neutral-500" />
@@ -484,7 +485,9 @@ export function ProblemSidebar({
         {archiveExpanded && (
           <div className="mt-3 space-y-2.5">
             <p className="rounded-lg border border-neutral-200 bg-white/80 px-3 py-2 text-[13px] leading-relaxed text-neutral-500">
-              选录口径：2026 全国一卷已升级为全卷 19 题 + 一题多解样板；其余各卷目前为压轴精选子集（19 题制为选填末题与 Q17–19；22 题制为 Q11/12/16 与后三/四道大题，按实考难度微调）。
+              选录口径：2026 全国一/二卷、2025 全国一/二卷、2024 新课标 I 卷共 5
+              套均已升级为全卷 19 题 + 独立多路线；2024 新课标 II 卷与 2023
+              新课标 I/II 卷目前为压轴精选子集，2022/2021 新高考卷待录入。
             </p>
             <ul className="space-y-2 text-[13px]">
               {PDF_ARCHIVE_CATALOG.map((item) => (

@@ -735,6 +735,60 @@ describe("全库预设参数与定义域数值安全性自动化巡检 (Domain &
         config: { activeLab: "2025-qg1-math-10" },
         description: "2025 一卷 Q10 通径垂直临界 m=0",
       },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramA: 1.414, paramK: 3.464 },
+        config: { activeLab: "2025-qg2-math-11" },
+        description: "2025 二卷 Q11 双曲线焦点圆题设临界态",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramK: 1.225 },
+        config: { activeLab: "2025-qg2-math-16" },
+        description: "2025 二卷 Q16 椭圆面积最大临界 k=√6/2",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramK: 0.707 },
+        config: { activeLab: "2025-qg2-math-16" },
+        description: "2025 二卷 Q16 椭圆相切临界 k=√2/2",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramK: 0.55 },
+        config: { activeLab: "2025-qg2-math-16" },
+        description: "2025 二卷 Q16 椭圆相离态 k=0.55",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramX0: 6.28 },
+        config: { activeLab: "2024-xkb1-math-07" },
+        description: "2024 一卷 Q7 全区间六交点扫描",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramX0: 0.0 },
+        config: { activeLab: "2024-xkb1-math-07" },
+        description: "2024 一卷 Q7 扫描起点 x0=0",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramX0: 1.5 },
+        config: { activeLab: "2024-xkb1-math-11" },
+        description: "2024 一卷 Q11 丝带曲线反例 x0=1.5",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramX0: 1.68 },
+        config: { activeLab: "2024-xkb1-math-11" },
+        description: "2024 一卷 Q11 第一象限峰值 x0=1.68",
+      },
+      {
+        animId: "anim-gaokao-2026-visuals",
+        params: { paramX0: 2.828 },
+        config: { activeLab: "2024-xkb1-math-11" },
+        description: "2024 一卷 Q11 右端点 x0=2√2",
+      },
     ];
 
     criticalCases.forEach(({ animId, params, config, description }) => {

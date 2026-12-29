@@ -33,6 +33,28 @@ export const PROBLEM_2024_XKB1_MATH_11: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：在第一象限取 $x=\\frac{3}{2}$ 得 $y^2=\\frac{16}{(7/2)^2}-\\frac{1}{4}=\\frac{207}{196}>1$，直接证伪选项 C（纵坐标最大值严格大于 $1$）。",
   deconstruction: {
+    primaryMethodLabel: "直接法显式解 y² + 特值 x=3/2 证伪 C",
+    visualLinks: [
+      {
+        label: "专属动画：丝带曲线距离积与峰值反例",
+        route: "/gaokao-finale-visual?id=2024-xkb1-math-11",
+        usageTip:
+          "拖动动点横坐标 $x_0$ 跨过 $1.5$ 与 $1.68$，亲眼看到曲线在第一象限冲破水平线 $y=1$！",
+        isDedicatedAnimation: true,
+      },
+      {
+        label: "轨迹方程与不变量实验室",
+        route: "/conic-locus-invariants",
+        usageTip: "巩固直接法列动点轨迹方程并化简消去根号。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "圆锥曲线定义实验室",
+        route: "/conic-definition",
+        usageTip: "对比“距离之和/差/比”与本题“距离之积为定值”的曲线形态差异。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -62,16 +84,20 @@ export const PROBLEM_2024_XKB1_MATH_11: FinaleProblem = {
     },
     conditionTable: [
       {
-        signal: "过 $(0,0)$，横坐标 $x>-2$，到 $F(2,0)$ 与直线 $x=a\\,(a<0)$ 距离积为 $4$",
+        signal:
+          "过 $(0,0)$，横坐标 $x>-2$，到 $F(2,0)$ 与直线 $x=a\\,(a<0)$ 距离积为 $4$",
         triggeredModel: "直接法写轨迹方程",
         hiddenTrap: "注意 $x>-2$ 保证了 $|x+2|=x+2>0$，开方去绝对值无需分类。",
-        firstAction: "先代 $(0,0)$ 求 $a=-2$，再写出 $y^2=\\frac{16}{(x+2)^2}-(x-2)^2$。",
+        firstAction:
+          "先代 $(0,0)$ 求 $a=-2$，再写出 $y^2=\\frac{16}{(x+2)^2}-(x-2)^2$。",
       },
       {
         signal: "选项 C：第一象限纵坐标最大值为 $1$",
         triggeredModel: "特值试探 $x=\\frac{3}{2}$ 或看 $x=2$ 处导数",
-        hiddenTrap: "不要被 $x=2$ 处 $y=1$ 迷惑！往左移一点分母变小增益大于 $(x-2)^2$ 的损失。",
-        firstAction: "代入 $x=\\frac{3}{2}$ 算 $y^2=\\frac{64}{49}-\\frac{1}{4}$ 是否大于 $1$。",
+        hiddenTrap:
+          "不要被 $x=2$ 处 $y=1$ 迷惑！往左移一点分母变小增益大于 $(x-2)^2$ 的损失。",
+        firstAction:
+          "代入 $x=\\frac{3}{2}$ 算 $y^2=\\frac{64}{49}-\\frac{1}{4}$ 是否大于 $1$。",
       },
     ],
     logicSteps: [
@@ -91,6 +117,80 @@ export const PROBLEM_2024_XKB1_MATH_11: FinaleProblem = {
           "虽然 $(2,1)$ 在曲线上，但在 $x=2$ 左侧一点点，$(x-2)^2$ 是二阶小量几乎没涨，而 $\\frac{16}{(x+2)^2}$ 却是一阶上涨！直接代 $x=\\frac{3}{2}$ 算一次就能证伪 C。",
         derivation:
           "在第一象限取 $x=\\frac{3}{2}$ 代入 $y^2=\\frac{16}{(x+2)^2}-(x-2)^2$：\n$y^2=\\frac{16}{(7/2)^2}-\\left(-\\frac{1}{2}\\right)^2=\\frac{64}{49}-\\frac{1}{4}=\\frac{256-49}{196}=\\frac{207}{196}>1.$\n故第一象限内存在点 $\\left(\\frac{3}{2},\\frac{\\sqrt{207}}{14}\\right)$ 满足纵坐标严格大于 $1$！因此 **C 错误**。综上选 ABD。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-derivative-at-2",
+        title: "导数局部单调法严格证伪选项 C（无需猜特值）",
+        perspective: "导数分析 · 极值必要条件",
+        suitableFor: "all",
+        keyIdea:
+          "不靠运气猜 $x=\\frac{3}{2}$！直接对 $g(x)=y^2=\\frac{16}{(x+2)^2}-(x-2)^2$ 求导，算出 $g(2)=1$ 但 $g'(2)=-\\frac{1}{2}<0$，立刻证明最大值不可能在 $x=2$ 处取到 $1$！",
+        derivation:
+          "在第一象限内，$y$ 取最大值等价于 $g(x)=y^2=\\frac{16}{(x+2)^2}-(x-2)^2$ 取最大值。\n对 $g(x)$ 求导得：\n$g'(x)=-\\frac{32}{(x+2)^3}-2(x-2).$\n在点 $x=2$ 处，一方面 $g(2)=\\frac{16}{16}-0=1$；另一方面\n$g'(2)=-\\frac{32}{64}-0=-\\frac{1}{2}<0.$\n这说明在 $x=2$ 附近 $g(x)$ 严格单调递减，因此在 $x=2$ 左侧紧邻区间内必有 $g(x)>g(2)=1$，即 $y>1$！故第一象限纵坐标最大值严格大于 $1$，**C 错误**，选 ABD。",
+        prosAndCons:
+          "零猜数试探，直接用“极值点必满足导数为 $0$”一锤定音证伪 C！",
+        visualLinks: [
+          {
+            label: "专属动画：丝带曲线距离积与峰值反例",
+            route: "/gaokao-finale-visual?id=2024-xkb1-math-11",
+            usageTip:
+              "切到「第一象限峰值」情景，确认最高点落在 $x\\approx 1.68<2$ 处，峰值约 $1.038>1$。",
+            isDedicatedAnimation: true,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "可导函数最大值点的必要条件",
+              textbookModule: "选择性必修第二册 · 导数与极值",
+              coreIdea:
+                "若 $g(x_0)=1$ 且 $g'(x_0)\\neq 0$，则 $x_0$ 必不是局部最大值点。",
+              relatedRoute: "/conic-locus-invariants",
+              relatedRouteLabel: "打开轨迹方程实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（$g(2)=1$ 且 $g'(2)=-\\frac{1}{2}<0$）：图像穿过 $(2,1)$ 时仍在往下坡走，左边一定更高！",
+          ],
+          disguises: [
+            "只需验证 $g'(2)\\neq 0$ 就能否定 $x=2$ 为最高点，无需真正解出最高点横坐标。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "要证伪选项 C：第一象限 $y_{\\max}=1$",
+            triggeredModel: "对 $g(x)=y^2$ 求导检验 $x=2$",
+            hiddenTrap:
+              "求导注意负指数：$\\left(\\frac{16}{(x+2)^2}\\right)'=-\\frac{32}{(x+2)^3}$。",
+            firstAction: "计算 $g'(2)=-\\frac{32}{64}=-\\frac{1}{2}<0$。",
+          },
+          {
+            signal: "$g(2)=1$ 且 $g'(2)<0$",
+            triggeredModel: "局部单调性推存在更大值",
+            hiddenTrap: "左边一点点处的函数值严格大于 $g(2)=1$。",
+            firstAction: "判定存在 $y>1$，直接排除 C。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "对显式方程 $g(x)=y^2$ 求导",
+            scorePoint: "导数武器",
+            derivation: "$g'(x)=-\\frac{32}{(x+2)^3}-2(x-2)$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "计算 $g'(2)=-\\frac{1}{2}<0$ 否定最大值 $1$",
+            scorePoint: "一击证伪",
+            isDecisiveMove: true,
+            motivation:
+              "无需猜 $x=\\frac{3}{2}$，在 $(2,1)$ 处导数非负就说明左侧一定更高。",
+            derivation:
+              "因 $g(2)=1$ 且 $g'(2)=-\\frac{1}{2}<0$，故在 $x=2$ 左侧紧邻处有 $g(x)>1$ 即 $y>1$，C 错误，选 ABD。",
+          },
+        ],
       },
     ],
     hintCards: [
@@ -115,8 +215,7 @@ export const PROBLEM_2024_XKB1_MATH_11: FinaleProblem = {
     ],
     microVariant: {
       title: "验证曲线 C 在 x=2 处切线斜率不为 0",
-      statement:
-        "令 $g(x)=\\frac{16}{(x+2)^2}-(x-2)^2$。",
+      statement: "令 $g(x)=\\frac{16}{(x+2)^2}-(x-2)^2$。",
       oralRequirement:
         "只需口述：计算 $g'(2)$ 是正还是负，据此判断 $y$ 的最大值点在 $x=2$ 的左侧还是右侧？",
       referenceApproach:
@@ -133,7 +232,8 @@ export const PROBLEM_2024_XKB1_MATH_11: FinaleProblem = {
         prompt:
           "请写出参数 $a$ 的值，以及曲线方程 $y^2=?$（据此 A、B、D 对不对？）。",
         expectedKeywords: ["a=-2", "-2", "16/(x+2)^2", "ABD", "都对"],
-        successFeedback: "完全正确！$a=-2$，$y^2=\\frac{16}{(x+2)^2}-(x-2)^2$，A、B、D 一眼全对！",
+        successFeedback:
+          "完全正确！$a=-2$，$y^2=\\frac{16}{(x+2)^2}-(x-2)^2$，A、B、D 一眼全对！",
         diagnostics: {
           missed_condition:
             "留意条件 $a<0$ 和横坐标 $x>-2$，去绝对值直接写成 $x+2$。",
@@ -151,7 +251,8 @@ export const PROBLEM_2024_XKB1_MATH_11: FinaleProblem = {
         prompt:
           "虽然 $(2,1)$ 在曲线上，试试代入 $x=\\frac{3}{2}$，算出的 $y^2$ 大于 $1$ 吗？最终选什么？",
         expectedKeywords: ["207/196", ">1", "大于1", "C错", "ABD"],
-        successFeedback: "通关！$y^2=\\frac{64}{49}-\\frac{1}{4}=\\frac{207}{196}>1$，证明最高点在 $x=2$ 左侧，C 错，选 ABD！",
+        successFeedback:
+          "通关！$y^2=\\frac{64}{49}-\\frac{1}{4}=\\frac{207}{196}>1$，证明最高点在 $x=2$ 左侧，C 错，选 ABD！",
         diagnostics: {
           missed_condition:
             "别被 $(2,1)$ 的对称外观骗了，往左挪一点 $\\frac{16}{(x+2)^2}$ 涨得更快！",
@@ -159,8 +260,7 @@ export const PROBLEM_2024_XKB1_MATH_11: FinaleProblem = {
             "不用求导解高次方程，只需代一个 $x=\\frac{3}{2}$ 算出 $y^2>1$ 即可秒杀证伪。",
           tool_conversion_stuck:
             "$\\frac{16}{(7/2)^2}=\\frac{64}{49}$，减去 $(\\frac{1}{2})^2=\\frac{1}{4}$，通分比较？",
-          calculation_slip:
-            "$64\\times 4=256$，$256-49=207>196$，故 $y^2>1$。",
+          calculation_slip: "$64\\times 4=256$，$256-49=207>196$，故 $y^2>1$。",
         },
       },
     ],

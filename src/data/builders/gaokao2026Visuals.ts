@@ -1,6 +1,6 @@
 /**
  * @file src/data/builders/gaokao2026Visuals.ts
- * @description 高考真题专属数形结合动态实验台右屏 MathPanel 数据构建器（覆盖 2026 一卷、2026 二卷、2025 一卷）。
+ * @description 高考真题专属数形结合动态实验台右屏 MathPanel 数据构建器（覆盖 2026 一/二卷、2025 一/二卷、2024 一卷）。
  */
 
 import type { GaokaoVisualLabId } from "@/data/gaokaoFinale/visualLabs";
@@ -14,8 +14,17 @@ import {
   calc2026Qg2Q18Metrics,
   calc2025Qg1Q08Metrics,
   calc2025Qg1Q10Metrics,
+  calc2025Qg2Q11Metrics,
+  calc2025Qg2Q16Metrics,
+  calc2024Xkb1Q07Metrics,
+  calc2024Xkb1Q11Metrics,
   QG1_2025_Q08_M_XY,
   QG1_2025_Q08_M_YZ,
+  QG2_2025_Q11_SLOPE_REF,
+  QG2_2025_Q16_K_PEAK,
+  QG2_2025_Q16_K_TANGENT,
+  XKB1_2024_Q11_PEAK_X,
+  XKB1_2024_Q11_PEAK_Y,
 } from "@/math/gaokao2026Visuals";
 import { MATH_COLORS } from "@/theme";
 import { formatMathNumber } from "@/utils/mathFormat";
@@ -26,6 +35,334 @@ export function buildGaokao2026VisualsPanel(
 ): MathPanelData {
   const activeLab =
     (config?.activeLab as GaokaoVisualLabId) ?? "2026-qg1-math-06";
+
+  if (activeLab === "2025-qg2-math-11") {
+    const a = params.paramA ?? Math.SQRT2;
+    const slopeRatio = params.paramK ?? QG2_2025_Q11_SLOPE_REF;
+    const m = calc2025Qg2Q11Metrics(a, slopeRatio);
+
+    return {
+      quantities: [
+        {
+          label: "离心率 e",
+          symbol: "e",
+          value: formatMathNumber(m.e, 3),
+          color: MATH_COLORS.paramPrimary,
+          highlight: m.isExamAngle ? "extreme" : undefined,
+        },
+        {
+          label: "夹角 ∠A₁MA₂",
+          symbol: "\\angle A_1MA_2",
+          value: `${formatMathNumber(m.angleA1MA2Deg, 1)}°`,
+          color: MATH_COLORS.paramSecondary,
+        },
+        {
+          label: "边长比 |MA₁|/|MA₂|",
+          symbol: "\\frac{|MA_1|}{|MA_2|}",
+          value: formatMathNumber(m.ratioMA1ToMA2, 3),
+          color: MATH_COLORS.function,
+        },
+        {
+          label: "平行四边形面积",
+          symbol: "S",
+          value: formatMathNumber(m.area, 3),
+          color: MATH_COLORS.paramTertiary,
+          highlight: m.isExamArea ? "extreme" : undefined,
+        },
+      ],
+      theorems: [
+        {
+          name: "焦点圆与渐近线黄金交点",
+          latex: "M(a,b),\\quad N(-a,-b)",
+          condition: "双曲线渐近线 $y=\\frac{b}{a}x$ 与圆 $x^2+y^2=c^2$ 相交",
+          note: "交点 $M$ 恰好落在右顶点 $A_2(a,0)$ 正上方，故 $MA_2\\perp x$ 轴，$NA_1MA_2$ 为平行四边形。",
+          level: "core",
+        },
+      ],
+      gaokaoPoints: [
+        {
+          text: "在 $\\mathrm{Rt}\\triangle A_1A_2M$ 中，$30^\\circ$ 的对边是 $|A_1A_2|=2a$，邻边是 $|MA_2|=b$，故 $|MA_1|=\\frac{2}{\\sqrt{3}}|MA_2|\\neq 2|MA_2|$。",
+          importance: "gaokao",
+        },
+      ],
+      reasoningSteps: [
+        {
+          step: 1,
+          title: "计算正切与离心率",
+          latex: `\\tan\\angle A_1MA_2 = \\frac{2a}{b} = \\frac{2}{${formatMathNumber(m.slopeRatio, 3)}},\\quad e = \\sqrt{1+${formatMathNumber(m.slopeRatio * m.slopeRatio, 3)}} = ${formatMathNumber(m.e, 3)}`,
+          detail: m.isExamAngle
+            ? "已锁定题设 $\\angle A_1MA_2=30^\\circ$（$\\angle NA_1M=150^\\circ$），此时离心率 $e=\\sqrt{13}$！"
+            : "拖动 $\\frac{b}{a}$ 至 $2\\sqrt{3}\\approx 3.464$，观察 $\\angle A_1MA_2$ 收敛到 $30^\\circ$。",
+        },
+        {
+          step: 2,
+          title: "计算平行四边形面积",
+          latex: `S = |A_1A_2|\\cdot|MA_2| = 2ab = 2\\cdot ${formatMathNumber(m.a, 3)}\\cdot ${formatMathNumber(m.b, 3)} = ${formatMathNumber(m.area, 3)}`,
+          detail: m.isExamArea
+            ? "当 $a=\\sqrt{2}$ 时面积恰好为 $8\\sqrt{3}\\approx 13.856$，印证选项 D！"
+            : "底 $|A_1A_2|=2a$ 乘高 $|MA_2|=b$ 即得平行四边形面积。",
+        },
+      ],
+      warnings: m.isExamAngle
+        ? [
+            {
+              level: "info",
+              text: `当前 $|MA_1|/|MA_2|=${formatMathNumber(m.ratioMA1ToMA2, 3)}\\approx\\frac{2}{\\sqrt{3}}\\neq 2$，直观证伪选项 B。`,
+            },
+          ]
+        : [],
+    };
+  }
+
+  if (activeLab === "2025-qg2-math-16") {
+    const k = params.paramK ?? QG2_2025_Q16_K_PEAK;
+    const m = calc2025Qg2Q16Metrics(k);
+
+    return {
+      quantities: [
+        {
+          label: "直线斜率 k",
+          symbol: "k",
+          value: formatMathNumber(m.k, 3),
+          color: MATH_COLORS.paramPrimary,
+        },
+        {
+          label: "交点个数",
+          symbol: "N",
+          value: m.intersectCount,
+          color: MATH_COLORS.function,
+        },
+        {
+          label: "△OAB 面积",
+          symbol: "S",
+          value: formatMathNumber(m.area, 3),
+          color: MATH_COLORS.paramTertiary,
+          highlight: m.isPeakArea ? "extreme" : undefined,
+        },
+        {
+          label: "弦长 |AB|",
+          symbol: "|AB|",
+          value: formatMathNumber(m.chordLen, 3),
+          color: MATH_COLORS.paramSecondary,
+        },
+      ],
+      theorems: [
+        {
+          name: "过 y 轴定点三角形面积公式",
+          latex:
+            "S_{\\triangle OAB} = \\frac{1}{2}|OP|\\cdot|x_1-x_2| = |x_1-x_2|",
+          condition:
+            "直线 $y=kx-2$ 与椭圆 $\\frac{x^2}{4}+\\frac{y^2}{2}=1$ 相交（$k^2>\\frac{1}{2}$）",
+          note: "以 $|OP|=2$ 作公共底，免去点到直线距离公式；$k=\\frac{\\sqrt{6}}{2}$ 时取最大值 $\\sqrt{2}$。",
+          level: "core",
+        },
+      ],
+      gaokaoPoints: [
+        {
+          text: "面积方程 $S=\\frac{4\\sqrt{2k^2-1}}{1+2k^2}=\\sqrt{2}$ 化为完全平方 $(2k^2-3)^2=0$，说明 $\\sqrt{2}$ 正是最大面积临界值。",
+          importance: "gaokao",
+        },
+      ],
+      reasoningSteps: [
+        {
+          step: 1,
+          title: "判别式判定位置关系",
+          latex: `\\Delta = 16(2k^2-1) = 16(2\\cdot ${formatMathNumber(m.k, 3)}^2 - 1) = ${formatMathNumber(m.discriminant, 2)}`,
+          detail:
+            m.state === "secant"
+              ? "当前 $\\Delta>0$（$k>\\frac{\\sqrt{2}}{2}$），直线与椭圆有两个不同交点。"
+              : m.state === "tangent"
+                ? `当前处于相切临界 $k\\approx ${formatMathNumber(QG2_2025_Q16_K_TANGENT, 3)}$，直线与椭圆仅一个公共点。`
+                : "当前 $\\Delta<0$，直线与椭圆相离，无法构成三角形。",
+        },
+        {
+          step: 2,
+          title: "计算面积与弦长",
+          latex:
+            m.state === "secant"
+              ? `S = |x_1-x_2| = ${formatMathNumber(m.area, 3)},\\quad |AB| = \\sqrt{1+${formatMathNumber(m.k * m.k, 3)}}\\cdot ${formatMathNumber(m.dx, 3)} = ${formatMathNumber(m.chordLen, 3)}`
+              : "S = 0,\\quad |AB| = 0",
+          detail: m.isPeakArea
+            ? "已抵达面积峰值临界 $k=\\frac{\\sqrt{6}}{2}$：$S_{\\max}=\\sqrt{2}\\approx 1.414$，弦长 $|AB|=\\sqrt{5}\\approx 2.236$！"
+            : `向右/向左拖动 $k$ 至 $\\frac{\\sqrt{6}}{2}\\approx ${formatMathNumber(QG2_2025_Q16_K_PEAK, 3)}$ 寻找最大面积。`,
+        },
+      ],
+      warnings:
+        m.state === "disjoint"
+          ? [
+              {
+                level: "warning",
+                text: `当前 $k=${formatMathNumber(m.k, 3)} < \\frac{\\sqrt{2}}{2}$，直线与椭圆无交点。`,
+              },
+            ]
+          : m.state === "tangent"
+            ? [
+                {
+                  level: "info",
+                  text: "相切临界态：$A,B$ 重合为一点，$\\triangle OAB$ 退化，面积为 $0$。",
+                },
+              ]
+            : [],
+    };
+  }
+
+  if (activeLab === "2024-xkb1-math-07") {
+    const x0 = params.paramX0 ?? 6.28;
+    const m = calc2024Xkb1Q07Metrics(x0);
+
+    return {
+      quantities: [
+        {
+          label: "扫描位置 x₀",
+          symbol: "x_0",
+          value: formatMathNumber(m.x0, 2),
+          color: MATH_COLORS.paramPrimary,
+        },
+        {
+          label: "已扫描交点数",
+          symbol: "N",
+          value: `${m.crossedCount} / ${m.totalCount}`,
+          color: MATH_COLORS.paramTertiary,
+          highlight: m.crossedCount === 6 ? "extreme" : undefined,
+        },
+        {
+          label: "慢波 y₁ = sin x₀",
+          symbol: "y_1",
+          value: formatMathNumber(m.y1, 3),
+          color: MATH_COLORS.function,
+        },
+        {
+          label: "快波 y₂",
+          symbol: "y_2",
+          value: formatMathNumber(m.y2, 3),
+          color: MATH_COLORS.paramSecondary,
+        },
+      ],
+      theorems: [
+        {
+          name: "穿越带斜率支配与唯一交点",
+          latex:
+            "|6\\cos(3x-\\frac{\\pi}{6})| \\ge 3\\sqrt{3} > 1 \\ge |\\cos x|",
+          condition: "当快波位于 $|2\\sin(3x-\\frac{\\pi}{6})|\\le 1$ 穿越带内",
+          note: "每次穿越 $[-1,1]$ 带时差函数导数恒同号，确保不会回头产生多余交点。",
+          level: "core",
+        },
+      ],
+      gaokaoPoints: [
+        {
+          text: "在 $[0,2\\pi]$ 内快波周期为 $\\frac{2\\pi}{3}$ 恰含 $3$ 个完整周期，且左右端点均为 $-1<0$，故严格共 $6$ 个交点（修正网传错答 B）。",
+          importance: "gaokao",
+        },
+      ],
+      reasoningSteps: [
+        {
+          step: 1,
+          title: "计算当前高度差",
+          latex: `y_2 - y_1 = ${formatMathNumber(m.y2, 3)} - ${formatMathNumber(m.y1, 3)} = ${formatMathNumber(m.diff, 3)}`,
+          detail: m.nearRoot
+            ? "当前扫描线恰好经过两曲线的一个交点！"
+            : "拖动 $x_0$ 从 $0$ 扫向 $2\\pi$，观察每次高度差变号对应一个交点。",
+        },
+        {
+          step: 2,
+          title: "累计穿越计数",
+          latex: `N(x_0\\le ${formatMathNumber(m.x0, 2)}) = ${m.crossedCount}`,
+          detail:
+            m.crossedCount === 6
+              ? "全部 $6$ 个交点已锁定，且末段 $[\\frac{17\\pi}{9},2\\pi]$ 无第 $7$ 个交点，选 C！"
+              : "继续向右拖动扫描线直到 $2\\pi$，完成全部 $6$ 个交点核验。",
+        },
+      ],
+      warnings: m.nearRoot
+        ? [
+            {
+              level: "info",
+              text: `命中交点附近（$x_0\\approx ${formatMathNumber(m.x0, 2)}$），两曲线在此处完成穿越。`,
+            },
+          ]
+        : [],
+    };
+  }
+
+  if (activeLab === "2024-xkb1-math-11") {
+    const x0 = params.paramX0 ?? 1.5;
+    const m = calc2024Xkb1Q11Metrics(x0);
+
+    return {
+      quantities: [
+        {
+          label: "横坐标 x₀",
+          symbol: "x_0",
+          value: formatMathNumber(m.x0, 3),
+          color: MATH_COLORS.paramPrimary,
+        },
+        {
+          label: "纵坐标 y₀",
+          symbol: "y_0",
+          value: formatMathNumber(m.y0, 3),
+          color: MATH_COLORS.function,
+          highlight: m.exceedsOne ? "extreme" : undefined,
+        },
+        {
+          label: "距离乘积 |PF|·|PD|",
+          symbol: "|PF|\\cdot|PD|",
+          value: formatMathNumber(m.product, 3),
+          color: MATH_COLORS.paramTertiary,
+        },
+        {
+          label: "上包络 4/(x₀+2)",
+          symbol: "\\frac{4}{x_0+2}",
+          value: formatMathNumber(m.envelopeY, 3),
+          color: MATH_COLORS.paramSecondary,
+        },
+      ],
+      theorems: [
+        {
+          name: "丝带曲线显式方程与包络不等式",
+          latex: "y^2 = \\frac{16}{(x+2)^2} - (x-2)^2 \\le \\frac{16}{(x+2)^2}",
+          condition:
+            "$x>-2$，当且仅当 $x=2$ 时与上包络 $y=\\frac{4}{x+2}$ 相切",
+          note: "直接证明 $y_0\\le\\frac{4}{x_0+2}$（选项 D 正确）。",
+          level: "core",
+        },
+      ],
+      gaokaoPoints: [
+        {
+          text: `虽然点 $(2,1)$ 在曲线上，但在 $x=2$ 左侧（如 $x=\\frac{3}{2}$ 处 $y=\\frac{\\sqrt{207}}{14}\\approx 1.028$，最高点 $x\\approx ${formatMathNumber(XKB1_2024_Q11_PEAK_X, 3)}$ 时 $y\\approx ${formatMathNumber(XKB1_2024_Q11_PEAK_Y, 3)}$）严格冲破 $y=1$，直接证伪 C。`,
+          importance: "gaokao",
+        },
+      ],
+      reasoningSteps: [
+        {
+          step: 1,
+          title: "实时验证距离积定值",
+          latex: `|PF|\\cdot|PD| = ${formatMathNumber(m.distPF, 3)}\\times ${formatMathNumber(m.distPD, 3)} = ${formatMathNumber(m.product, 3)}`,
+          detail:
+            "无论如何拖动动点 $P$，到焦点 $F(2,0)$ 与准线 $x=-2$ 的距离之积恒为 $4$！",
+        },
+        {
+          step: 2,
+          title: "检验高度与水平线 y=1 的关系",
+          latex: `y_0 = ${formatMathNumber(m.y0, 3)},\\quad \\frac{4}{x_0+2} = ${formatMathNumber(m.envelopeY, 3)}`,
+          detail: m.exceedsOne
+            ? "当前纵坐标严格大于 $1$，直观证伪选项 C（最大值为 $1$）！"
+            : m.isAt2One
+              ? "当前恰好处于切点 $(2,1)$，向左移一点即可看到曲线高于 $y=1$。"
+              : m.isAtRightVertex
+                ? "当前位于右端点 $(2\\sqrt{2},0)$，印证选项 B！"
+                : "始终满足 $y_0\\le\\frac{4}{x_0+2}$，印证选项 D。",
+        },
+      ],
+      warnings: m.exceedsOne
+        ? [
+            {
+              level: "warning",
+              text: `反例生效：当前 $y_0=${formatMathNumber(m.y0, 3)}>1$，曲线已在第一象限冲破水平线 $y=1$！`,
+            },
+          ]
+        : [],
+    };
+  }
 
   if (activeLab === "2026-qg1-math-06") {
     const a = params.paramA ?? 1.0;
@@ -218,7 +555,8 @@ export function buildGaokao2026VisualsPanel(
         {
           name: "椭圆中心对称弦斜率积定值",
           latex: "k_{QP} \\cdot k_{QR} = -\\frac{b^2}{a^2} = -\\frac{3}{4}",
-          condition: "$P, R$ 关于原点 $O$ 对称且 $Q$ 在椭圆上（$Q\\neq\\pm P$）",
+          condition:
+            "$P, R$ 关于原点 $O$ 对称且 $Q$ 在椭圆上（$Q\\neq\\pm P$）",
           note: "由 $k_{QR}=-\\frac{3}{4k}$ 得 $1+k\\cdot k_{QR}=\\frac{1}{4}>0$，从而 $\\tan\\angle PQR=4k+\\frac{3}{k}$。",
           level: "important",
         },
@@ -279,7 +617,8 @@ export function buildGaokao2026VisualsPanel(
           value: formatMathNumber(m.area, 4),
           color: MATH_COLORS.paramTertiary,
           highlight:
-            m.minAreaTheory !== null && Math.abs(m.area - m.minAreaTheory) < 0.005
+            m.minAreaTheory !== null &&
+            Math.abs(m.area - m.minAreaTheory) < 0.005
               ? "extreme"
               : undefined,
         },
@@ -288,7 +627,8 @@ export function buildGaokao2026VisualsPanel(
         {
           name: "等边三角形面积与高",
           latex: "S = \\frac{\\sqrt{3}}{3} h^2",
-          condition: "点 $B,C$ 在直线 $l$ 上自由取值，$h$ 为点 $A$ 到 $l$ 的距离",
+          condition:
+            "点 $B,C$ 在直线 $l$ 上自由取值，$h$ 为点 $A$ 到 $l$ 的距离",
           note: "在 $k=2$ 时，设 $A(\\frac{y_0^2}{8},y_0)$，$h=\\frac{|\\frac{1}{4}(y_0-2)^2+1|}{\\sqrt{5}}\\ge\\frac{1}{\\sqrt{5}}$，故 $S_{\\min}=\\frac{\\sqrt{3}}{15}$。",
           level: "core",
         },
@@ -368,9 +708,10 @@ export function buildGaokao2026VisualsPanel(
         {
           label: "当前交轨点 P",
           symbol: "P",
-          value: m.pValid && m.P
-            ? `(${formatMathNumber(m.P.x, 2)}, ${formatMathNumber(m.P.y, 2)})`
-            : "趋向无穷",
+          value:
+            m.pValid && m.P
+              ? `(${formatMathNumber(m.P.x, 2)}, ${formatMathNumber(m.P.y, 2)})`
+              : "趋向无穷",
           color: MATH_COLORS.paramTertiary,
         },
       ],
@@ -378,7 +719,8 @@ export function buildGaokao2026VisualsPanel(
         {
           name: "相关点法轨迹方程",
           latex: "(t^2 - 2)x^2 + 4tx + 2t^2 y^2 - 2t^2 = 0\\quad(y \\neq 0)",
-          condition: "定点 $G(t,0)\\,(t\\neq 0)$，动点 $A$ 在椭圆 $x^2+2y^2=2$ 上且 $y_0\\neq 0$",
+          condition:
+            "定点 $G(t,0)\\,(t\\neq 0)$，动点 $A$ 在椭圆 $x^2+2y^2=2$ 上且 $y_0\\neq 0$",
           note: "按 $t^2-2$ 的正负零分类：$>0$ 为椭圆，$=0$ 为抛物线（无对称中心），$<0$ 为双曲线。",
           level: "core",
         },
@@ -461,7 +803,8 @@ export function buildGaokao2026VisualsPanel(
         {
           name: "连等式取自然对数化三直线",
           latex: "L_x=(m-2)\\ln 2,\\; L_y=(m-3)\\ln 3,\\; L_z=(m-5)\\ln 5",
-          condition: "由 $2+\\log_2 x=3+\\log_3 y=5+\\log_5 z=m$ 且 $\\ln$ 单调递增",
+          condition:
+            "由 $2+\\log_2 x=3+\\log_3 y=5+\\log_5 z=m$ 且 $\\ln$ 单调递增",
           note: "因 $x,y,z$ 的大小顺序等价于 $\\ln x,\\ln y,\\ln z$ 的高低顺序，三直线的交点顺序直接封死 $x>z>y$。",
           level: "core",
         },
@@ -529,7 +872,8 @@ export function buildGaokao2026VisualsPanel(
         {
           name: "抛物线焦点弦与准线直角性质",
           latex: "|AB| = 2p(1+m^2) = 6(1+m^2) \\ge 6",
-          condition: "焦点 $F(\\frac{3}{2},0)$，准线 $l: x=-\\frac{3}{2}$，$EF\\perp AB$ 交准线于 $E$",
+          condition:
+            "焦点 $F(\\frac{3}{2},0)$，准线 $l: x=-\\frac{3}{2}$，$EF\\perp AB$ 交准线于 $E$",
           note: "在 $y^2=6x$ 中，$|AE|\\cdot|BE|=|AB|\\cdot|EF|=18(1+m^2)^{3/2}\\ge 18$。",
           level: "core",
         },
@@ -582,7 +926,10 @@ export function buildGaokao2026VisualsPanel(
         symbol: "D(x_0)",
         value: m.dFormulaText.includes("\\varnothing")
           ? "空集"
-          : m.dFormulaText.replace(/\\infty/g, "∞").replace(/\\cup/g, "∪").replace(/\\/g, ""),
+          : m.dFormulaText
+              .replace(/\\infty/g, "∞")
+              .replace(/\\cup/g, "∪")
+              .replace(/\\/g, ""),
         color: MATH_COLORS.paramTertiary,
       },
     ],

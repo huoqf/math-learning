@@ -36,6 +36,27 @@ export const PROBLEM_2024_XKB1_MATH_18: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算：第 (3) 问由连续性与中心对称先锁定 $f(1)=-2\\implies a=-2$，再通过换元 $t=x-1\\in(0,1)$ 严格证明充分性与必要性，得出 $b\\ge -\\frac{2}{3}$。",
   deconstruction: {
+    primaryMethodLabel: "中心对称定 a=-2 + 平移奇函数 g(t) 充要双证",
+    visualLinks: [
+      {
+        label: "函数对称性实验室",
+        route: "/function-symmetry",
+        usageTip: "观察曲线关于 $(1,a)$ 中心对称，平移后成为原点奇函数。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "单变量恒成立实验室",
+        route: "/constant-single",
+        usageTip: "对应第 (1) 问 $f'(x)\\ge 0$ 恒成立求参数最小值 $-2$。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "导数单调性与极值实验室",
+        route: "/derivative-monotonicity",
+        usageTip: "对比 $b=-\\frac{2}{3}$ 临界两侧导函数符号的变化。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -81,8 +102,10 @@ export const PROBLEM_2024_XKB1_MATH_18: FinaleProblem = {
       {
         signal: "$f(x)>-2$ 当且仅当 $1<x<2$",
         triggeredModel: "连续性定 $a=-2$ + 平移奇函数 $g(t)$",
-        hiddenTrap: "必须说明充分性（$b\\ge -\\frac{2}{3}\\implies$ 当且仅当 $1<x<2$）与必要性（$b<-\\frac{2}{3}$ 矛盾）。",
-        firstAction: "先由 $f(1)=-2$ 得 $a=-2$，再令 $t=x-1$ 得 $g(t)=\\ln\\frac{1+t}{1-t}-2t+bt^3$ 并求导。",
+        hiddenTrap:
+          "必须说明充分性（$b\\ge -\\frac{2}{3}\\implies$ 当且仅当 $1<x<2$）与必要性（$b<-\\frac{2}{3}$ 矛盾）。",
+        firstAction:
+          "先由 $f(1)=-2$ 得 $a=-2$，再令 $t=x-1$ 得 $g(t)=\\ln\\frac{1+t}{1-t}-2t+bt^3$ 并求导。",
       },
     ],
     logicSteps: [
@@ -95,13 +118,90 @@ export const PROBLEM_2024_XKB1_MATH_18: FinaleProblem = {
       },
       {
         id: "step-2",
-        title: "第 (3) 问：锁定 $a=-2$ 并严格证明充要条件 $b\\ge -\\frac{2}{3}$",
+        title:
+          "第 (3) 问：锁定 $a=-2$ 并严格证明充要条件 $b\\ge -\\frac{2}{3}$",
         scorePoint: "约 9 分",
         isDecisiveMove: true,
         motivation:
           "第 (2) 问就是为第 (3) 问搭的桥：由“当且仅当 $1<x<2$”及连续性立刻定出 $a=-2$；平移 $t=x-1$ 后 $g(t)$ 是奇函数，只需控制半区间 $(0,1)$ 上的导数 $g'(t)=t^2\\left(\\frac{2}{1-t^2}+3b\\right)$ 即可完成充分与必要双证！",
         derivation:
           "由题意知 $f(x)>-2$ 的解集为 $(1,2)$。当 $x\\in(1,2)$ 时 $f(x)>-2$，当 $x\\in(0,1]$ 时 $f(x)\\le -2$。由 $f(x)$ 在 $x=1$ 处连续，必有 $f(1)=-2$。而 $f(1)=\\ln 1+a+0=a$，故 $a=-2$。\n令 $t=x-1\\in(-1,1)$，构造 $g(t)=f(1+t)+2=\\ln\\frac{1+t}{1-t}-2t+bt^3$。由 (2) 知 $g(t)$ 是 $(-1,1)$ 上的奇函数（$g(-t)=-g(t)$）。于是原条件等价于：**当 $t\\in(0,1)$ 时 $g(t)>0$ 恒成立**（因奇函数自动保证 $t\\in(-1,0)$ 时 $g(t)<0$ 且 $g(0)=0$）。\n对 $g(t)$ 求导并通分：\n$g'(t)=\\frac{1}{1+t}+\\frac{1}{1-t}-2+3bt^2=\\frac{2}{1-t^2}-2+3bt^2=t^2\\left(\\frac{2}{1-t^2}+3b\\right).$\n① **充分性（当 $b\\ge -\\frac{2}{3}$ 时）**：对任意 $t\\in(0,1)$，因 $0<1-t^2<1$，有 $\\frac{2}{1-t^2}>2$，故 $\\frac{2}{1-t^2}+3b>2+3\\left(-\\frac{2}{3}\\right)=0$，从而 $g'(t)>0$。因此 $g(t)$ 在 $[0,1)$ 上严格递增，对 $t\\in(0,1)$ 有 $g(t)>g(0)=0$，满足题意。\n② **必要性（当 $b<-\\frac{2}{3}$ 时）**：此时 $-1<\\frac{2}{3b}<0$，令 $t_0=\\sqrt{1+\\frac{2}{3b}}\\in(0,1)$。对任意 $t\\in(0,t_0)$，有 $1-t^2>1-t_0^2=-\\frac{2}{3b}>0$，从而 $\\frac{2}{1-t^2}<-3b$，即 $g'(t)<0$。因此 $g(t)$ 在 $[0,t_0]$ 上严格递减，故 $g(t_0)<g(0)=0$，与题意矛盾！\n综上，$b$ 的取值范围为 $\\left[-\\frac{2}{3},+\\infty\\right)$。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-direct-x-derivative",
+        title: "原变量 $x$ 不换元直接求导分类讨论法",
+        perspective: "直接通法 · 零换元衔接",
+        suitableFor: "free-response-rigorous",
+        keyIdea:
+          "锁死 $a=-2$ 后直接保留原变量 $x$，把 $f'(x)$ 通分成 $(x-1)^2\\left(\\frac{2}{x(2-x)}+3b\\right)$，直接讨论导数在 $(0,2)$ 上的符号完成充分与必要双证。",
+        derivation:
+          "由题意得 $f(1)=-2\\implies a=-2$。此时 $f(x)=\\ln\\frac{x}{2-x}-2x+b(x-1)^3$，求导通分：\n$f'(x)=\\frac{2}{x(2-x)}-2+3b(x-1)^2=\\frac{2(x-1)^2}{x(2-x)}+3b(x-1)^2=(x-1)^2\\left[\\frac{2}{x(2-x)}+3b\\right].$\n1. **当 $b\\ge -\\frac{2}{3}$ 时**：因 $0<x(2-x)\\le 1$（仅在 $x=1$ 取等），故 $\\frac{2}{x(2-x)}+3b\\ge 2+3\\left(-\\frac{2}{3}\\right)=0$，且仅可能在 $x=1$ 处取零。从而 $f'(x)\\ge 0$ 且不恒为零，$f(x)$ 在 $(0,2)$ 上严格单调递增！结合 $f(1)=-2$，立得 $f(x)>-2\\iff 1<x<2$。\n2. **当 $b<-\\frac{2}{3}$ 时**：此时 $0<-\\frac{2}{3b}<1$，令 $x_0=1+\\sqrt{1+\\frac{2}{3b}}\\in(1,2)$。当 $x\\in(1,x_0)$ 时，$x(2-x)=1-(x-1)^2>1-(x_0-1)^2=-\\frac{2}{3b}$，故 $\\frac{2}{x(2-x)}+3b<0$，$f'(x)<0$。于是 $f(x)$ 在 $[1,x_0]$ 上严格递减，得 $f(x_0)<f(1)=-2$，与题意矛盾！\n综上，$b$ 的取值范围为 $\\left[-\\frac{2}{3},+\\infty\\right)$。",
+        prosAndCons:
+          "呼应解析卷第 23–24 页原变量通法，省去引入新函数 $g(t)$ 的步骤，并直接复用第 (1) 问的 $x(2-x)\\le 1$ 放缩。",
+        visualLinks: [
+          {
+            label: "导数单调性与极值实验室",
+            route: "/derivative-monotonicity",
+            usageTip:
+              "对比 $b=-\\frac{2}{3}$ 时 $f'(x)$ 恰好在 $x=1$ 处触零且其余全正。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "导数公因式提取与全局递增判定",
+              textbookModule: "选择性必修第二册 · 导数与单调性",
+              coreIdea:
+                "直接复用第 (1) 问的 $x(2-x)=1-(x-1)^2\\le 1$ 化简 $f'(x)$。",
+              relatedRoute: "/constant-single",
+              relatedRouteLabel: "打开单变量恒成立实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（$\\frac{2}{x(2-x)}-2=\\frac{2(x-1)^2}{x(2-x)}$）：直接与 $3b(x-1)^2$ 合并出公因式 $(x-1)^2$。",
+          ],
+          disguises: [
+            "当 $b=-\\frac{2}{3}$ 时虽然 $f'(1)=0$，但只是孤立零点，$f(x)$ 依然严格递增！",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "锁死 $a=-2$ 后求导 $f'(x)$",
+            triggeredModel: "通分提取公因式 $(x-1)^2$",
+            hiddenTrap: "$2-2x(2-x)=2(x-1)^2$，勿算错符号。",
+            firstAction:
+              "写出 $f'(x)=(x-1)^2\\left[\\frac{2}{x(2-x)}+3b\\right]$。",
+          },
+          {
+            signal: "分 $b\\ge -\\frac{2}{3}$ 与 $b<-\\frac{2}{3}$ 讨论",
+            triggeredModel: "充分性递增 + 必要性显式反例 $x_0$",
+            hiddenTrap:
+              "必证 $b<-\\frac{2}{3}$ 时存在 $x_0\\in(1,2)$ 使 $f(x_0)<-2$。",
+            firstAction: "构造 $x_0=1+\\sqrt{1+\\frac{2}{3b}}$ 推出矛盾。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "不换元直接通分提取 $(x-1)^2$",
+            scorePoint: "复用第(1)问",
+            derivation:
+              "锁定 $a=-2$ 后求导得 $f'(x)=(x-1)^2\\left[\\frac{2}{x(2-x)}+3b\\right]$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "分两类完成充要双证",
+            scorePoint: "严谨闭环",
+            isDecisiveMove: true,
+            motivation:
+              "利用 $b\\ge -\\frac{2}{3}$ 全局递增直推充要，再构造 $x_0=1+\\sqrt{1+\\frac{2}{3b}}$ 严密否定 $b<-\\frac{2}{3}$。",
+            derivation:
+              "当 $b\\ge -\\frac{2}{3}$ 时 $f'(x)\\ge 0$（仅 $x=1$ 可取零），故严格递增得充要条件；当 $b<-\\frac{2}{3}$ 时在 $(1,x_0)$ 上 $f'(x)<0$ 得 $f(x_0)<-2$ 矛盾。故 $b\\ge -\\frac{2}{3}$。",
+          },
+        ],
       },
     ],
     hintCards: [
@@ -144,7 +244,8 @@ export const PROBLEM_2024_XKB1_MATH_18: FinaleProblem = {
         prompt:
           "先确定 $a$ 的值，再令 $t=x-1$ 写出 $g(t)=f(1+t)+2$ 及其导数 $g'(t)$ 的因式分解式。",
         expectedKeywords: ["a=-2", "t^2", "2/(1-t^2)+3b", "3b"],
-        successFeedback: "非常准！$a=-2$，且 $g'(t)=t^2\\left(\\frac{2}{1-t^2}+3b\\right)$！",
+        successFeedback:
+          "非常准！$a=-2$，且 $g'(t)=t^2\\left(\\frac{2}{1-t^2}+3b\\right)$！",
         diagnostics: {
           missed_condition:
             "因为 $f$ 连续且解集边界是 $x=1$，所以必有 $f(1)=-2$，而 $f(1)=a$。",
@@ -162,7 +263,8 @@ export const PROBLEM_2024_XKB1_MATH_18: FinaleProblem = {
         prompt:
           "根据 $\\frac{2}{1-t^2}$ 在 $(0,1)$ 上的最小值（下界），$b$ 的取值范围是什么？若 $b<-\\frac{2}{3}$ 怎么举矛盾？",
         expectedKeywords: ["-2/3", "b>=-2/3", "[-2/3,+∞)", "t_0", "小于0"],
-        successFeedback: "通关！$b\\ge -\\frac{2}{3}$ 时恒有 $g'(t)>0$；$b<-\\frac{2}{3}$ 时取 $t_0=\\sqrt{1+\\frac{2}{3b}}$ 得 $g(t_0)<0$ 矛盾！",
+        successFeedback:
+          "通关！$b\\ge -\\frac{2}{3}$ 时恒有 $g'(t)>0$；$b<-\\frac{2}{3}$ 时取 $t_0=\\sqrt{1+\\frac{2}{3b}}$ 得 $g(t_0)<0$ 矛盾！",
         diagnostics: {
           missed_condition:
             "别忘了答卷必须写出 $b<-\\frac{2}{3}$ 时的反例区间证明，否则会扣必要性分！",

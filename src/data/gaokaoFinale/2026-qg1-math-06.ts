@@ -26,16 +26,17 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
     "A. $\\frac{1}{2}$　　B. $1$　　C. $\\frac{3}{2}$　　D. $2$",
   ].join("\n"),
   officialAnswer: "B. $1$。",
-  answerAnchorStatus: "pdf_verified",
+  answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已通过《核心卷》原页与本地 PDF 交叉核对并独立验算：当 $a=1$ 时，$f(x)=\\frac{x+2}{e^x+1}\\le 1$ 且 $f(0)=1$，选 B。",
+    "已与正式出版《核心卷》第 1-1 页、P001 及《数学一卷》核对确认分母为 $e^x+a$；新版网传 PDF 第 2 页误印为 $e^{x+a}$（答案同为 $a=1$，但极值点偏移至 $x=-1$），本条以《核心卷》原题为准。",
   deconstruction: {
     primaryMethodLabel: "求导极值消参通法",
     visualLinks: [
       {
         route: "/gaokao-finale-visual?id=2026-qg1-math-06",
         label: "Q6 指数分式与切线放缩动画",
-        usageTip: "拖动参数 $a$ 向 $1$ 靠拢，直观看到 $y=e^x+a$ 与直线 $y=x+2$ 在 $(0,2)$ 处相切，$f_{\\max}$ 恰好贴到水平线 $y=1$！",
+        usageTip:
+          "拖动参数 $a$ 向 $1$ 靠拢，直观看到 $y=e^x+a$ 与直线 $y=x+2$ 在 $(0,2)$ 处相切，$f_{\\max}$ 恰好贴到水平线 $y=1$！",
         isDedicatedAnimation: true,
       },
       {
@@ -88,14 +89,18 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
       {
         signal: "选项 $a\\in\\left\\{\\frac{1}{2},1,\\frac{3}{2},2\\right\\}$",
         triggeredModel: "分母 $e^x+a>0$ 恒正",
-        hiddenTrap: "若题目未限定 $a>0$，分母可能出现零点；本题选项全正，可放心去分母。",
-        firstAction: "确认 $e^x+a>0$，将 $f(x)\\le 1$ 等价改写为 $x+2\\le e^x+a$。",
+        hiddenTrap:
+          "若题目未限定 $a>0$，分母可能出现零点；本题选项全正，可放心去分母。",
+        firstAction:
+          "确认 $e^x+a>0$，将 $f(x)\\le 1$ 等价改写为 $x+2\\le e^x+a$。",
       },
       {
         signal: "函数 $f(x)=\\frac{x+2}{e^x+a}$ 的最大值为 $1$",
         triggeredModel: "导数极值消参 / 切线放缩 / 参变分离",
-        hiddenTrap: "切勿只满足 $f(x)\\le 1$ 而忘记检查“最大值 $1$ 必须可取到”。",
-        firstAction: "联想 $e^x\\ge x+1$（$x=0$ 取等），尝试将分母凑成 $e^x+1$。",
+        hiddenTrap:
+          "切勿只满足 $f(x)\\le 1$ 而忘记检查“最大值 $1$ 必须可取到”。",
+        firstAction:
+          "联想 $e^x\\ge x+1$（$x=0$ 取等），尝试将分母凑成 $e^x+1$。",
       },
     ],
     logicSteps: [
@@ -124,7 +129,8 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
         perspective: "切线放缩不等式",
         suitableFor: "objective-fast",
         timeSavingNote: "约 10 秒直接锁定答案，完全免去求导运算。",
-        keyIdea: "看到分子 $x+2$ 与分母 $e^x$，第一反应凑出高频切线不等式 $e^x\\ge x+1$。",
+        keyIdea:
+          "看到分子 $x+2$ 与分母 $e^x$，第一反应凑出高频切线不等式 $e^x\\ge x+1$。",
         derivation:
           "由经典切线放缩不等式 $e^x\\ge x+1$（当且仅当 $x=0$ 时取等号），两边同时加 $1$ 得 $e^x+1\\ge x+2$。因此当 $a=1$ 时，对任意 $x\\in\\mathbb{R}$ 均有\n$f(x)=\\frac{x+2}{e^x+1}\\le 1,$\n且在 $x=0$ 处取到 $f(0)=\\frac{2}{1+1}=1$。故 $a=1$ 满足题意，选 B。",
         prosAndCons:
@@ -134,7 +140,8 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
             {
               name: "指数切线放缩不等式 $e^x\\ge x+1$",
               textbookModule: "选择性必修第二册 · 导数放缩核心模型",
-              coreIdea: "函数 $y=e^x$ 的图像恒在其 $(0,1)$ 处切线 $y=x+1$ 的上方。",
+              coreIdea:
+                "函数 $y=e^x$ 的图像恒在其 $(0,1)$ 处切线 $y=x+1$ 的上方。",
               relatedRoute: "/derivative-tangent-scaling",
               relatedRouteLabel: "打开切线放缩实验室",
             },
@@ -150,7 +157,8 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
           {
             signal: "分子含一次式 $x+2$，分母含 $e^x$",
             triggeredModel: "高频切线放缩 $e^x\\ge x+1$",
-            hiddenTrap: "记住 $e^x\\ge x+1$ 的取等点是 $x=0$，两边加常数 $1$ 后取等点不变。",
+            hiddenTrap:
+              "记住 $e^x\\ge x+1$ 的取等点是 $x=0$，两边加常数 $1$ 后取等点不变。",
             firstAction: "写下 $e^x+1\\ge x+2$ 并对照分母 $e^x+a$。",
           },
           {
@@ -166,7 +174,8 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
             title: "构造切线放缩不等式 $e^x+1\\ge x+2$",
             scorePoint: "核心放缩",
             isDecisiveMove: true,
-            motivation: "避开繁琐的商函数求导，利用高中最核心的指数切线不等式一步卡住分子分母的大小关系。",
+            motivation:
+              "避开繁琐的商函数求导，利用高中最核心的指数切线不等式一步卡住分子分母的大小关系。",
             derivation:
               "由切线放缩不等式 $e^x\\ge x+1$（当且仅当 $x=0$ 时取等号），两边同时加 $1$ 得 $e^x+1\\ge x+2$。",
           },
@@ -182,7 +191,8 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
           {
             route: "/gaokao-finale-visual?id=2026-qg1-math-06",
             label: "Q6 指数分式与切线放缩动画",
-            usageTip: "切到“切线相切临界”情景，亲眼看 $y=e^x+1$ 与 $y=x+2$ 的唯一切点 $(0,2)$。",
+            usageTip:
+              "切到“切线相切临界”情景，亲眼看 $y=e^x+1$ 与 $y=x+2$ 的唯一切点 $(0,2)$。",
             isDedicatedAnimation: true,
           },
         ],
@@ -192,8 +202,10 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
         title: "恒成立参变分离转化法",
         perspective: "等价转化与参变分离",
         suitableFor: "all",
-        timeSavingNote: "免分式求导与辅助函数二次分析，约 20 秒严谨证明唯一解。",
-        keyIdea: "在分母恒正的前提下，$f(x)_{\\max}=1$ 等价于 $x+2\\le e^x+a$ 恒成立且能取等号。",
+        timeSavingNote:
+          "免分式求导与辅助函数二次分析，约 20 秒严谨证明唯一解。",
+        keyIdea:
+          "在分母恒正的前提下，$f(x)_{\\max}=1$ 等价于 $x+2\\le e^x+a$ 恒成立且能取等号。",
         derivation:
           "因选项均满足 $a>0$，故 $e^x+a>0$ 恒成立。于是 $f(x)=\\frac{x+2}{e^x+a}\\le 1$ 恒成立且可取等，等价于 $a\\ge x+2-e^x$ 恒成立且可取等，即 $a=(x+2-e^x)_{\\max}$。令 $h(x)=x+2-e^x$，则 $h'(x)=1-e^x$：当 $x<0$ 时 $h'(x)>0$，$h$ 递增；当 $x>0$ 时 $h'(x)<0$，$h$ 递减。故 $h_{\\max}=h(0)=0+2-1=1$，从而 $a=1$。选 B。",
         prosAndCons:
@@ -203,7 +215,8 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
             {
               name: "恒成立问题的参变分离",
               textbookModule: "选择性必修第二册 · 导数与不等式恒成立",
-              coreIdea: "若 $a\\ge h(x)$ 恒成立且能取等，则 $a$ 的最小值就是 $h(x)$ 的最大值。",
+              coreIdea:
+                "若 $a\\ge h(x)$ 恒成立且能取等，则 $a$ 的最小值就是 $h(x)$ 的最大值。",
               relatedRoute: "/constant-single",
               relatedRouteLabel: "打开单变量恒成立实验室",
             },
@@ -219,7 +232,8 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
           {
             signal: "选项 $a>0$ 且函数最大值为 $1$",
             triggeredModel: "等价去分母 + 参变分离",
-            hiddenTrap: "严格区分“$a$ 取任意使 $f\\le 1$ 的值”与“最大值**恰好等于** $1$”。",
+            hiddenTrap:
+              "严格区分“$a$ 取任意使 $f\\le 1$ 的值”与“最大值**恰好等于** $1$”。",
             firstAction: "改写为 $a\\ge x+2-e^x$ 恒成立且存在取等点。",
           },
           {
@@ -235,7 +249,8 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
             title: "去分母完成等价转化与参变分离",
             scorePoint: "等价转化",
             isDecisiveMove: true,
-            motivation: "商的求导需要二次构造辅助函数，而把分母乘过去后参数 $a$ 瞬间与 $x$ 完全剥离。",
+            motivation:
+              "商的求导需要二次构造辅助函数，而把分母乘过去后参数 $a$ 瞬间与 $x$ 完全剥离。",
             derivation:
               "由选项知 $a>0$，故 $e^x+a>0$ 恒成立。于是 $f(x)_{\\max}=1$ 等价于：$x+2\\le e^x+a$ 恒成立且存在 $x_0$ 使等号成立，即 $a=(x+2-e^x)_{\\max}$。",
           },
@@ -251,13 +266,15 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
           {
             route: "/gaokao-finale-visual?id=2026-qg1-math-06",
             label: "Q6 指数分式与切线放缩动画",
-            usageTip: "切换“抬高分母/压低分母”情景，验证仅当 $a=1$ 时最小竖直间隙恰好为 $0$。",
+            usageTip:
+              "切换“抬高分母/压低分母”情景，验证仅当 $a=1$ 时最小竖直间隙恰好为 $0$。",
             isDedicatedAnimation: true,
           },
           {
             route: "/constant-single",
             label: "单变量恒成立参变分离实验室",
-            usageTip: "复习将不等式恒成立转化为水平直线 $y=a$ 贴合函数最高点的通用模型。",
+            usageTip:
+              "复习将不等式恒成立转化为水平直线 $y=a$ 贴合函数最高点的通用模型。",
           },
         ],
       },
@@ -266,17 +283,20 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
       {
         level: 1,
         stage: "观察结构",
-        prompt: "分子是 $x+2$，分母是 $e^x+a$，结合选项 $a>0$，不等式 $\\frac{x+2}{e^x+a}\\le 1$ 去分母后长什么样？",
+        prompt:
+          "分子是 $x+2$，分母是 $e^x+a$，结合选项 $a>0$，不等式 $\\frac{x+2}{e^x+a}\\le 1$ 去分母后长什么样？",
       },
       {
         level: 2,
         stage: "参变分离",
-        prompt: "把 $x+2\\le e^x+a$ 移项成 $a\\ge x+2-e^x$，令 $h(x)=x+2-e^x$，它的最大值在哪个点取到？",
+        prompt:
+          "把 $x+2\\le e^x+a$ 移项成 $a\\ge x+2-e^x$，令 $h(x)=x+2-e^x$，它的最大值在哪个点取到？",
       },
       {
         level: 3,
         stage: "放缩复核",
-        prompt: "也可以直接想起 $e^x\\ge x+1$，两边加 $1$ 后对比分母 $e^x+a$，立刻看出 $a$ 等于多少？",
+        prompt:
+          "也可以直接想起 $e^x\\ge x+1$，两边加 $1$ 后对比分母 $e^x+a$，立刻看出 $a$ 等于多少？",
       },
     ],
     microVariant: {
@@ -296,11 +316,15 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
         title: "去分母参变分离",
         prompt: "请写出 $a\\ge h(x)$ 中的函数 $h(x)$，并求它的最大值。",
         expectedKeywords: ["x+2-e^x", "0", "1", "B"],
-        successFeedback: "漂亮！$h(x)=x+2-e^x$ 在 $x=0$ 取最大值 $1$，所以 $a=1$，选 B！",
+        successFeedback:
+          "漂亮！$h(x)=x+2-e^x$ 在 $x=0$ 取最大值 $1$，所以 $a=1$，选 B！",
         diagnostics: {
-          missed_condition: "选项 $a>0$ 保证了 $e^x+a>0$，去分母不等号方向不变。",
-          wrong_model: "不用商的求导法则，直接移项做参变分离或用 $e^x\\ge x+1$。",
-          tool_conversion_stuck: "对 $h(x)=x+2-e^x$ 求导得 $h'(x)=1-e^x$，令导数为 $0$ 得哪个 $x$？",
+          missed_condition:
+            "选项 $a>0$ 保证了 $e^x+a>0$，去分母不等号方向不变。",
+          wrong_model:
+            "不用商的求导法则，直接移项做参变分离或用 $e^x\\ge x+1$。",
+          tool_conversion_stuck:
+            "对 $h(x)=x+2-e^x$ 求导得 $h'(x)=1-e^x$，令导数为 $0$ 得哪个 $x$？",
           calculation_slip: "代入 $x=0$ 时别忘了 $e^0=1$，所以 $0+2-1=1$。",
         },
       },
@@ -310,7 +334,6 @@ export const PROBLEM_2026_QG1_MATH_06: FinaleProblem = {
       "看到 $e^x$ 与一次式同框，立刻条件反射检查切线放缩 $e^x\\ge x+1$。",
       "得出参数后记得回代验证“最大值确实能取到”。",
     ],
-    variantQuestion:
-      "如果把分子改成 $x+3$，请口述 $a$ 的值会变成多少？",
+    variantQuestion: "如果把分子改成 $x+3$，请口述 $a$ 的值会变成多少？",
   },
 };

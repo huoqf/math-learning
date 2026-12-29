@@ -20,7 +20,8 @@ export const PROBLEM_2026_QG2_MATH_16: FinaleProblem = {
   difficulty: 4,
   textbookVersion: "2019 版人教 A 版 · 必修第二册 & 选择性必修第一册",
   sourcePdf: "高考真题/2026-全国二卷-数学-真题及答案.pdf",
-  sourcePages: "第 10–12 页（网传 PDF 误印为第 17 题重号，已按《核心卷》纠偏为第 16 题）",
+  sourcePages:
+    "第 10–13 页（网传 PDF 误印为第 17 题重号，已按《核心卷》纠偏为第 16 题）",
   stem: [
     "如图，三棱锥 $A-BCD$ 中，点 $E$ 在棱 $BD$ 上，$AE\\perp DE$，$AE\\perp CE$，$CD\\perp AD$。",
     "(1) 证明：$CD\\perp AB$；",
@@ -32,7 +33,7 @@ export const PROBLEM_2026_QG2_MATH_16: FinaleProblem = {
   ].join("\n"),
   answerAnchorStatus: "pdf_typo_fixed",
   answerAnchorNote:
-    "已与正式出版真题册《核心卷》第 2-2 页及 P017–018 逐字复核：网传 PDF 第 10–12 页将本题误标为第 17 题重号，且第 12 页解析在求得法向量 $\\vec{n}=\\left(\\frac{\\sqrt{6}}{2},-\\sqrt{2},1\\right)$ 后截断缺失了最后代入线面角公式一步。现已纠偏为真实题号第 16 题，答案 $\\frac{\\sqrt{6}}{3}$ 与采分点（5 分 + 10 分）经向量法与等体积法双方法独立验算完全吻合。",
+    "已与正式出版真题册《核心卷》第 2-2 页及 P017–018 逐字复核：网传 PDF 第 10–13 页将本题误标为第 17 题重号；新版 PDF 第 13 页已补全最后线面角代入步骤，仍保留题号重号纠偏记录。答案 $\\frac{\\sqrt{6}}{3}$ 与采分点（5 分 + 10 分）经向量法与等体积法双方法独立验算完全吻合。",
   deconstruction: {
     primaryMethodLabel: "平移构造三轴建系向量法",
     visualLinks: [
@@ -96,20 +97,27 @@ export const PROBLEM_2026_QG2_MATH_16: FinaleProblem = {
       {
         signal: "$E$ 在 $BD$ 上，$AE\\perp DE$，$AE\\perp CE$",
         triggeredModel: "线面垂直判定定理（第一轮）",
-        hiddenTrap: "必须写明 $CE\\cap DE=E$ 且 $CE,DE\\subset$ 平面 $BCD$；注意 $B,E,D$ 共线说明 $CE$ 与 $DE$ 是平面 $BCD$ 内两条相交直线。",
-        firstAction: "先证 $AE\\perp$ 平面 $BCD$，再由 $CD\\subset$ 平面 $BCD$ 推出 $AE\\perp CD$。",
+        hiddenTrap:
+          "必须写明 $CE\\cap DE=E$ 且 $CE,DE\\subset$ 平面 $BCD$；注意 $B,E,D$ 共线说明 $CE$ 与 $DE$ 是平面 $BCD$ 内两条相交直线。",
+        firstAction:
+          "先证 $AE\\perp$ 平面 $BCD$，再由 $CD\\subset$ 平面 $BCD$ 推出 $AE\\perp CD$。",
       },
       {
         signal: "已知 $CD\\perp AD$，要证 $CD\\perp AB$",
         triggeredModel: "线面垂直判定与性质（第二轮）",
-        hiddenTrap: "不要遗漏 $AE\\cap AD=A$ 与 $AE,AD\\subset$ 平面 $ABD$ 这两个判定条件，否则会扣步骤分。",
-        firstAction: "合并 $CD\\perp AD$ 与刚证得的 $AE\\perp CD$，推出 $CD\\perp$ 平面 $ABD$，进而得 $CD\\perp AB$。",
+        hiddenTrap:
+          "不要遗漏 $AE\\cap AD=A$ 与 $AE,AD\\subset$ 平面 $ABD$ 这两个判定条件，否则会扣步骤分。",
+        firstAction:
+          "合并 $CD\\perp AD$ 与刚证得的 $AE\\perp CD$，推出 $CD\\perp$ 平面 $ABD$，进而得 $CD\\perp AB$。",
       },
       {
-        signal: "$DE=2,BE=1,AE=\\sqrt{2},CD=2\\sqrt{3}$，求 $AD$ 与平面 $ABC$ 所成角的正弦值",
+        signal:
+          "$DE=2,BE=1,AE=\\sqrt{2},CD=2\\sqrt{3}$，求 $AD$ 与平面 $ABC$ 所成角的正弦值",
         triggeredModel: "平行构造三轴建系 + 向量线面角公式",
-        hiddenTrap: "建系前必须证明三轴两两垂直；代公式求的是**正弦值** $\\sin\\theta=|\\cos\\langle\\vec{n},\\overrightarrow{AD}\\rangle|$，不要误当余弦值。",
-        firstAction: "过 $E$ 作 $EH\\parallel CD$，以 $E$ 为原点、$EH,ED,EA$ 为 $x,y,z$ 轴写出 $A,B,C,D$ 四点坐标。",
+        hiddenTrap:
+          "建系前必须证明三轴两两垂直；代公式求的是**正弦值** $\\sin\\theta=|\\cos\\langle\\vec{n},\\overrightarrow{AD}\\rangle|$，不要误当余弦值。",
+        firstAction:
+          "过 $E$ 作 $EH\\parallel CD$，以 $E$ 为原点、$EH,ED,EA$ 为 $x,y,z$ 轴写出 $A,B,C,D$ 四点坐标。",
       },
     ],
     logicSteps: [
@@ -157,7 +165,8 @@ export const PROBLEM_2026_QG2_MATH_16: FinaleProblem = {
             {
               name: "等体积法求点到平面距离",
               textbookModule: "必修第二册 · 第八章 空间几何体的体积",
-              coreIdea: "同一三棱锥换底求高：$h=\\frac{3V}{S_{\\text{底}}}$，线面角正弦值 $\\sin\\theta=\\frac{h}{l}$。",
+              coreIdea:
+                "同一三棱锥换底求高：$h=\\frac{3V}{S_{\\text{底}}}$，线面角正弦值 $\\sin\\theta=\\frac{h}{l}$。",
               relatedRoute: "/solid-distance",
               relatedRouteLabel: "打开空间距离实验室",
             },
@@ -174,13 +183,16 @@ export const PROBLEM_2026_QG2_MATH_16: FinaleProblem = {
             signal: "已知 $CD\\perp$ 平面 $ABD$ 且 $AE\\perp BD$",
             triggeredModel: "换底算体积 $V_{C-ABD}$",
             hiddenTrap: "底边 $BD=BE+ED=1+2=3$，别漏加 $BE$。",
-            firstAction: "算出 $V_{C-ABD}=\\frac{1}{3}\\cdot\\frac{3\\sqrt{2}}{2}\\cdot 2\\sqrt{3}=\\sqrt{6}$。",
+            firstAction:
+              "算出 $V_{C-ABD}=\\frac{1}{3}\\cdot\\frac{3\\sqrt{2}}{2}\\cdot 2\\sqrt{3}=\\sqrt{6}$。",
           },
           {
             signal: "计算 $S_{\\triangle ABC}$",
             triggeredModel: "勾股定理逆定理判直角",
-            hiddenTrap: "先依次算出 $AB=\\sqrt{3},AC=3\\sqrt{2},BC=\\sqrt{21}$。",
-            firstAction: "验证 $3+18=21$，得 $S_{\\triangle ABC}=\\frac{3\\sqrt{6}}{2}$。",
+            hiddenTrap:
+              "先依次算出 $AB=\\sqrt{3},AC=3\\sqrt{2},BC=\\sqrt{21}$。",
+            firstAction:
+              "验证 $3+18=21$，得 $S_{\\triangle ABC}=\\frac{3\\sqrt{6}}{2}$。",
           },
         ],
         logicSteps: [
@@ -189,7 +201,8 @@ export const PROBLEM_2026_QG2_MATH_16: FinaleProblem = {
             title: "计算三棱锥体积并检验 $\\triangle ABC$ 为直角三角形",
             scorePoint: "核心发现",
             isDecisiveMove: true,
-            motivation: "利用第 (1) 问现成的垂线 $CD$ 算出体积 $\\sqrt{6}$，再核验三边平方刚好满足 $AB^2+AC^2=BC^2$，瞬间避开法向量计算。",
+            motivation:
+              "利用第 (1) 问现成的垂线 $CD$ 算出体积 $\\sqrt{6}$，再核验三边平方刚好满足 $AB^2+AC^2=BC^2$，瞬间避开法向量计算。",
             derivation:
               "$V_{C-ABD}=\\sqrt{6}$；$AB=\\sqrt{3},AC=3\\sqrt{2},BC=\\sqrt{21}$ 满足 $AB^2+AC^2=BC^2$，故 $S_{\\triangle ABC}=\\frac{3\\sqrt{6}}{2}$。",
           },
@@ -243,7 +256,8 @@ export const PROBLEM_2026_QG2_MATH_16: FinaleProblem = {
         prompt:
           "写出第 (1) 问的关键两步：先由 $AE\\perp DE,AE\\perp CE$ 推出哪个线面垂直？再结合 $CD\\perp AD$ 推出 $CD$ 垂直于哪个平面？",
         expectedKeywords: ["BCD", "ABD", "AE⊥CD", "相交"],
-        successFeedback: "完全正确！先证 $AE\\perp$ 平面 $BCD$ 得 $AE\\perp CD$，再证 $CD\\perp$ 平面 $ABD$ 得 $CD\\perp AB$。",
+        successFeedback:
+          "完全正确！先证 $AE\\perp$ 平面 $BCD$ 得 $AE\\perp CD$，再证 $CD\\perp$ 平面 $ABD$ 得 $CD\\perp AB$。",
         diagnostics: {
           missed_condition:
             "写判定定理时务必补全“两条相交直线在平面内”：$DE\\cap CE=E$ 与 $AE\\cap AD=A$。",
@@ -261,7 +275,8 @@ export const PROBLEM_2026_QG2_MATH_16: FinaleProblem = {
         prompt:
           "过 $E$ 作 $EH\\parallel CD$，以 $E$ 为原点建系得 $B(0,-1,0),D(0,2,0),A(0,0,\\sqrt{2}),C(2\\sqrt{3},2,0)$。请写出平面 $ABC$ 的一个法向量 $\\vec{n}$。",
         expectedKeywords: ["√6", "-2√2", "-√2", "√6/2"],
-        successFeedback: "算得很稳！取 $\\vec{n}=(\\sqrt{6},-2\\sqrt{2},2)$（或 $(\\frac{\\sqrt{6}}{2},-\\sqrt{2},1)$）完全无分数最好算。",
+        successFeedback:
+          "算得很稳！取 $\\vec{n}=(\\sqrt{6},-2\\sqrt{2},2)$（或 $(\\frac{\\sqrt{6}}{2},-\\sqrt{2},1)$）完全无分数最好算。",
         diagnostics: {
           missed_condition:
             "建系前别忘用第 (1) 问的 $CD\\perp$ 平面 $ABD$ 说明 $EH\\perp$ 平面 $ABD$，保证三轴两两垂直。",
@@ -279,7 +294,8 @@ export const PROBLEM_2026_QG2_MATH_16: FinaleProblem = {
         prompt:
           "已知 $\\vec{n}=(\\sqrt{6},-2\\sqrt{2},2)$ 与 $\\overrightarrow{AD}=(0,2,-\\sqrt{2})$，算出 $AD$ 与平面 $ABC$ 所成角的正弦值。",
         expectedKeywords: ["√6/3", "2/√6", "根号6/3"],
-        successFeedback: "通关！$\\sin\\theta=\\frac{6\\sqrt{2}}{3\\sqrt{2}\\cdot\\sqrt{6}}=\\frac{\\sqrt{6}}{3}$，而且用等体积法算得 $h=2$、结果完全一致！",
+        successFeedback:
+          "通关！$\\sin\\theta=\\frac{6\\sqrt{2}}{3\\sqrt{2}\\cdot\\sqrt{6}}=\\frac{\\sqrt{6}}{3}$，而且用等体积法算得 $h=2$、结果完全一致！",
         diagnostics: {
           missed_condition:
             "注意求的是**线面角的正弦值**，公式是 $|\\cos\\langle\\vec{n},\\overrightarrow{AD}\\rangle|$，不是余弦值！",

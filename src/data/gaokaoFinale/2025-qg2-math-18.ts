@@ -37,6 +37,29 @@ export const PROBLEM_2025_QG2_MATH_18: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算，修正网传 PDF 第 11–12 页的 2 处重大错误：① 题号误顺排为“第 15 题”（实际为全国二卷第 18 题，17 分）；② 原 PDF 第 (2)① 问错误宣称 $\\varphi'(x)=-\\frac{1}{(1+x)^2}+1-6kx<0$ 在 $(0,+\\infty)$ 恒成立（事实上在 $x$ 靠近 $0$ 时 $\\varphi'(x)\\approx(2-6k)x>0$！），已彻底重写为严谨的因式分解与单调函数 $u(x)=\\frac{x^2}{1+x}$ 证明。",
   deconstruction: {
+    primaryMethodLabel: "提公因子 3kt + 单调函数 u(x)=x²/(1+x) 构造法",
+    visualLinks: [
+      {
+        label: "极值点偏移实验室",
+        route: "/derivative-shift",
+        usageTip: "直观感受极值点 $x_1$ 右侧下降比左侧更陡，导致 $2x_1>x_2$。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "导数单调性与极值实验室",
+        route: "/derivative-monotonicity",
+        usageTip:
+          "核验辅助函数 $u(x)=\\frac{x^2}{1+x}$ 在 $(0,+\\infty)$ 上严格单调递增。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "函数零点实验室",
+        route: "/function-zero",
+        usageTip:
+          "结合零点存在定理理解显式负值点 $M=\\max\\{x_1+1,\\frac{1}{k}\\}$ 的必要性。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -76,20 +99,25 @@ export const PROBLEM_2025_QG2_MATH_18: FinaleProblem = {
       {
         signal: "$f(x)=\\ln(1+x)-x+\\frac{1}{2}x^2-kx^3$，$0<k<\\frac{1}{3}$",
         triggeredModel: "求导通分 + 显式找负点",
-        hiddenTrap: "第 (1) 问必须说明 $f(0)=0$ 从而 $(0,x_1]$ 上 $f(x)>0$ 无零点，再找 $M>x_1$ 使 $f(M)<0$。",
-        firstAction: "求导并通分为 $f'(x)=\\frac{x^2(1-3k-3kx)}{1+x}$，解出 $x_1=\\frac{1}{3k}-1>0$。",
+        hiddenTrap:
+          "第 (1) 问必须说明 $f(0)=0$ 从而 $(0,x_1]$ 上 $f(x)>0$ 无零点，再找 $M>x_1$ 使 $f(M)<0$。",
+        firstAction:
+          "求导并通分为 $f'(x)=\\frac{x^2(1-3k-3kx)}{1+x}$，解出 $x_1=\\frac{1}{3k}-1>0$。",
       },
       {
         signal: "$g(t)=f(x_1+t)-f(x_1-t)$ 在 $(0,x_1)$ 递减",
         triggeredModel: "回代 $1-3k=3kx_1$ + 提公因子 $3kt$",
         hiddenTrap: "求导记得链式法则负负得正：$g'(t)=f'(x_1+t)+f'(x_1-t)$！",
-        firstAction: "将 $f'(x)=3k(x_1-x)u(x)$ 代入 $g'(t)$，判断 $u(x)=\\frac{x^2}{1+x}$ 在 $x>0$ 上的单调性。",
+        firstAction:
+          "将 $f'(x)=3k(x_1-x)u(x)$ 代入 $g'(t)$，判断 $u(x)=\\frac{x^2}{1+x}$ 在 $x>0$ 上的单调性。",
       },
       {
         signal: "比较 $2x_1$ 与 $x_2$ 的大小",
         triggeredModel: "代入端点 $t=x_1$ + 单调性脱 $f$",
-        hiddenTrap: "一定要写明 $2x_1>x_1$ 且 $x_2>x_1$ 同在递减区间 $(x_1,+\\infty)$ 上，才能反转不等号得 $2x_1>x_2$。",
-        firstAction: "由 $g(x_1)<g(0)=0$ 得 $f(2x_1)<f(0)=0=f(x_2)$，再比较自变量。",
+        hiddenTrap:
+          "一定要写明 $2x_1>x_1$ 且 $x_2>x_1$ 同在递减区间 $(x_1,+\\infty)$ 上，才能反转不等号得 $2x_1>x_2$。",
+        firstAction:
+          "由 $g(x_1)<g(0)=0$ 得 $f(2x_1)<f(0)=0=f(x_2)$，再比较自变量。",
       },
     ],
     logicSteps: [
@@ -102,7 +130,8 @@ export const PROBLEM_2025_QG2_MATH_18: FinaleProblem = {
       },
       {
         id: "step-2",
-        title: "第 (2)① 问：提公因子 $3kt$ 与辅助函数 $u(x)=\\frac{x^2}{1+x}$ 证递减",
+        title:
+          "第 (2)① 问：提公因子 $3kt$ 与辅助函数 $u(x)=\\frac{x^2}{1+x}$ 证递减",
         scorePoint: "约 7 分",
         isDecisiveMove: true,
         motivation:
@@ -116,6 +145,81 @@ export const PROBLEM_2025_QG2_MATH_18: FinaleProblem = {
         scorePoint: "约 4 分",
         derivation:
           "因为 $g(t)=f(x_1+t)-f(x_1-t)$ 在 $[0,x_1]$ 上连续且在 $(0,x_1)$ 上严格单调递减，所以\n$g(x_1)<g(0)=f(x_1)-f(x_1)=0.$\n又 $g(x_1)=f(2x_1)-f(0)=f(2x_1)$，故 $f(2x_1)<0=f(x_2)$。\n因为 $2x_1>x_1$、$x_2>x_1$，且 $f(x)$ 在区间 $(x_1,+\\infty)$ 上严格单调递减，所以 $2x_1>x_2$。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-ratio-elimination",
+        title: "直接通分作差判负法（免设辅助函数 $u(x)$）",
+        perspective: "纯代数化简 · 一步定号",
+        suitableFor: "free-response-rigorous",
+        keyIdea:
+          "直接把 $g'(t)=3kt\\left[\\frac{(x_1-t)^2}{1+x_1-t}-\\frac{(x_1+t)^2}{1+x_1+t}\\right]$ 通分展开，分子直接化简为 $-2t^2(x_1^2+2x_1-t^2)$，无需再构造函数求导！",
+        derivation:
+          "由 (1) 知 $f'(x)=\\frac{3kx^2(x_1-x)}{1+x}$，故对 $t\\in(0,x_1)$ 有：\n$g'(t)=f'(x_1+t)+f'(x_1-t)=3kt\\left[\\frac{(x_1-t)^2}{1+x_1-t}-\\frac{(x_1+t)^2}{1+x_1+t}\\right].$\n直接通分计算分子 $N$（记 $A=x_1-t,\\,B=x_1+t$，则 $A-B=-2t,\\,AB=x_1^2-t^2,\\,A+B=2x_1$）：\n$N=A^2(1+B)-B^2(1+A)=(A^2-B^2)+AB(A-B)=(A-B)(A+B+AB)$\n$=-2t\\left(2x_1+x_1^2-t^2\\right)=-2t\\left[2x_1+(x_1^2-t^2)\\right].$\n因为 $0<t<x_1$，所以 $x_1^2-t^2>0$ 且 $2x_1>0$，故 $N<0$。又分母 $(1+A)(1+B)>0$ 且 $3kt>0$，立得 $g'(t)<0$！因此 $g(t)$ 在 $(0,x_1)$ 单调递减。",
+        prosAndCons:
+          "零辅助函数构造，完全靠初中代数因式分解 $(A^2-B^2)+AB(A-B)=(A-B)(A+B+AB)$ 直接定号，极为干净！",
+        visualLinks: [
+          {
+            label: "极值点偏移实验室",
+            route: "/derivative-shift",
+            usageTip:
+              "对比“作差通分定号”与“构造单调函数 $u(x)$”两种极值点偏移常用通法。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "对称分式通分因式分解",
+              textbookModule: "必修第一册 · 代数变形 + 选择性必修第二册 · 导数",
+              coreIdea:
+                "$\\frac{A^2}{1+A}-\\frac{B^2}{1+B}=\\frac{(A-B)(A+B+AB)}{(1+A)(1+B)}$。",
+              relatedRoute: "/derivative-shift",
+              relatedRouteLabel: "打开极值点偏移实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（用 $A=x_1-t,\\,B=x_1+t$ 整体换元）：分子瞬间因式分解出 $(A-B)=-2t<0$。",
+          ],
+          disguises: [
+            "注意 $A+B+AB=2x_1+x_1^2-t^2>0$（因 $0<t<x_1$），每一项都严格为正！",
+          ],
+        },
+        conditionTable: [
+          {
+            signal:
+              "对称分式差 $\\frac{(x_1-t)^2}{1+x_1-t}-\\frac{(x_1+t)^2}{1+x_1+t}$",
+            triggeredModel: "整体换元 $A=x_1-t,\\,B=x_1+t$ 通分",
+            hiddenTrap: "展开时别硬乘三次项，提取公因式 $(A-B)$ 最清爽。",
+            firstAction: "将分子化成 $(A-B)(A+B+AB)$ 并代回 $x_1,t$。",
+          },
+          {
+            signal: "判断分子 $-2t(2x_1+x_1^2-t^2)$ 符号",
+            triggeredModel: "定义域 $0<t<x_1$",
+            hiddenTrap: "$t<x_1$ 保证了 $x_1^2-t^2>0$。",
+            firstAction: "确认分子恒负、分母恒正，故 $g'(t)<0$。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "整体换元 $A,B$ 并通分因式分解分子",
+            scorePoint: "代数变形",
+            isDecisiveMove: true,
+            motivation:
+              "利用对称结构提取公因式 $(A-B)$，直接跳过辅助函数求导步骤。",
+            derivation:
+              "设 $A=x_1-t,\\,B=x_1+t$，则 $\\frac{A^2}{1+A}-\\frac{B^2}{1+B}=\\frac{(A-B)(A+B+AB)}{(1+A)(1+B)}=\\frac{-2t(2x_1+x_1^2-t^2)}{(1+A)(1+B)}$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "利用 $0<t<x_1$ 直接判定 $g'(t)<0$",
+            scorePoint: "符号锁定",
+            derivation:
+              "因 $0<t<x_1$，有 $x_1^2-t^2>0$、$2x_1>0$、$t>0$、分母恒正，故 $g'(t)<0$，$g(t)$ 在 $(0,x_1)$ 递减。",
+          },
+        ],
       },
     ],
     hintCards: [
@@ -155,10 +259,10 @@ export const PROBLEM_2025_QG2_MATH_18: FinaleProblem = {
       {
         id: "q18-25b-cp-1",
         title: "通分求唯一极值点 x1",
-        prompt:
-          "请写出 $f'(x)$ 通分后的表达式，并解出唯一正极值点 $x_1$。",
+        prompt: "请写出 $f'(x)$ 通分后的表达式，并解出唯一正极值点 $x_1$。",
         expectedKeywords: ["1/(3k)-1", "1-3k", "x_1=", "3kx^2"],
-        successFeedback: "完全正确！$f'(x)=\\frac{3kx^2(x_1-x)}{1+x}$，其中 $x_1=\\frac{1}{3k}-1>0$。",
+        successFeedback:
+          "完全正确！$f'(x)=\\frac{3kx^2(x_1-x)}{1+x}$，其中 $x_1=\\frac{1}{3k}-1>0$。",
         diagnostics: {
           missed_condition:
             "记住题干限制 $0<k<\\frac{1}{3}$，所以 $\\frac{1}{3k}>1$，保证 $x_1>0$。",
@@ -175,8 +279,15 @@ export const PROBLEM_2025_QG2_MATH_18: FinaleProblem = {
         title: "构造 $u(x)$ 证 $g(t)$ 递减",
         prompt:
           "把 $f'(x)=3k(x_1-x)u(x)$ 代入 $g'(t)=f'(x_1+t)+f'(x_1-t)$，其中的 $u(x)$ 是什么？为什么 $g'(t)<0$？",
-        expectedKeywords: ["x^2/(1+x)", "递增", "单调递增", "u(x_1-t)", "x_1-t<x_1+t"],
-        successFeedback: "太精彩了！$u(x)=\\frac{x^2}{1+x}$ 在 $(0,+\\infty)$ 严格递增，故 $u(x_1-t)-u(x_1+t)<0$，避开了网传假证明！",
+        expectedKeywords: [
+          "x^2/(1+x)",
+          "递增",
+          "单调递增",
+          "u(x_1-t)",
+          "x_1-t<x_1+t",
+        ],
+        successFeedback:
+          "太精彩了！$u(x)=\\frac{x^2}{1+x}$ 在 $(0,+\\infty)$ 严格递增，故 $u(x_1-t)-u(x_1+t)<0$，避开了网传假证明！",
         diagnostics: {
           missed_condition:
             "记住对 $f(x_1-t)$ 求导时有链式法则负号，减号变加号：$g'(t)=f'(x_1+t)+f'(x_1-t)$。",
@@ -194,12 +305,12 @@ export const PROBLEM_2025_QG2_MATH_18: FinaleProblem = {
         prompt:
           "由 $g(t)$ 在 $(0,x_1)$ 单调递减，代入 $t=x_1$ 得到什么结论？最终 $2x_1$ 和 $x_2$ 谁大？",
         expectedKeywords: ["2x_1>x_2", "2x1>x2", "大于", "f(2x_1)<0"],
-        successFeedback: "通关！$f(2x_1)=g(x_1)<g(0)=0=f(x_2)$，同在递减区间 $(x_1,+\\infty)$ 上故 $2x_1>x_2$！",
+        successFeedback:
+          "通关！$f(2x_1)=g(x_1)<g(0)=0=f(x_2)$，同在递减区间 $(x_1,+\\infty)$ 上故 $2x_1>x_2$！",
         diagnostics: {
           missed_condition:
             "别忘写明 $f(0)=0$，所以 $g(x_1)=f(2x_1)-f(0)=f(2x_1)$。",
-          wrong_model:
-            "用递减性连接 $t=x_1$ 与 $t=0$：$g(x_1)<g(0)=0$。",
+          wrong_model: "用递减性连接 $t=x_1$ 与 $t=0$：$g(x_1)<g(0)=0$。",
           tool_conversion_stuck:
             "得到 $f(2x_1)<f(x_2)$ 后，因为 $f$ 在 $(x_1,+\\infty)$ 单调递减，脱去 $f$ 时不等号要变向吗？",
           calculation_slip:

@@ -97,7 +97,9 @@ describe("gaokaoFinale 红线校验器与题库契约", () => {
     const base = cloneProblem(FINALE_PROBLEMS[0]);
 
     // audit-disable-next-line discipline/no-beyond-syllabus-terms
-    const legacyBad = withFirstStep(base, { derivation: "此处改用极坐标求解。" });
+    const legacyBad = withFirstStep(base, {
+      derivation: "此处改用极坐标求解。",
+    });
     expect(
       validateProblemRedlines(legacyBad).errors.some(
         (e) => e.kind === "legacy_topic",
@@ -112,7 +114,9 @@ describe("gaokaoFinale 红线校验器与题库契约", () => {
     ).toBe(true);
 
     // audit-disable-next-line discipline/no-beyond-syllabus-terms
-    const mainStepUniBad = withFirstStep(base, { derivation: "用洛必达法则求导。" });
+    const mainStepUniBad = withFirstStep(base, {
+      derivation: "用洛必达法则求导。",
+    });
     expect(
       validateProblemRedlines(mainStepUniBad).errors.some(
         (e) => e.kind === "university_tool_in_main_step",
@@ -120,7 +124,9 @@ describe("gaokaoFinale 红线校验器与题库契约", () => {
     ).toBe(true);
 
     // audit-disable-next-line discipline/no-beyond-syllabus-terms
-    const isolatedOk = withFirstStep(base, { extensionNote: "选填题可用泰勒展开验证。" });
+    const isolatedOk = withFirstStep(base, {
+      extensionNote: "选填题可用泰勒展开验证。",
+    });
     expect(validateProblemRedlines(isolatedOk).passed).toBe(true);
   });
 
@@ -130,9 +136,9 @@ describe("gaokaoFinale 红线校验器与题库契约", () => {
       ...base,
       answerAnchorStatus: "self_verified_unanchored",
     });
-    expect(
-      report.warnings.some((w) => w.includes("未提供参考答案")),
-    ).toBe(true);
+    expect(report.warnings.some((w) => w.includes("未提供参考答案"))).toBe(
+      true,
+    );
   });
 
   it("answerAnchorNote、step.title 与 oralRequirement 中不得裸露未用 $...$ 包裹的 ASCII 上下标", () => {
@@ -248,44 +254,41 @@ describe("socraticCoachEngine 模式 B 教练状态机", () => {
 });
 
 describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => {
-  it("题库包含 88 道跨 2023–2026 四年、全部 7 个知识专题的真题（31 大题 + 24 选填小压轴 + 33 选填基础/中档）", () => {
-    expect(FINALE_PROBLEMS).toHaveLength(88);
-    expect(getAvailableYears(FINALE_PROBLEMS)).toEqual([2026, 2025, 2024, 2023]);
+  it("题库包含 114 道跨 2023–2026 四年、全部 7 个知识专题的真题（35 大题 + 24 选填小压轴 + 55 选填基础/中档）", () => {
+    expect(FINALE_PROBLEMS).toHaveLength(114);
+    expect(getAvailableYears(FINALE_PROBLEMS)).toEqual([
+      2026, 2025, 2024, 2023,
+    ]);
     expect(getTopicSummaries(FINALE_PROBLEMS)).toHaveLength(7);
 
     const counts = getCategoryCounts(FINALE_PROBLEMS);
     expect(counts).toEqual({
-      total: 88,
-      freeResponse: 31,
+      total: 114,
+      freeResponse: 35,
       objectiveFinale: 24,
-      objectiveRegular: 33,
+      objectiveRegular: 55,
     });
 
     const formats = new Set(FINALE_PROBLEMS.map((p) => p.questionFormat));
     expect(formats).toEqual(
-      new Set([
-        "free-response",
-        "single-choice",
-        "multi-choice",
-        "fill-blank",
-      ]),
+      new Set(["free-response", "single-choice", "multi-choice", "fill-blank"]),
     );
     expect(getQuestionFormatMeta("free-response").label).toBe("解答大题");
     expect(getQuestionFormatMeta("single-choice").label).toBe("单选小压轴");
     expect(getQuestionFormatMeta("multi-choice").label).toBe("多选小压轴");
     expect(getQuestionFormatMeta("fill-blank").label).toBe("填空小压轴");
-    expect(getQuestionFormatMeta("single-choice", "objective-regular").label).toBe(
-      "单选题",
-    );
-    expect(getQuestionFormatMeta("multi-choice", "objective-regular").label).toBe(
-      "多选题",
-    );
+    expect(
+      getQuestionFormatMeta("single-choice", "objective-regular").label,
+    ).toBe("单选题");
+    expect(
+      getQuestionFormatMeta("multi-choice", "objective-regular").label,
+    ).toBe("多选题");
     expect(getQuestionFormatMeta("fill-blank", "objective-regular").label).toBe(
       "填空题",
     );
-    expect(getQuestionFormatMeta("single-choice", "objective-finale").label).toBe(
-      "单选小压轴",
-    );
+    expect(
+      getQuestionFormatMeta("single-choice", "objective-finale").label,
+    ).toBe("单选小压轴");
   });
 
   it("按年份/试卷分组：年份降序、一卷先于二卷、同卷题号升序", () => {
@@ -314,11 +317,11 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     ]);
     const y2025q2 = groups.find((g) => g.title === "2025 全国二卷")!;
     expect(y2025q2.problems.map((p) => p.questionNumber)).toEqual([
-      10, 11, 14, 17, 18, 19,
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
     ]);
     const y2024q1 = groups.find((g) => g.title === "2024 新课标I卷")!;
     expect(y2024q1.problems.map((p) => p.questionNumber)).toEqual([
-      8, 11, 14, 17, 18, 19,
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
     ]);
     const y2024q2 = groups.find((g) => g.title === "2024 新课标II卷")!;
     expect(y2024q2.problems.map((p) => p.questionNumber)).toEqual([
@@ -397,6 +400,28 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
       "2025-qg1-math-10",
       "2025-qg1-math-12",
       "2025-qg1-math-13",
+      "2025-qg2-math-01",
+      "2025-qg2-math-02",
+      "2025-qg2-math-03",
+      "2025-qg2-math-04",
+      "2025-qg2-math-05",
+      "2025-qg2-math-06",
+      "2025-qg2-math-07",
+      "2025-qg2-math-08",
+      "2025-qg2-math-09",
+      "2025-qg2-math-12",
+      "2025-qg2-math-13",
+      "2024-xkb1-math-01",
+      "2024-xkb1-math-02",
+      "2024-xkb1-math-03",
+      "2024-xkb1-math-04",
+      "2024-xkb1-math-05",
+      "2024-xkb1-math-06",
+      "2024-xkb1-math-07",
+      "2024-xkb1-math-09",
+      "2024-xkb1-math-10",
+      "2024-xkb1-math-12",
+      "2024-xkb1-math-13",
     ]);
 
     const unmastered = filterFinaleProblems(FINALE_PROBLEMS, {
@@ -408,6 +433,8 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     expect(unmastered.map((p) => p.id)).toEqual([
       "2026-qg1-math-18",
       "2026-qg2-math-18",
+      "2025-qg2-math-16",
+      "2024-xkb1-math-16",
       "2023-xkb1-math-22",
       "2023-xkb2-math-21",
     ]);
@@ -583,18 +610,30 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     }
   });
 
-  it("PDF_ARCHIVE_CATALOG 与 FINALE_PROBLEMS 双向一致、8 份试卷全部完成且 sourcePdf 均真实存在", () => {
+  it("PDF_ARCHIVE_CATALOG 与 FINALE_PROBLEMS 双向一致、12 份卷库文件均存在（8 份 complete + 4 份 pending）且 sourcePdf 均真实存在", () => {
     const catalogIds = PDF_ARCHIVE_CATALOG.flatMap(
       (item) => item.ingestedProblemIds,
     ).sort();
     const problemIds = FINALE_PROBLEMS.map((p) => p.id).sort();
     expect(catalogIds).toEqual(problemIds);
-    expect(PDF_ARCHIVE_CATALOG).toHaveLength(8);
+    expect(PDF_ARCHIVE_CATALOG).toHaveLength(12);
+    const completeItems = PDF_ARCHIVE_CATALOG.filter(
+      (item) => item.status === "complete",
+    );
+    const pendingItems = PDF_ARCHIVE_CATALOG.filter(
+      (item) => item.status === "pending",
+    );
+    expect(completeItems).toHaveLength(8);
+    expect(pendingItems).toHaveLength(4);
+    expect(
+      completeItems.filter((item) => item.coverageScope === "full-paper"),
+    ).toHaveLength(5);
+
     for (const item of PDF_ARCHIVE_CATALOG) {
       expect(
-        item.status,
-        `${item.filename} 尚未标记为 complete`,
-      ).toBe("complete");
+        existsSync(resolve(process.cwd(), "高考真题", item.filename)),
+        `卷库文件不存在: 高考真题/${item.filename}`,
+      ).toBe(true);
     }
 
     for (const problem of FINALE_PROBLEMS) {
@@ -643,37 +682,58 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     ).toBe(true);
     expect(report.errors.some((e) => e.kind === "legacy_topic")).toBe(true);
     expect(report.errors.some((e) => e.kind === "god_eye_phrase")).toBe(true);
-    expect(
-      report.errors.some((e) => e.message.includes("重复")),
-    ).toBe(true);
-    expect(
-      report.errors.some((e) => e.message.includes("keyIdea")),
-    ).toBe(true);
-    expect(
-      report.errors.some((e) => e.message.includes("prosAndCons")),
-    ).toBe(true);
+    expect(report.errors.some((e) => e.message.includes("重复"))).toBe(true);
+    expect(report.errors.some((e) => e.message.includes("keyIdea"))).toBe(true);
+    expect(report.errors.some((e) => e.message.includes("prosAndCons"))).toBe(
+      true,
+    );
 
     const fullPaperTargets = [
       { year: 2026, paper: "全国一卷" },
       { year: 2026, paper: "全国二卷" },
       { year: 2025, paper: "全国一卷" },
+      { year: 2025, paper: "全国二卷" },
+      { year: 2024, paper: "新课标I卷" },
     ] as const;
 
     for (const target of fullPaperTargets) {
       const paperProblems = FINALE_PROBLEMS.filter(
         (p) => p.year === target.year && p.paper === target.paper,
       );
-      expect(paperProblems, `${target.year} ${target.paper} 应包含完整 19 题`).toHaveLength(19);
+      expect(
+        paperProblems,
+        `${target.year} ${target.paper} 应包含完整 19 题`,
+      ).toHaveLength(19);
       for (const p of paperProblems) {
         const alts = p.deconstruction.alternativeSolutions ?? [];
-        expect(alts.length, `${p.id} 缺少 alternativeSolutions`).toBeGreaterThanOrEqual(1);
+        expect(
+          alts.length,
+          `${p.id} 缺少 alternativeSolutions`,
+        ).toBeGreaterThanOrEqual(1);
         for (const alt of alts) {
-          expect(alt.onion?.baseModels.length ?? 0, `${p.id}/${alt.id} 缺少专属 onion`).toBeGreaterThanOrEqual(1);
-          expect(alt.conditionTable?.length ?? 0, `${p.id}/${alt.id} 缺少专属 conditionTable`).toBeGreaterThanOrEqual(2);
-          expect(alt.logicSteps?.length ?? 0, `${p.id}/${alt.id} 缺少专属 logicSteps`).toBeGreaterThanOrEqual(2);
-          const decisive = (alt.logicSteps ?? []).filter((s) => s.isDecisiveMove).length;
-          expect(decisive, `${p.id}/${alt.id} 需标注 1–2 个胜负手`).toBeGreaterThanOrEqual(1);
-          expect(decisive, `${p.id}/${alt.id} 需标注 1–2 个胜负手`).toBeLessThanOrEqual(2);
+          expect(
+            alt.onion?.baseModels.length ?? 0,
+            `${p.id}/${alt.id} 缺少专属 onion`,
+          ).toBeGreaterThanOrEqual(1);
+          expect(
+            alt.conditionTable?.length ?? 0,
+            `${p.id}/${alt.id} 缺少专属 conditionTable`,
+          ).toBeGreaterThanOrEqual(2);
+          expect(
+            alt.logicSteps?.length ?? 0,
+            `${p.id}/${alt.id} 缺少专属 logicSteps`,
+          ).toBeGreaterThanOrEqual(2);
+          const decisive = (alt.logicSteps ?? []).filter(
+            (s) => s.isDecisiveMove,
+          ).length;
+          expect(
+            decisive,
+            `${p.id}/${alt.id} 需标注 1–2 个胜负手`,
+          ).toBeGreaterThanOrEqual(1);
+          expect(
+            decisive,
+            `${p.id}/${alt.id} 需标注 1–2 个胜负手`,
+          ).toBeLessThanOrEqual(2);
         }
       }
     }
@@ -687,11 +747,17 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
       "2026-qg2-math-18",
       "2025-qg1-math-08",
       "2025-qg1-math-10",
+      "2025-qg2-math-11",
+      "2025-qg2-math-16",
+      "2024-xkb1-math-07",
+      "2024-xkb1-math-11",
     ]) {
       const prob = FINALE_PROBLEMS.find((p) => p.id === dedicatedId)!;
       expect(
         (prob.deconstruction.visualLinks ?? []).some(
-          (l) => l.isDedicatedAnimation && l.route === `/gaokao-finale-visual?id=${dedicatedId}`,
+          (l) =>
+            l.isDedicatedAnimation &&
+            l.route === `/gaokao-finale-visual?id=${dedicatedId}`,
         ),
         `${dedicatedId} 缺少专属数形结合动画入口`,
       ).toBe(true);
@@ -700,9 +766,9 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
 
   it("卷别区分与二卷/II卷拓展参考素材标注严格一致", () => {
     expect(getPaperSeriesCounts(FINALE_PROBLEMS)).toEqual({
-      total: 88,
-      paper1: 51,
-      paper2: 37,
+      total: 114,
+      paper1: 64,
+      paper2: 50,
     });
 
     const paper1Problems = filterFinaleProblems(FINALE_PROBLEMS, {
@@ -711,8 +777,8 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     const paper2Problems = filterFinaleProblems(FINALE_PROBLEMS, {
       paperFilter: "paper-2",
     });
-    expect(paper1Problems).toHaveLength(51);
-    expect(paper2Problems).toHaveLength(37);
+    expect(paper1Problems).toHaveLength(64);
+    expect(paper2Problems).toHaveLength(50);
 
     for (const p of paper1Problems) {
       expect(p.paperSeries).toBe("paper-1");
@@ -760,7 +826,7 @@ describe("gaokaoFinale 题库规模、双维度索引与字号防回归", () => 
     const extCatalog = PDF_ARCHIVE_CATALOG.filter(
       (item) => item.materialRole === "extended-reference",
     );
-    expect(extCatalog).toHaveLength(4);
+    expect(extCatalog).toHaveLength(6);
     for (const item of extCatalog) {
       expect(item.paperSeries).toBe("paper-2");
     }

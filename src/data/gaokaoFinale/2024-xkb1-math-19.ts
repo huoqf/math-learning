@@ -36,6 +36,27 @@ export const PROBLEM_2024_XKB1_MATH_19: FinaleProblem = {
   answerAnchorNote:
     "已通过高分辨率原页核对并独立验算全部三问构造：第 (3) 问 B 类可分对覆盖 $4t+2\\,(t\\ge 2)$ 项区间并给出显式等差分组，验证无重无漏。",
   deconstruction: {
+    primaryMethodLabel: "下标等差转化 + A/B 两类互不相交显式构造计数",
+    visualLinks: [
+      {
+        label: "高考新定义压轴实验室",
+        route: "/gaokao-new-definition",
+        usageTip: "练习从特例小规模（$m=1,3$）提炼一般规律并构造分组。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "等差数列实验室",
+        route: "/sequence-arithmetic",
+        usageTip: "巩固等差数列下标线性保持性：$k$ 等差 $\\iff a_k$ 等差。",
+        isDedicatedAnimation: false,
+      },
+      {
+        label: "古典概型实验室",
+        route: "/probability-classical",
+        usageTip: "核验总样本空间 $C_{4m+2}^2=(2m+1)(4m+1)$ 与概率下界放缩。",
+        isDedicatedAnimation: false,
+      },
+    ],
     onion: {
       baseModels: [
         {
@@ -77,26 +98,34 @@ export const PROBLEM_2024_XKB1_MATH_19: FinaleProblem = {
       {
         signal: "公差不为 $0$ 的等差数列，$4$ 个数构成等差数列",
         triggeredModel: "下标等价转换",
-        hiddenTrap: "不要引入 $a_1,d$ 计算，否则符号臃肿；只需写一句“由 $d\\neq 0$，等价于下标构成等差数列”。",
-        firstAction: "将原问题转化为从 $\\{1,2,\\dots,4m+2\\}$ 删去 $i,j$ 后剩余 $4m$ 个整数分为 $m$ 组 $4$ 项等差数列。",
+        hiddenTrap:
+          "不要引入 $a_1,d$ 计算，否则符号臃肿；只需写一句“由 $d\\neq 0$，等价于下标构成等差数列”。",
+        firstAction:
+          "将原问题转化为从 $\\{1,2,\\dots,4m+2\\}$ 删去 $i,j$ 后剩余 $4m$ 个整数分为 $m$ 组 $4$ 项等差数列。",
       },
       {
         signal: "(1) $1\\le i<j\\le 6$，剩余 $4$ 个数成等差数列",
         triggeredModel: "小规模枚举检验",
-        hiddenTrap: "别漏掉首尾各删一个的 $(1,6)$（剩 $2,3,4,5$），共 $3$ 对不是 $2$ 对。",
-        firstAction: "只看剩下来的 $4$ 项等差数列，公差只能是 $1$（$(2,3,4,5),(1,2,3,4),(3,4,5,6)$），公差 $\\ge 2$ 会越界。",
+        hiddenTrap:
+          "别漏掉首尾各删一个的 $(1,6)$（剩 $2,3,4,5$），共 $3$ 对不是 $2$ 对。",
+        firstAction:
+          "只看剩下来的 $4$ 项等差数列，公差只能是 $1$（$(2,3,4,5),(1,2,3,4),(3,4,5,6)$），公差 $\\ge 2$ 会越界。",
       },
       {
         signal: "(2) $m\\ge 3$，删去 $(2,13)$ 证明可分",
         triggeredModel: "前缀特化分组 + 尾部连续 $4$ 项打包",
-        hiddenTrap: "注意 $14$ 之后剩余 $4m+2-14=4(m-3)$ 项正好是 $4$ 的倍数，所以只需解决前 $14$ 项！",
-        firstAction: "列出前 $14$ 项删去 $2,13$ 后的 $12$ 个数，按模 $3$ 余数分成 $3$ 组公差为 $3$ 的数列。",
+        hiddenTrap:
+          "注意 $14$ 之后剩余 $4m+2-14=4(m-3)$ 项正好是 $4$ 的倍数，所以只需解决前 $14$ 项！",
+        firstAction:
+          "列出前 $14$ 项删去 $2,13$ 后的 $12$ 个数，按模 $3$ 余数分成 $3$ 组公差为 $3$ 的数列。",
       },
       {
         signal: "(3) 证明可分对概率 $P_m>\\frac{1}{8}$",
         triggeredModel: "两类互不相交构造计数",
-        hiddenTrap: "B 类 $(4p+2,4q+1)$ 要求 $q-p\\ge 2$（因为 $q-p=1$ 时只剩 $4$ 个数且中间项是 $(4p+2,4p+5)$，剩 $1,3,4,6$ 不成等差）；还要核对 A、B 两类无交集。",
-        firstAction: "先算总取法 $C_{4m+2}^2=(2m+1)(4m+1)=8m^2+6m+1$，明确目标分子需严格大于 $m^2+\\frac{3}{4}m+\\frac{1}{8}$。",
+        hiddenTrap:
+          "B 类 $(4p+2,4q+1)$ 要求 $q-p\\ge 2$（因为 $q-p=1$ 时只剩 $4$ 个数且中间项是 $(4p+2,4p+5)$，剩 $1,3,4,6$ 不成等差）；还要核对 A、B 两类无交集。",
+        firstAction:
+          "先算总取法 $C_{4m+2}^2=(2m+1)(4m+1)=8m^2+6m+1$，明确目标分子需严格大于 $m^2+\\frac{3}{4}m+\\frac{1}{8}$。",
       },
     ],
     logicSteps: [
@@ -130,6 +159,83 @@ export const PROBLEM_2024_XKB1_MATH_19: FinaleProblem = {
           "仅靠 A 类对数只有 $\\frac{(m+1)(m+2)}{2}\\approx\\frac{1}{2}m^2$，离目标 $>m^2$ 还差一半！回头看第 (2) 问的 $(2,13)$，正是 $4\\cdot 0+2$ 与 $4\\cdot 3+1$ 的形式，把“前 $14$ 项按公差 $3$ 拆分”直接推广到任意长 $4t+2\\,(t\\ge 2)$ 的中段按公差 $t$ 拆分，立刻再收获 $\\frac{m(m-1)}{2}$ 对！",
         derivation:
           "构造 **B 类可分对**：形如 $(i,j)=(4p+2,\\,4q+1)$，其中 $0\\le p<q\\le m$ 且 $t=q-p\\ge 2$。删去 $i,j$ 后：\n- 左段 $\\{1,\\dots,4p\\}$ 长 $4p$，右段 $\\{4q+3,\\dots,4m+2\\}$ 长 $4(m-q)$，均可连续每 $4$ 项一组；\n- 关键中段 $M=\\{4p+1,4p+2,\\dots,4q+2\\}$ 共 $4t+2$ 个数，作平移 $s\\mapsto s-4p$ 对应 $\\{1,2,\\dots,4t+2\\}$ 中删去 $2$ 和 $4t+1$。将剩余 $4t$ 个数按公差 $t$ 分为 $t$ 组：\n  第 $1$ 组：$\\{1,\\,t+1,\\,2t+1,\\,3t+1\\}$；\n  第 $2$ 组：$\\{t+2,\\,2t+2,\\,3t+2,\\,4t+2\\}$；\n  对其余 $r\\in\\{3,4,\\dots,t\\}$：第 $r$ 组为 $\\{r,\\,t+r,\\,2t+r,\\,3t+r\\}$。\n（校验：前两组恰好覆盖了模 $t$ 余 $1$ 与余 $2$ 的数中除 $2$ 和 $4t+1$ 外的所有项，共 $t$ 组无重复覆盖全部 $4t$ 项；注意当 $t=2$ 时仅有前两组，同样精确覆盖 $\\{1,3,4,5,6,7,8,10\\}$！）\n因 $i\\equiv 1\\pmod 4$（A 类）与 $i\\equiv 2\\pmod 4$（B 类）互不相交，满足 $0\\le p\\le q-2\\le m-2$ 的 B 类对数为 $C_m^2=\\frac{m(m-1)}{2}$。\n因此可分对总数满足：\n$N_m\\ge\\frac{(m+1)(m+2)}{2}+\\frac{m(m-1)}{2}=\\frac{(m^2+3m+2)+(m^2-m)}{2}=m^2+m+1.$\n故 $P_m=\\frac{N_m}{(2m+1)(4m+1)}\\ge\\frac{m^2+m+1}{8m^2+6m+1}=\\frac{8m^2+8m+8}{8(8m^2+6m+1)}>\\frac{1}{8}$。",
+      },
+    ],
+    alternativeSolutions: [
+      {
+        id: "alt-recurrence-counting",
+        title: "递推增量计数 $d_{m+1}\\ge d_m+2m+2$ 累和法",
+        perspective: "数学归纳 · 增量构造",
+        suitableFor: "free-response-rigorous",
+        keyIdea:
+          "把 $4m+2$ 到 $4m+6$ 看成“在尾部追加 $4$ 个连续项”！原有可分对 $d_m$ 全部保留，再单独数出“右端点落在新增 $4$ 项内”的新可分对，轻松推出 $d_{m+1}\\ge d_m+2m+2$！",
+        derivation:
+          "记 $d_m$ 为 $\\{1,2,\\dots,4m+2\\}$ 中使数列成为 $(i,j)$-可分数列的有序对 $(i,j)\\,(i<j)$ 个数。由 (1) 知 $d_1=3$。\n当规模由 $m$ 增至 $m+1$（即尾部新增 $\\{4m+3,4m+4,4m+5,4m+6\\}$）时：\n1. 原有的 $d_m$ 对 $(i,j)$ 均仍合法（只需把新增的连续 $4$ 项直接打包为一组）；\n2. 令 $j=4m+6$，取 $i=4p+1\\,(p=0,1,\\dots,m+1)$：删去后左侧长 $4p$，中间长 $4(m+1-p)$，全为 $4$ 的倍数，共新增 **$m+2$ 对**；\n3. 令 $j=4m+5$，取 $i=4p+2\\,(p=0,1,\\dots,m-1)$：删去后左侧长 $4p$，中段长 $4(m+1-p)+2$（记 $t=m+1-p\\ge 2$，按公差 $t$ 拆为 $t$ 组），共新增 **$m$ 对**。\n注意三类互不相交，故递推得：\n$d_{m+1}\\ge d_m+(m+2)+m=d_m+2m+2.$\n累和得：\n$d_m\\ge d_1+\\sum_{k=1}^{m-1}(2k+2)=3+(m-1)(m+2)=m^2+m+1.$\n从而 $P_m=\\frac{d_m}{C_{4m+2}^2}\\ge\\frac{m^2+m+1}{(2m+1)(4m+1)}>\\frac{1}{8}$。",
+        prosAndCons:
+          "用“尾部加 $4$ 项”的递推视角把二维组合计数降成一维累加，极其清晰不易漏重！",
+        visualLinks: [
+          {
+            label: "高考新定义压轴实验室",
+            route: "/gaokao-new-definition",
+            usageTip:
+              "体会用递推增量 $d_{m+1}-d_m$ 代替直接二维求和的建模优势。",
+            isDedicatedAnimation: false,
+          },
+        ],
+        onion: {
+          baseModels: [
+            {
+              name: "数列累加法与尾部增量分类",
+              textbookModule: "选择性必修第二册 · 第四章 数列",
+              coreIdea:
+                "若 $d_{m+1}-d_m\\ge 2m+2$ 且 $d_1=3$，累和立得 $d_m\\ge m^2+m+1$。",
+              relatedRoute: "/sequence-arithmetic",
+              relatedRouteLabel: "打开等差数列实验室",
+            },
+          ],
+          stitchingPoints: [
+            "接口 1（固定新右端点 $j=4m+6$ 与 $j=4m+5$）：分别仅需扫一维参数 $p$ 即可数清新增对数。",
+          ],
+          disguises: [
+            "确认 $j=4m+5$ 时 $p$ 上界为 $m-1$（保证 $t=m+1-p\\ge 2$）。",
+          ],
+        },
+        conditionTable: [
+          {
+            signal: "从 $4m+2$ 扩充到 $4m+6$",
+            triggeredModel: "保留旧对 + 固定新右端点计数",
+            hiddenTrap:
+              "旧对满足 $j\\le 4m+2$，新对满足 $j\\ge 4m+5$，天然互不相交。",
+            firstAction:
+              "先计入原有 $d_m$ 对，再分别枚举 $j=4m+6$ 与 $j=4m+5$。",
+          },
+          {
+            signal: "得到 $d_{m+1}\\ge d_m+2m+2$",
+            triggeredModel: "累和公式求 $d_m$ 下界",
+            hiddenTrap: "核验 $m=1$ 时 $1^2+1+1=3=d_1$，边界精确吻合。",
+            firstAction:
+              "写出 $d_m\\ge m^2+m+1$ 并与 $\\frac{1}{8}(8m^2+6m+1)$ 比较。",
+          },
+        ],
+        logicSteps: [
+          {
+            id: "alt-step-1",
+            title: "固定新增右端点建立递推不等式",
+            scorePoint: "递推增量",
+            isDecisiveMove: true,
+            motivation:
+              "把双参数计数拆成“旧解延续 + 新右端点 $4m+6/4m+5$”，天然无重复。",
+            derivation:
+              "旧对 $d_m$ 个，$j=4m+6$ 新增 $m+2$ 个，$j=4m+5$ 新增 $m$ 个，故 $d_{m+1}\\ge d_m+2m+2$。",
+          },
+          {
+            id: "alt-step-2",
+            title: "累和得 $d_m\\ge m^2+m+1$ 并证明 $P_m>\\frac{1}{8}$",
+            scorePoint: "收尾证明",
+            derivation:
+              "累和得 $d_m\\ge 3+\\sum_{k=1}^{m-1}(2k+2)=m^2+m+1$，故 $P_m\\ge\\frac{m^2+m+1}{8m^2+6m+1}>\\frac{1}{8}$。",
+          },
+        ],
       },
     ],
     hintCards: [
@@ -178,7 +284,8 @@ export const PROBLEM_2024_XKB1_MATH_19: FinaleProblem = {
         prompt:
           "请写出 $1\\le i<j\\le 6$ 时所有的可分对 $(i,j)$（别漏掉首尾各删一个的情况）。",
         expectedKeywords: ["(1,2)", "(1,6)", "(5,6)", "1,2", "1,6", "5,6"],
-        successFeedback: "全对！$(1,2),(1,6),(5,6)$。记住这个“连续打包”的直觉，马上就能用来造 A 类对。",
+        successFeedback:
+          "全对！$(1,2),(1,6),(5,6)$。记住这个“连续打包”的直觉，马上就能用来造 A 类对。",
         diagnostics: {
           missed_condition:
             "记住要删去 $2$ 项且 $i<j$，剩下 $4$ 项必须能排成公差为 $1$ 的连续 $4$ 个整数。",
@@ -195,8 +302,15 @@ export const PROBLEM_2024_XKB1_MATH_19: FinaleProblem = {
         title: "拆解 (2,13) 积木",
         prompt:
           "看第 (2) 问：当 $m=3$（共 $14$ 项）删去 $2$ 和 $13$ 后，把剩下的 $12$ 个数分成 $3$ 组公差为 $3$ 的等差数列，写出其中一组？",
-        expectedKeywords: ["1,4,7,10", "3,6,9,12", "5,8,11,14", "公差3", "公差 3"],
-        successFeedback: "漂亮！三组分别是 $\\{1,4,7,10\\},\\{3,6,9,12\\},\\{5,8,11,14\\}$——这正是第 (3) 问 B 类构造的模板！",
+        expectedKeywords: [
+          "1,4,7,10",
+          "3,6,9,12",
+          "5,8,11,14",
+          "公差3",
+          "公差 3",
+        ],
+        successFeedback:
+          "漂亮！三组分别是 $\\{1,4,7,10\\},\\{3,6,9,12\\},\\{5,8,11,14\\}$——这正是第 (3) 问 B 类构造的模板！",
         diagnostics: {
           missed_condition:
             "注意 $13$ 和 $2$ 之间隔了 $11$，删完前 $14$ 项刚好剩 $12$ 个数，而 $14$ 之后正好是 $4$ 的倍数。",
@@ -214,7 +328,8 @@ export const PROBLEM_2024_XKB1_MATH_19: FinaleProblem = {
         prompt:
           "第 (3) 问分母是 $(2m+1)(4m+1)=8m^2+6m+1$。A 类 $(4p+1,4q+2)$ 有 $\\frac{(m+1)(m+2)}{2}$ 对，加上 B 类 $(4p+2,4q+1)\\,(q-p\\ge 2)$ 的 $\\frac{m(m-1)}{2}$ 对，总数是多少？",
         expectedKeywords: ["m^2+m+1", "m²+m+1", "1/8", "8m^2"],
-        successFeedback: "通关！合计 $m^2+m+1$ 对，乘 $8$ 是 $8m^2+8m+8$，稳稳大于分母 $8m^2+6m+1$，故 $P_m>\\frac{1}{8}$！",
+        successFeedback:
+          "通关！合计 $m^2+m+1$ 对，乘 $8$ 是 $8m^2+8m+8$，稳稳大于分母 $8m^2+6m+1$，故 $P_m>\\frac{1}{8}$！",
         diagnostics: {
           missed_condition:
             "A 类首项模 $4$ 余 $1$，B 类首项模 $4$ 余 $2$，所以两类绝对互不相交，可以直接相加。",
