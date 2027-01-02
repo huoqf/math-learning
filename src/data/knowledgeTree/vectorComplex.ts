@@ -1,12 +1,12 @@
 import type { KnowledgeNode } from "../types";
 
-// ========== 6. 平面向量与复数 ==========
+// ========== 6. 平面向量与复数（拆分为「平面向量」工具箱与「复数」独立专题） ==========
 export const vectorComplexNodes: KnowledgeNode[] = [
   {
     id: "know-vector-linear",
     title: "平面向量的线性运算与共线",
     labTitle: "平面向量线性运算实验室",
-    chapter: "平面向量与复数",
+    chapter: "平面向量",
     module: "平面向量",
     importance: "gaokao",
     animationIds: ["anim-vector-linear"],
@@ -22,7 +22,7 @@ export const vectorComplexNodes: KnowledgeNode[] = [
     id: "know-vector-dot-product",
     title: "平面向量的数量积与几何投影",
     labTitle: "平面向量数量积与投影实验室",
-    chapter: "平面向量与复数",
+    chapter: "平面向量",
     module: "平面向量",
     importance: "gaokao",
     animationIds: ["anim-vector-dot-product"],
@@ -38,7 +38,7 @@ export const vectorComplexNodes: KnowledgeNode[] = [
     id: "know-vector-basis",
     title: "平面向量基本定理与基底分解",
     labTitle: "平面向量基本定理与基底分解实验室",
-    chapter: "平面向量与复数",
+    chapter: "平面向量",
     module: "平面向量",
     importance: "gaokao",
     animationIds: ["anim-vector-basis"],
@@ -54,7 +54,7 @@ export const vectorComplexNodes: KnowledgeNode[] = [
     id: "know-complex-geometry",
     title: "复数的几何意义与乘法旋转",
     labTitle: "复数的几何意义与乘法旋转实验室",
-    chapter: "平面向量与复数",
+    chapter: "复数",
     module: "复数",
     importance: "gaokao",
     animationIds: ["anim-complex-geometry"],

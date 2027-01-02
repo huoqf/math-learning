@@ -140,3 +140,10 @@
 .finale-reading-scope .katex {
   font-size: 1.12em;
 }
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+}

@@ -45,6 +45,22 @@ export type GaokaoTopicKey =
 export type QuestionCategory =
   "foundation" | "multi_select_hard" | "solution_first" | "solution_final";
 
+export type CurriculumStrandKey =
+  | "toolbox"
+  | "function_analysis"
+  | "geometry_algebra"
+  | "probability_statistics"
+  | "complex_extension";
+
+export type SecondaryCodingKind =
+  "independent" | "easy_miss_required" | "starred_elective";
+
+export interface SecondaryCodingTag {
+  kind: SecondaryCodingKind;
+  badge: string;
+  detail: string;
+}
+
 export interface KnowledgeNode {
   id: string;
   title: string;

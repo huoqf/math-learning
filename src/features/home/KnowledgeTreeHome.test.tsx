@@ -108,9 +108,11 @@ describe("KnowledgeTreeHome smoke test", () => {
 
   it("displays section categories", () => {
     renderWithRouter(<KnowledgeTreeHome />);
-    expect(screen.getByText("代数与函数")).toBeInTheDocument();
-    expect(screen.getByText("几何与向量")).toBeInTheDocument();
-    expect(screen.getByText("三角与统计")).toBeInTheDocument();
+    expect(screen.getByText("通用工具箱")).toBeInTheDocument();
+    expect(screen.getByText("函数与分析")).toBeInTheDocument();
+    expect(screen.getByText("几何与代数")).toBeInTheDocument();
+    expect(screen.getByText("概率与统计")).toBeInTheDocument();
+    expect(screen.getByText("数系扩充")).toBeInTheDocument();
   });
 
   it('shows active nodes with "实验室已开放" label', () => {
@@ -180,22 +182,44 @@ describe("KnowledgeTreeHome smoke test", () => {
     expect(mockNavigate).toHaveBeenCalledWith("/quadratic");
   });
 
-  it("支持教材同步五册递进/三大板块切换与按分册过滤", () => {
+  it("支持教材同步五册 × 1+3+1 全景矩阵、筛选、按五册递进切换与三态进度标记", () => {
+    window.localStorage.clear();
     renderWithRouter(<KnowledgeTreeHome />);
     fireEvent.click(screen.getByText(/教材同步章节一览/));
 
-    expect(screen.getByText("按人教A版五册同步递进")).toBeInTheDocument();
+    // 默认进入全景矩阵
+    expect(
+      screen.getByText("五册 × 1+3+1 跨册泳道全景矩阵"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("主干一 · 函数与分析")).toBeInTheDocument();
+    expect(screen.getByText("主干二 · 几何与代数")).toBeInTheDocument();
+    expect(screen.getByText("主干三 · 概率与统计")).toBeInTheDocument();
+    expect(screen.getByText("独立专题 · 数系扩充")).toBeInTheDocument();
+    expect(screen.getByText(/导数仅适用于有解析式的函数/)).toBeInTheDocument();
     expect(screen.getByText("二次函数")).toBeInTheDocument();
     expect(screen.getByText("导数的几何意义")).toBeInTheDocument();
 
+    // 按分册过滤
     fireEvent.click(screen.getByRole("button", { name: "必修一" }));
     expect(screen.getByText("二次函数")).toBeInTheDocument();
     expect(screen.queryByText("导数的几何意义")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "按三大板块" }));
+    // 清除筛选后验证三态进度切换不触发路由跳转
+    fireEvent.click(screen.getByRole("button", { name: "清除筛选" }));
+    const progressButtons = screen.getAllByRole("button", { name: "未标" });
+    fireEvent.click(progressButtons[0]);
     expect(
-      screen.getByText("按代数/几何/三角统计板块聚合"),
+      screen.getByRole("button", { name: "本校已讲" }),
     ).toBeInTheDocument();
+    expect(mockNavigate).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "本校已讲" }));
+    expect(screen.getByRole("button", { name: "已清零" })).toBeInTheDocument();
+    expect(mockNavigate).not.toHaveBeenCalled();
+
+    // 切换到按五册递进
+    fireEvent.click(screen.getByRole("button", { name: "按五册递进" }));
+    expect(screen.getByText("按人教A版五册同步递进")).toBeInTheDocument();
     expect(screen.getByText("导数的几何意义")).toBeInTheDocument();
   });
 
@@ -209,5 +233,36 @@ describe("KnowledgeTreeHome smoke test", () => {
     expect(screen.getByText("恒成立问题")).toBeInTheDocument();
     expect(screen.getByText("新定义综合压轴")).toBeInTheDocument();
     expect(screen.queryByText("二次函数")).not.toBeInTheDocument();
+  });
+
+  it("组合筛选命空时展示空态卡片并支持一键重置；打印时保留矩阵且隐藏详情流", () => {
+    window.localStorage.clear();
+    renderWithRouter(<KnowledgeTreeHome />);
+    fireEvent.click(screen.getByText(/教材同步章节一览/));
+
+    // 打印边界：矩阵自身不被 print:hidden 隐藏，下方详情区在矩阵模式下带 print:hidden
+    const matrix = screen.getByLabelText("五册 × 1+3+1 跨册泳道全景矩阵");
+    expect(matrix).not.toHaveClass("print:hidden");
+    const bookHeading = screen.getByRole("heading", {
+      level: 2,
+      name: "必修一",
+    });
+    expect(bookHeading.closest(".print\\:hidden")).not.toBeNull();
+
+    // 组合筛选命空（mock 节点中无二次编码重点节点）且矩阵同步淡化无命中格
+    fireEvent.click(screen.getByRole("button", { name: "二次编码重点" }));
+    expect(
+      screen.getByText("当前筛选条件下暂无匹配的知识节点"),
+    ).toBeInTheDocument();
+    expect(
+      matrix.querySelectorAll('[data-filter-dimmed="true"]').length,
+    ).toBeGreaterThan(0);
+
+    // 一键重置后恢复节点展示与矩阵高亮
+    fireEvent.click(screen.getByRole("button", { name: "重置全部筛选" }));
+    expect(screen.getByText("二次函数")).toBeInTheDocument();
+    expect(matrix.querySelectorAll('[data-filter-dimmed="true"]').length).toBe(
+      0,
+    );
   });
 });

@@ -10,7 +10,7 @@ export const node: KnowledgeNode = {
   id: "know-conic-polarization",
   title: "平面向量极化恒等式与阿波罗尼斯圆（新高考核心模型）",
   labTitle: "极化恒等式与阿波罗尼斯圆实验室",
-  chapter: "平面向量与复数",
+  chapter: "解析几何",
   module: "平面向量应用",
   importance: "gaokao",
   animationIds: ["anim-vector-polarization-apollonius"],

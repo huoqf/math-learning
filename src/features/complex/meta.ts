@@ -4,7 +4,7 @@ export const complexNode: KnowledgeNode = {
   id: "know-complex-geometry",
   title: "复数的几何意义与乘法旋转",
   labTitle: "复数的几何意义与乘法旋转实验室",
-  chapter: "平面向量与复数",
+  chapter: "复数",
   module: "复数",
   importance: "gaokao",
   animationIds: ["anim-complex-geometry"],

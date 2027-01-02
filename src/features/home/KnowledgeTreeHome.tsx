@@ -14,6 +14,7 @@ import {
   BookOpen,
   Target,
   Box,
+  LayoutGrid,
 } from "lucide-react";
 import { knowledgeTree } from "@/data/knowledgeTree";
 import {
@@ -21,21 +22,28 @@ import {
   GAOKAO_VIEW_SUPPORTED_ROUTES,
   PATH_TO_LABEL,
 } from "@/data/routeEntries";
-import { resolveSyllabus } from "@/data/syllabus";
+import {
+  CURRICULUM_STRANDS,
+  SYLLABUS_BOOKS,
+  resolveCurriculumStrand,
+  resolveSecondaryCoding,
+  resolveSyllabus,
+  type SyllabusBook,
+} from "@/data/syllabus";
 import { renderMixedLatex } from "@/components/UI";
 import type {
+  CurriculumStrandKey,
   KnowledgeNode,
   GaokaoTopicKey,
   QuestionCategory,
 } from "@/data/types";
+import { TextbookStructureMatrix } from "./TextbookStructureMatrix";
+import { CODING_BADGE_STYLES, STRAND_STYLES } from "./textbookTheme";
+import { STUDY_STATUS_META, useTextbookProgress } from "./useTextbookProgress";
 
-const SYLLABUS_BOOKS = [
-  "必修一",
-  "必修二",
-  "选择性必修一",
-  "选择性必修二",
-  "选择性必修三",
-] as const;
+const STRAND_META_MAP = new Map(
+  CURRICULUM_STRANDS.map((s) => [s.key, s] as const),
+);
 
 const BOOK_META: Record<
   string,
@@ -73,21 +81,6 @@ const BOOK_META: Record<
   },
 };
 
-// 教材传统三大板块映射（一轮基础视角）
-const SECTION_MAP: Record<string, "algebra" | "geometry" | "trig_prob"> = {
-  集合与常用逻辑: "algebra",
-  不等式: "algebra",
-  函数概念与性质: "algebra",
-  导数及其应用: "algebra",
-  数列: "algebra",
-  平面向量与复数: "geometry",
-  立体几何与空间向量: "geometry",
-  解析几何: "geometry",
-  三角函数: "trig_prob",
-  解三角形: "trig_prob",
-  概率与统计: "trig_prob",
-};
-
 // 章节到新高考专题的健壮回退映射
 const CHAPTER_TO_GAOKAO_TOPIC: Record<string, GaokaoTopicKey> = {
   集合与常用逻辑: "algebra_basics",
@@ -95,6 +88,8 @@ const CHAPTER_TO_GAOKAO_TOPIC: Record<string, GaokaoTopicKey> = {
   函数概念与性质: "func_derivative",
   导数及其应用: "func_derivative",
   数列: "sequence_series",
+  平面向量: "vector_triangle",
+  复数: "vector_triangle",
   平面向量与复数: "vector_triangle",
   立体几何与空间向量: "solid_geometry",
   解析几何: "conic_geometry",
@@ -102,40 +97,6 @@ const CHAPTER_TO_GAOKAO_TOPIC: Record<string, GaokaoTopicKey> = {
   解三角形: "vector_triangle",
   概率与统计: "probability_statistics",
 };
-
-// 教材基础板块配置
-const SECTIONS = [
-  {
-    key: "algebra" as const,
-    title: "代数与函数",
-    description: "数集、不等式与函数的动态变化及极限逼近",
-    icon: Calculator,
-    gradient: "from-blue-600 to-indigo-600",
-    bgLight: "bg-blue-50/50",
-    borderLight: "border-blue-100",
-    textColor: "text-blue-700",
-  },
-  {
-    key: "geometry" as const,
-    title: "几何与向量",
-    description: "解析几何、空间几何与向量投影的数形直观",
-    icon: Compass,
-    gradient: "from-emerald-600 to-teal-600",
-    bgLight: "bg-emerald-50/50",
-    borderLight: "border-emerald-100",
-    textColor: "text-emerald-700",
-  },
-  {
-    key: "trig_prob" as const,
-    title: "三角与统计",
-    description: "任意角、单位圆变换与频率分布的几何呈现",
-    icon: Activity,
-    gradient: "from-amber-600 to-orange-600",
-    bgLight: "bg-amber-50/50",
-    borderLight: "border-amber-100",
-    textColor: "text-amber-700",
-  },
-];
 
 // 新高考大专题与代数基础工具配置（严格对接 2024-2026 新课标命题结构）
 const GAOKAO_TOPIC_CONFIGS: Array<{
@@ -305,12 +266,21 @@ export function KnowledgeTreeHome() {
   const [categoryFilter, setCategoryFilter] = useState<
     "all" | QuestionCategory
   >("all");
-  // 教材同步视图组织方式：按人教A版五册递进 (book) vs 按三大板块 (section)
-  const [textbookLayout, setTextbookLayout] = useState<"book" | "section">(
-    "book",
+  // 教材同步视图组织方式：五册 × 1+3+1 全景矩阵 (matrix) vs 按人教A版五册递进 (book)
+  const [textbookLayout, setTextbookLayout] = useState<"matrix" | "book">(
+    "matrix",
   );
   // 教材同步分册过滤
   const [bookFilter, setBookFilter] = useState<string>("all");
+  // 教材同步 1+3+1 泳道过滤
+  const [strandFilter, setStrandFilter] = useState<"all" | CurriculumStrandKey>(
+    "all",
+  );
+  // 教材同步二次编码与进度过滤
+  const [codingFilter, setCodingFilter] = useState<
+    "all" | "secondary" | "unmastered"
+  >("all");
+  const { getStatus, cycleStatus, clearAll } = useTextbookProgress();
 
   // 1. 检查节点是否激活并返回对应路由
   const getNodeRoute = (node: KnowledgeNode): string | null => {
@@ -348,31 +318,7 @@ export function KnowledgeTreeHome() {
     };
   }, []);
 
-  // 3A. 教材章节聚合（三大板块 -> 章节）
-  const textbookGroupedData = useMemo(() => {
-    const result: Record<
-      "algebra" | "geometry" | "trig_prob",
-      Record<string, KnowledgeNode[]>
-    > = {
-      algebra: {},
-      geometry: {},
-      trig_prob: {},
-    };
-
-    knowledgeTree.forEach((node) => {
-      const sectionKey = SECTION_MAP[node.chapter] || "algebra";
-      const chapterName = node.chapter;
-
-      if (!result[sectionKey][chapterName]) {
-        result[sectionKey][chapterName] = [];
-      }
-      result[sectionKey][chapterName].push(node);
-    });
-
-    return result;
-  }, []);
-
-  // 3B. 人教A版五册递进聚合（分册 -> 章节 -> 节点）
+  // 3. 人教A版五册递进聚合（分册 -> 章节 -> 节点，应用泳道/二次编码/进度筛选）
   const bookGroupedData = useMemo(() => {
     const result: Record<string, Record<string, KnowledgeNode[]>> = {};
     for (const book of SYLLABUS_BOOKS) {
@@ -380,6 +326,18 @@ export function KnowledgeTreeHome() {
     }
 
     knowledgeTree.forEach((node) => {
+      if (
+        strandFilter !== "all" &&
+        resolveCurriculumStrand(node) !== strandFilter
+      ) {
+        return;
+      }
+      if (codingFilter === "secondary" && !resolveSecondaryCoding(node)) {
+        return;
+      }
+      if (codingFilter === "unmastered" && getStatus(node.id) === "mastered") {
+        return;
+      }
       const book = node.syllabus?.book ?? resolveSyllabus(node).book;
       if (!result[book]) {
         result[book] = {};
@@ -391,7 +349,7 @@ export function KnowledgeTreeHome() {
     });
 
     return result;
-  }, []);
+  }, [strandFilter, codingFilter, getStatus]);
 
   // 4. 新高考专题聚合（七大攻坚专题 + 代数基础工具，按高考考频与大题重要度优先排序）
   const gaokaoGroupedData = useMemo(() => {
@@ -465,6 +423,9 @@ export function KnowledgeTreeHome() {
     const prereqTitles = (node.prerequisites ?? [])
       .map((id) => nodeTitleMap.get(id))
       .filter((t): t is string => Boolean(t));
+    const secondaryCoding = resolveSecondaryCoding(node);
+    const studyStatus = getStatus(node.id);
+    const studyMeta = STUDY_STATUS_META[studyStatus];
 
     return (
       <div key={node.id} className="relative">
@@ -523,6 +484,14 @@ export function KnowledgeTreeHome() {
                     {node.syllabus.status}
                   </span>
                 )}
+                {secondaryCoding && (
+                  <span
+                    title={secondaryCoding.detail}
+                    className={`text-xs px-1.5 py-0.5 rounded font-semibold border ${CODING_BADGE_STYLES[secondaryCoding.kind].soft}`}
+                  >
+                    {secondaryCoding.badge}
+                  </span>
+                )}
                 <span className="text-[10px] px-1.5 py-0.5 rounded font-bold border border-success-200 bg-success-50 text-success-700">
                   实验室已开放
                 </span>
@@ -564,10 +533,25 @@ export function KnowledgeTreeHome() {
                 </div>
               )}
 
-              <p className="text-[10px] text-neutral-400 mt-1.5">
-                教材定位：{node.syllabus?.book ?? "—"} · {node.chapter} ·{" "}
-                {node.module}
-              </p>
+              <div className="flex items-center justify-between gap-2 mt-1.5 flex-wrap">
+                <p className="text-[10px] text-neutral-400">
+                  教材定位：{node.syllabus?.book ?? "—"} · {node.chapter} ·{" "}
+                  {node.module}
+                </p>
+                {viewMode === "textbook" && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      cycleStatus(node.id);
+                    }}
+                    className={`text-xs px-2 py-0.5 rounded border font-medium transition-colors print:hidden ${studyMeta.className}`}
+                    title="点击切换学习进度：未标 → 本校已讲 → 已清零"
+                  >
+                    {studyMeta.label}
+                  </button>
+                )}
+              </div>
             </div>
             <div className="w-6 h-6 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center group-hover:bg-primary-600 group-hover:text-white transition-colors shrink-0 self-center">
               <ArrowRight size={12} />
@@ -597,6 +581,14 @@ export function KnowledgeTreeHome() {
                     {node.syllabus.book}
                   </span>
                 )}
+                {secondaryCoding && (
+                  <span
+                    title={secondaryCoding.detail}
+                    className={`text-xs px-1.5 py-0.5 rounded font-medium border ${CODING_BADGE_STYLES[secondaryCoding.kind].soft}`}
+                  >
+                    {secondaryCoding.badge}
+                  </span>
+                )}
                 <span className="text-[10px] px-1.5 py-0.5 rounded font-medium border border-neutral-200 bg-neutral-100 text-neutral-500">
                   规划中
                 </span>
@@ -609,9 +601,24 @@ export function KnowledgeTreeHome() {
                   待探究模型：{node.examMethod}
                 </div>
               )}
-              <p className="text-[10px] text-neutral-400 mt-1">
-                教材定位：{node.syllabus?.book ?? "—"} · 模块：{node.module}
-              </p>
+              <div className="flex items-center justify-between gap-2 mt-1 flex-wrap">
+                <p className="text-[10px] text-neutral-400">
+                  教材定位：{node.syllabus?.book ?? "—"} · 模块：{node.module}
+                </p>
+                {viewMode === "textbook" && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      cycleStatus(node.id);
+                    }}
+                    className={`text-xs px-2 py-0.5 rounded border font-medium transition-colors print:hidden ${studyMeta.className}`}
+                    title="点击切换学习进度：未标 → 本校已讲 → 已清零"
+                  >
+                    {studyMeta.label}
+                  </button>
+                )}
+              </div>
             </div>
             <div className="w-5 h-5 rounded-full border border-neutral-200 text-neutral-400 flex items-center justify-center shrink-0 self-center bg-white">
               <Lock size={10} />
@@ -623,13 +630,13 @@ export function KnowledgeTreeHome() {
   };
 
   return (
-    <div className="w-full h-full overflow-y-auto bg-neutral-50 relative pb-16">
+    <div className="w-full h-full overflow-y-auto print:overflow-visible bg-neutral-50 print:bg-white relative pb-16 print:pb-0">
       {/* 科技感大背景光晕 */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-200/20 rounded-full filter blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-secondary-200/10 rounded-full filter blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-200/20 rounded-full filter blur-3xl pointer-events-none print:hidden" />
+      <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-secondary-200/10 rounded-full filter blur-3xl pointer-events-none print:hidden" />
 
       {/* 头部与系统概览看板 */}
-      <div className="max-w-7xl mx-auto px-6 pt-8 pb-6">
+      <div className="max-w-7xl mx-auto px-6 pt-8 pb-6 print:hidden">
         <div className="relative overflow-hidden bg-white border border-neutral-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-2">
@@ -650,20 +657,28 @@ export function KnowledgeTreeHome() {
               融合新高考命题导向与“数形结合”认知网络。以动态交互动画直击极值点偏移、非对称齐次化、外接球四大模型等高考核心通法，点击进入深度探究。
             </p>
 
-            {/* 宏观学科领域标签（保持测试兼容与学科全局感） */}
-            <div className="flex items-center gap-2 mt-4 text-xs font-medium text-neutral-500">
-              <span>核心领域体系：</span>
+            {/* 宏观 1+3+1 学科体系标签 */}
+            <div className="flex flex-wrap items-center gap-2 mt-4 text-xs font-medium text-neutral-500">
+              <span>1+3+1 体系：</span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-100">
                 <Calculator size={13} />
-                代数与函数
+                通用工具箱
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 border border-rose-100">
+                <Activity size={13} />
+                函数与分析
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">
                 <Compass size={13} />
-                几何与向量
+                几何与代数
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 border border-amber-100">
-                <Activity size={13} />
-                三角与统计
+                <Target size={13} />
+                概率与统计
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-violet-50 text-violet-700 border border-violet-100">
+                <Sparkles size={13} />
+                数系扩充
               </span>
             </div>
           </div>
@@ -745,9 +760,9 @@ export function KnowledgeTreeHome() {
             <strong className="text-neutral-800 font-semibold">
               {viewMode === "gaokao"
                 ? "聚焦新高考专题与代数基础工具"
-                : textbookLayout === "book"
-                  ? "按人教A版五册同步递进"
-                  : "按代数/几何/三角统计板块聚合"}
+                : textbookLayout === "matrix"
+                  ? "五册 × 1+3+1 跨册泳道全景矩阵"
+                  : "按人教A版五册同步递进"}
             </strong>
           </div>
         </div>
@@ -791,12 +806,7 @@ export function KnowledgeTreeHome() {
                 <button
                   key={book}
                   type="button"
-                  onClick={() => {
-                    setBookFilter(book);
-                    if (book !== "all") {
-                      setTextbookLayout("book");
-                    }
-                  }}
+                  onClick={() => setBookFilter(book)}
                   className={`px-2.5 py-1 rounded-md font-semibold transition-all border ${
                     bookFilter === book
                       ? "bg-primary-50 text-primary-700 border-primary-200 shadow-2xs"
@@ -806,8 +816,41 @@ export function KnowledgeTreeHome() {
                   {book === "all" ? "全五册" : book}
                 </button>
               ))}
+              <span className="text-neutral-300 mx-1">|</span>
+              {(
+                [
+                  { key: "all", label: "全部" },
+                  { key: "secondary", label: "二次编码重点" },
+                  { key: "unmastered", label: "仅看未清零" },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.key}
+                  type="button"
+                  onClick={() => setCodingFilter(opt.key)}
+                  className={`px-2.5 py-1 rounded-md font-semibold transition-all border ${
+                    codingFilter === opt.key
+                      ? "bg-amber-50 text-amber-800 border-amber-200 shadow-2xs"
+                      : "bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
             </div>
             <div className="flex items-center gap-1 bg-neutral-100 p-0.5 rounded-lg">
+              <button
+                type="button"
+                onClick={() => setTextbookLayout("matrix")}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-semibold transition-all ${
+                  textbookLayout === "matrix"
+                    ? "bg-white text-primary-600 shadow-2xs"
+                    : "text-neutral-600 hover:text-neutral-900"
+                }`}
+              >
+                <LayoutGrid size={13} />
+                全景矩阵
+              </button>
               <button
                 type="button"
                 onClick={() => setTextbookLayout("book")}
@@ -819,27 +862,13 @@ export function KnowledgeTreeHome() {
               >
                 按五册递进
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTextbookLayout("section");
-                  setBookFilter("all");
-                }}
-                className={`px-2.5 py-1 rounded-md font-semibold transition-all ${
-                  textbookLayout === "section"
-                    ? "bg-white text-primary-600 shadow-2xs"
-                    : "text-neutral-600 hover:text-neutral-900"
-                }`}
-              >
-                按三大板块
-              </button>
             </div>
           </div>
         )}
       </div>
 
       {/* 视图呈现区 */}
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 print:max-w-none print:px-0">
         {viewMode === "gaokao" ? (
           /* 轨道 A：新高考专题攻坚视图 */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
@@ -899,123 +928,207 @@ export function KnowledgeTreeHome() {
               );
             })}
           </div>
-        ) : textbookLayout === "book" ? (
-          /* 轨道 B-1：人教A版五册教材同步递进视图 */
-          <div className="flex flex-col gap-8">
-            {SYLLABUS_BOOKS.filter(
-              (b) => bookFilter === "all" || bookFilter === b,
-            ).map((book) => {
-              const chapters = bookGroupedData[book] || {};
-              const chapterEntries = Object.entries(chapters);
-              if (chapterEntries.length === 0) return null;
-              const meta = BOOK_META[book];
-              const bookNodes = chapterEntries.flatMap(([, list]) => list);
-              const activeCount = bookNodes.filter((n) =>
-                getNodeRoute(n),
-              ).length;
-
-              return (
-                <div key={book} className="flex flex-col gap-4">
-                  <div
-                    className={`p-4 rounded-xl border ${meta.borderLight} ${meta.bgLight} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br ${meta.gradient} text-white`}
-                      >
-                        <BookOpen size={17} />
-                      </div>
-                      <div>
-                        <h2 className="text-lg font-bold text-neutral-800">
-                          {book}
-                        </h2>
-                        <p className="text-xs text-neutral-500 font-medium">
-                          {meta.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="text-xs text-neutral-600 font-semibold bg-white/80 border border-neutral-200/80 px-3 py-1 rounded-full self-start sm:self-center">
-                      已开放 {activeCount} / {bookNodes.length} 个实验
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-                    {chapterEntries.map(([chapterName, nodes]) => (
-                      <div
-                        key={`${book}-${chapterName}`}
-                        className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow"
-                      >
-                        <h3 className="text-sm font-bold text-neutral-700 border-b border-neutral-100 pb-2 mb-4 flex items-center justify-between gap-2">
-                          <span className="flex items-center gap-2">
-                            <span
-                              className={`w-1.5 h-3 rounded-full bg-gradient-to-b ${meta.gradient}`}
-                            />
-                            {chapterName}
-                          </span>
-                          <span className="text-[11px] font-medium text-neutral-400">
-                            {nodes.length} 节
-                          </span>
-                        </h3>
-
-                        <div className="relative pl-4 flex flex-col gap-4 border-l border-neutral-100 ml-1">
-                          {nodes.map(renderNodeCard)}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
         ) : (
-          /* 轨道 B-2：教材三大板块同步章节视图 */
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            {SECTIONS.map((section) => {
-              const chapters = textbookGroupedData[section.key];
-              return (
-                <div key={section.key} className="flex flex-col gap-6">
-                  {/* 板块头部 */}
-                  <div
-                    className={`p-4 rounded-xl border ${section.borderLight} ${section.bgLight} shadow-sm`}
-                  >
-                    <div className="flex items-center gap-3 mb-1">
-                      <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br ${section.gradient} text-white`}
-                      >
-                        <section.icon size={18} />
-                      </div>
-                      <h2 className="text-lg font-bold text-neutral-800">
-                        {section.title}
-                      </h2>
-                    </div>
-                    <p className="text-xs text-neutral-500 font-medium pl-11">
-                      {section.description}
+          /* 轨道 B：教材同步视图（五册 × 1+3+1 全景矩阵 / 按五册递进列表） */
+          <div className="flex flex-col gap-8">
+            {textbookLayout === "matrix" && (
+              <TextbookStructureMatrix
+                nodes={knowledgeTree}
+                getNodeRoute={getNodeRoute}
+                getStatus={getStatus}
+                bookFilter={bookFilter}
+                strandFilter={strandFilter}
+                codingFilter={codingFilter}
+                onSelectBook={(book) => setBookFilter(book)}
+                onSelectStrand={(strand) => setStrandFilter(strand)}
+                onSelectCell={(
+                  strand: CurriculumStrandKey,
+                  book: SyllabusBook,
+                ) => {
+                  if (strandFilter === strand && bookFilter === book) {
+                    setStrandFilter("all");
+                    setBookFilter("all");
+                  } else {
+                    setStrandFilter(strand);
+                    setBookFilter(book);
+                  }
+                }}
+                onClearProgress={clearAll}
+              />
+            )}
+
+            {/* 当前筛选提示栏 */}
+            {(bookFilter !== "all" ||
+              strandFilter !== "all" ||
+              codingFilter !== "all") && (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-primary-50/60 border border-primary-200 px-4 py-2.5 text-xs print:hidden">
+                <div className="flex flex-wrap items-center gap-2 text-primary-800">
+                  <span className="font-semibold">当前筛选：</span>
+                  {bookFilter !== "all" && (
+                    <span className="px-2 py-0.5 rounded bg-white border border-primary-200 font-medium">
+                      {bookFilter}
+                    </span>
+                  )}
+                  {strandFilter !== "all" && (
+                    <span className="px-2 py-0.5 rounded bg-white border border-primary-200 font-medium">
+                      {STRAND_META_MAP.get(strandFilter)?.title ?? strandFilter}
+                    </span>
+                  )}
+                  {codingFilter !== "all" && (
+                    <span className="px-2 py-0.5 rounded bg-white border border-primary-200 font-medium">
+                      {codingFilter === "secondary"
+                        ? "二次编码重点"
+                        : "仅看未清零"}
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBookFilter("all");
+                    setStrandFilter("all");
+                    setCodingFilter("all");
+                  }}
+                  className="px-2.5 py-1 rounded-md bg-white border border-primary-200 text-primary-700 font-semibold hover:bg-primary-100 transition-colors"
+                >
+                  清除筛选
+                </button>
+              </div>
+            )}
+
+            {/* 分册与章节节点详情区（每张章节卡片挂所属 1+3+1 泳道色条；矩阵模式下打印隐藏以保证单页 A4 速查表） */}
+            {(() => {
+              const visibleBooks = SYLLABUS_BOOKS.filter(
+                (b) => bookFilter === "all" || bookFilter === b,
+              ).filter((b) => Object.keys(bookGroupedData[b] || {}).length > 0);
+
+              if (visibleBooks.length === 0) {
+                return (
+                  <div className="rounded-2xl border border-dashed border-neutral-300 bg-white p-8 text-center space-y-3 print:hidden">
+                    <p className="text-sm font-bold text-neutral-700">
+                      当前筛选条件下暂无匹配的知识节点
                     </p>
+                    <p className="text-xs text-neutral-500">
+                      可调整分册、泳道或二次编码过滤条件，或一键恢复全五册视图。
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBookFilter("all");
+                        setStrandFilter("all");
+                        setCodingFilter("all");
+                      }}
+                      className="inline-flex items-center px-4 py-1.5 rounded-lg bg-primary-600 text-white text-xs font-semibold hover:bg-primary-700 transition-colors"
+                    >
+                      重置全部筛选
+                    </button>
                   </div>
+                );
+              }
 
-                  {/* 章节与节点列表 */}
-                  <div className="flex flex-col gap-6">
-                    {Object.entries(chapters).map(([chapterName, nodes]) => (
-                      <div
-                        key={chapterName}
-                        className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow"
-                      >
-                        <h3 className="text-sm font-bold text-neutral-700 border-b border-neutral-100 pb-2 mb-4 flex items-center gap-2">
-                          <span
-                            className={`w-1.5 h-3 rounded-full bg-gradient-to-b ${section.gradient}`}
-                          />
-                          {chapterName}
-                        </h3>
+              return (
+                <div
+                  className={`flex flex-col gap-8 ${textbookLayout === "matrix" ? "print:hidden" : ""}`}
+                >
+                  {visibleBooks.map((book) => {
+                    const chapters = bookGroupedData[book] || {};
+                    const chapterEntries = Object.entries(chapters);
+                    const meta = BOOK_META[book];
+                    const bookNodes = chapterEntries.flatMap(
+                      ([, list]) => list,
+                    );
+                    const activeCount = bookNodes.filter((n) =>
+                      getNodeRoute(n),
+                    ).length;
 
-                        <div className="relative pl-4 flex flex-col gap-4 border-l border-neutral-100 ml-1">
-                          {nodes.map(renderNodeCard)}
+                    return (
+                      <div key={book} className="flex flex-col gap-4">
+                        <div
+                          className={`p-4 rounded-xl border ${meta.borderLight} ${meta.bgLight} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <div
+                              className={`w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br ${meta.gradient} text-white`}
+                            >
+                              <BookOpen size={17} />
+                            </div>
+                            <div>
+                              <h2 className="text-lg font-bold text-neutral-800">
+                                {book}
+                              </h2>
+                              <p className="text-xs text-neutral-500 font-medium">
+                                {meta.subtitle}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="text-xs text-neutral-600 font-semibold bg-white/80 border border-neutral-200/80 px-3 py-1 rounded-full self-start sm:self-center">
+                            已开放 {activeCount} / {bookNodes.length} 个实验
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+                          {chapterEntries.map(([chapterName, nodes]) => {
+                            // 统计章节内全部节点的泳道分布，避免混合泳道章节被 nodes[0] 误贴标签
+                            const strandCounts = new Map<
+                              CurriculumStrandKey,
+                              number
+                            >();
+                            for (const node of nodes) {
+                              const sk = resolveCurriculumStrand(node);
+                              strandCounts.set(
+                                sk,
+                                (strandCounts.get(sk) ?? 0) + 1,
+                              );
+                            }
+                            const sortedStrands = [...strandCounts.entries()]
+                              .sort((a, b) => b[1] - a[1])
+                              .map(([sk]) => sk);
+                            const primaryStrand = sortedStrands[0];
+
+                            return (
+                              <div
+                                key={`${book}-${chapterName}`}
+                                className="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow"
+                              >
+                                <h3 className="text-sm font-bold text-neutral-700 border-b border-neutral-100 pb-2 mb-4 flex items-center justify-between gap-2 flex-wrap">
+                                  <span className="flex items-center gap-2">
+                                    <span
+                                      className={`w-1.5 h-3.5 rounded-full ${STRAND_STYLES[primaryStrand].accentBar}`}
+                                    />
+                                    {chapterName}
+                                  </span>
+                                  <span className="flex items-center gap-1.5 flex-wrap">
+                                    {sortedStrands.map((sk) => {
+                                      const sm = STRAND_META_MAP.get(sk);
+                                      if (!sm) return null;
+                                      return (
+                                        <span
+                                          key={sk}
+                                          className={`text-xs px-1.5 py-0.5 rounded border font-medium ${STRAND_STYLES[sk].chip}`}
+                                        >
+                                          {sm.shortTitle}
+                                        </span>
+                                      );
+                                    })}
+                                    <span className="text-xs font-medium text-neutral-400">
+                                      {nodes.length} 节
+                                    </span>
+                                  </span>
+                                </h3>
+
+                                <div className="relative pl-4 flex flex-col gap-4 border-l border-neutral-100 ml-1">
+                                  {nodes.map(renderNodeCard)}
+                                </div>
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
               );
-            })}
+            })()}
           </div>
         )}
       </div>
